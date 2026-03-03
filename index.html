@@ -5,14 +5,38 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Warsteroïds - La menace Dinosaure</title>
 
-		<link rel="stylesheet" href="./public/css/main.css">
-		<script type="module" src="/src/main.js"></script>
+		<link rel="stylesheet" href="./public/css/main.css" />
+		<script type="module" src="/src/main.js" defer></script>
 	</head>
 	<body>
-		<div id="Acceuil">
+		<div id="Accueil">
 			<canvas id="space"></canvas>
-			<div id="contentAcceuil">
-				
+			<div id="contentAccueil">
+				<img
+					src="/public/assets/logoJeuxSansFond.png"
+					alt="logo du jeux"
+					id="imgLogoAccueil"
+				/>
+
+				<form class="form">
+					<div class="title">
+						Bienvenue,<br /><span>que la force soit avec toi </span>
+					</div>
+					<input
+						class="input"
+						name="pseudo"
+						placeholder="Pseudo"
+						type="email"
+					/>
+
+					<div class="diffBtn">
+						<button class="chooseDiffbtn">Facile</button>
+						<button class="chooseDiffbtn">Moyen</button>
+						<button class="chooseDiffbtn">Difficile</button>
+					</div>
+
+					<button class="button-confirm">jouer →</button>
+				</form>
 			</div>
 		</div>
 	</body>
