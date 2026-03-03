@@ -5,15 +5,16 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Warsteroïds - La menace Dinosaure</title>
 
-		<link rel="stylesheet" href="./public/css/main.css" />
+		<link rel="stylesheet" href="/css/Accueil.css" />
+		<link rel="stylesheet" href="/css/Style.css" />
 		<script type="module" src="/src/main.js" defer></script>
 	</head>
 	<body>
-		<div id="Accueil">
+		<div id="Accueil" class="active">
 			<canvas id="space"></canvas>
-			<div id="contentAccueil">
+			<div id="contentAccueilForm">
 				<img
-					src="/public/assets/logoJeuxSansFond.png"
+					src="/assets/logoJeuxSansFond.png"
 					alt="logo du jeux"
 					id="imgLogoAccueil"
 				/>
@@ -28,15 +29,21 @@
 						placeholder="Pseudo"
 						type="email"
 					/>
-
+					<select name="selectPerso" id="selectPerso" title="titre">
+						<option value="">-- Votre perso --</option>
+						<option value="perso1">Tino le dino</option>
+						<option value="perso2">Tino le dino</option>
+						<option value="perso3">Tino le dino</option>
+						<option value="perso4">Tino le dino</option>
+					</select>
 					<div class="diffBtn">
 						<button class="chooseDiffbtn">Facile</button>
 						<button class="chooseDiffbtn">Moyen</button>
 						<button class="chooseDiffbtn">Difficile</button>
 					</div>
-
 					<button class="button-confirm">jouer →</button>
 				</form>
+
 			</div>
 		</div>
 	</body>
