@@ -3,3 +3,13 @@
 	margin: 0;
 	padding: 0;
 }
+
+#Acceuil {
+	margin: 0;
+	overflow: hidden;
+	background: black;
+}
+
+#Acceuil canvas {
+	display: block;
+}
