@@ -10,38 +10,41 @@
 		<script type="module" src="/src/main.js" defer></script>
 	</head>
 	<body>
-		<div id="Accueil" class="active">
+		<main>
 			<canvas id="space"></canvas>
-			<div id="contentAccueilForm">
-				<img
-					src="/assets/logoJeuxSansFond.png"
-					alt="logo du jeux"
-					id="imgLogoAccueil"
-				/>
-
-				<form class="form" method="post">
-					<div class="title">
-						Bienvenue,<br /><span>que la force soit avec toi </span>
-					</div>
-					<input
-						class="input"
-						name="pseudo"
-						placeholder="Pseudo"
-						type="text"
+			<div id="Accueil" class="active">
+				<div id="contentAccueilForm">
+					<img
+						src="/assets/logoJeuxSansFond.png"
+						alt="logo du jeux"
+						id="imgLogoAccueil"
 					/>
-					<select name="selectPerso" id="selectPerso" title="titre">
-						<option value="">-- Votre perso --</option>
-						<option value="perso1">Tino le dino</option>
-						<option value="perso2">Tino le dino</option>
-						<option value="perso3">Tino le dino</option>
-						<option value="perso4">Tino le dino</option>
-					</select>
-					<button class="button-confirm">jouer →</button>
-				</form>
-				<div class="containerBtn">
-					<button class="btnStyleAcceuil">Crédits</button>
+
+					<form class="form" method="post">
+						<div class="title">
+							Bienvenue,<br /><span>que la force soit avec toi </span>
+						</div>
+						<input
+							class="input"
+							name="pseudo"
+							placeholder="Pseudo"
+							type="text"
+						/>
+						<select name="selectPerso" id="selectPerso" title="titre">
+							<option value="">-- Votre perso --</option>
+							<option value="perso1">Tino le dino</option>
+							<option value="perso2">Tino le dino</option>
+							<option value="perso3">Tino le dino</option>
+							<option value="perso4">Tino le dino</option>
+						</select>
+						<button class="button-confirm">jouer →</button>
+					</form>
+					<div class="containerBtn">
+						<button class="btnStyleAcceuil">Crédits</button>
+					</div>
 				</div>
 			</div>
-		</div>
+			<div id="choixJeu"></div>
+		</main>
 	</body>
 </html>
