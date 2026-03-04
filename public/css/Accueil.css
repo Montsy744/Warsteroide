@@ -5,17 +5,6 @@
 	--main-color: #bfca1b;
 }
 
-#Accueil {
-	width: 100vw;
-	height: 100vh;
-	margin: 0;
-	overflow: hidden;
-	color: white;
-	display: none;
-	position: fixed;
-	z-index: 10;
-}
-
 #contentAccueilForm {
 	width: 100vw;
 	height: 100vh;

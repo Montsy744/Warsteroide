@@ -8,8 +8,19 @@ main {
 	background-color: black;
 }
 
+.view {
+	min-width: 100vw;
+	min-height: 100vh;
+	margin: 0;
+	overflow: hidden;
+	color: white;
+	display: none;
+	position: fixed;
+	z-index: 10;
+}
+
 .active {
-    display: block !important;
+	display: block !important;
 }
 
 canvas {
