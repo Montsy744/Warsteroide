@@ -5,33 +5,9 @@
 	--main-color: #bfca1b;
 }
 
-#Accueil {
-	width: 100vw;
-	height: 100vh;
-	margin: 0;
-	overflow: hidden;
-	background: black;
-	color: white;
-	display: none;
-}
-
-#Accueil canvas {
-	width: 100vw;
-	height: 100vh;
-	display: block;
-	position: fixed;
-	top: 0;
-	left: 0;
-	z-index: 1;
-}
-
 #contentAccueilForm {
-	position: fixed;
-	z-index: 10;
-
 	width: 100vw;
 	height: 100vh;
-
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -104,7 +80,7 @@ select#selectPerso {
 	padding: 5px 10px;
 	outline: none;
 	cursor: pointer;
-	appearance: none; /* supprime la flèche native */
+	appearance: none; 
 }
 
 #selectPerso option {

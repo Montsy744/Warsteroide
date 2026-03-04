@@ -31,11 +31,11 @@ export class Space {
 		this.ctx.fillStyle = 'white';
 
 		this.stars.forEach(star => {
-			star.y += star.speed;
+			star.x -= star.speed;
 
-			if (star.y > this.canvas.height) {
-				star.y = 0;
-				star.x = Math.random() * this.canvas.width;
+			if (star.x < 0) {
+				star.x = window.innerWidth;
+				star.y = Math.random() * this.canvas.width;
 			}
 
 			this.ctx.beginPath();
