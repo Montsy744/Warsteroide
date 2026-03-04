@@ -1,6 +1,6 @@
 export class Space {
 	stars = [];
-	STAR_COUNT = 300;
+	STAR_COUNT = 500;
 
 	constructor(canvas) {
 		this.canvas = canvas;

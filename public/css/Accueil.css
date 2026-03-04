@@ -1,3 +1,10 @@
+:root {
+	--input-focus: #eeff00;
+	--font-color: #bfca1b;
+	--font-color-sub: #ffffff;
+	--main-color: #bfca1b;
+}
+
 #Accueil {
 	width: 100vw;
 	height: 100vh;
@@ -36,10 +43,6 @@
 }
 
 .form {
-	--input-focus: #eeff00;
-	--font-color: #bfca1b;
-	--font-color-sub: #ffffff;
-	--main-color: #bfca1b;
 	padding: 20px;
 	background: transparent;
 	display: flex;
@@ -114,12 +117,12 @@ select#selectPerso {
 }
 
 .button-confirm:active,
-.chooseDiffbtn:active {
+.btnStyleAcceuil:active {
 	box-shadow: 0px 0px var(--main-color);
 	transform: translate(3px, 3px);
 }
 
-.chooseDiffbtn {
+.btnStyleAcceuil {
 	margin: 50px 10px 10px 10px;
 	width: 120px;
 	height: 40px;
