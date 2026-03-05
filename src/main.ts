@@ -5,11 +5,11 @@ import ChoixJeuView from './view/ChoixJeuView';
 import Router from './Router/Router';
 import Route from './Router/Route';
 
-const canvas = document.getElementById('space');
+const canvas : HTMLCanvasElement = document.getElementById('space') as HTMLCanvasElement;
 new Space(canvas);
 
-const AccueilVue = new AccueilView(document.querySelector('#Accueil'));
-const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu'));
+const AccueilVue = new AccueilView(document.querySelector('#Accueil')!);
+const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu')!);
 
 Router.routes = [
 	new Route('/', AccueilVue),
