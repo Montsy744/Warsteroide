@@ -1,11 +1,6 @@
 import type View from '../view/View';
 
-export default class Route {
+export default interface Route {
 	path: String;
 	view: View;
-
-	constructor(path: String, vue: View) {
-		this.path = path;
-		this.view = vue;
-	}
 }
