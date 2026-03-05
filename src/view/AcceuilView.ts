@@ -2,12 +2,11 @@ import Router from "../Router";
 import View from "./View"
 
 export default class AccueilView extends View {
-    constructor(element) {
+    constructor(element : HTMLElement) {
         super(element);
 
         this.element
-            .querySelector('#contentAccueilForm form')
-            .addEventListener('submit', e => this.handleSubmit(e));
+            .querySelector('#contentAccueilForm form')?.addEventListener('submit', e => this.handleSubmit(e));
     }
 
     show() {
@@ -18,8 +17,8 @@ export default class AccueilView extends View {
         super.hide()
     }
 
-    handleSubmit(e) {
+    handleSubmit(e : Event) {
         e.preventDefault();
-        Router.navigate('/choixJeu');
+        Router.navigate('/choixJeu');   
     }
 }
