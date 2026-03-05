@@ -1,10 +1,15 @@
+import type Star from "./Stars";
+
 export class Space {
-	stars = [];
+	canvas : HTMLCanvasElement;
+	ctx : CanvasRenderingContext2D;
+
+	stars : Array<Star>= [];
 	STAR_COUNT = 500;
 
-	constructor(canvas) {
+	constructor(canvas : HTMLCanvasElement) {
 		this.canvas = canvas;
-		this.ctx = canvas.getContext('2d');
+		this.ctx = canvas.getContext('2d')!;
 
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight;
