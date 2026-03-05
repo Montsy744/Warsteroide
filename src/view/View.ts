@@ -4,7 +4,7 @@ export default class View {
 	 */
 	element;
 
-	constructor(element) {
+	constructor(element: HTMLElement) {
 		this.element = element;
 	}
 
