@@ -1,24 +1,25 @@
-import Router from "../Router";
-import View from "./View"
+import Router from '../Router/Router';
+import View from './View';
 
 export default class AccueilView extends View {
-    constructor(element : HTMLElement) {
-        super(element);
+	constructor(element: HTMLElement) {
+		super(element);
 
-        this.element
-            .querySelector('#contentAccueilForm form')?.addEventListener('submit', e => this.handleSubmit(e));
-    }
+		this.element
+			.querySelector('#contentAccueilForm form')
+			?.addEventListener('submit', e => this.handleSubmit(e));
+	}
 
-    show() {
-        super.show();
-    }
+	show() {
+		super.show();
+	}
 
-    hide() {
-        super.hide()
-    }
+	hide() {
+		super.hide();
+	}
 
-    handleSubmit(e : Event) {
-        e.preventDefault();
-        Router.navigate('/choixJeu');   
-    }
+	handleSubmit(e: Event) {
+		e.preventDefault();
+		Router.navigate('/choixJeu');
+	}
 }

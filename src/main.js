@@ -1,17 +1,18 @@
-import { Space } from "./space";
-import AccueilView from "./view/AcceuilView";
-import ChoixJeuView from "./view/ChoixJeuView";
+import { Space } from './space';
+import AccueilView from './view/AcceuilView';
+import ChoixJeuView from './view/ChoixJeuView';
 
-import Router from "./Router";
+import Router from './Router/Router';
+import Route from './Router/Route';
 
-const canvas = document.getElementById('space'); 
+const canvas = document.getElementById('space');
 new Space(canvas);
 
 const AccueilVue = new AccueilView(document.querySelector('#Accueil'));
-const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu'))
+const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu'));
 
 Router.routes = [
-    { path: '/', view: AccueilVue },
-    { path: '/choixJeu', view: choixJeuVue },
+	new Route('/', AccueilVue),
+    new Route('/choixJeu', choixJeuVue)
 ];
 Router.navigate('/');
