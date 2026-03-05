@@ -6,14 +6,14 @@
 		<title>Warsteroïds - La menace Dinosaure</title>
 
 		<link rel="stylesheet" href="/css/Accueil.css" />
-		<link rel="stylesheet" href="/css/ChoixJeu.css">
+		<link rel="stylesheet" href="/css/ChoixJeu.css" />
 
 		<link rel="stylesheet" href="/css/Style.css" />
 		<script type="module" src="/src/main.js" defer></script>
 	</head>
 	<body>
 		<main>
-			<canvas id="space"></canvas>
+			<canvas id="bgCanva"></canvas>
 			<div id="Accueil" class="view">
 				<div id="contentAccueilForm">
 					<img
@@ -48,18 +48,23 @@
 			</div>
 			<div id="choixJeu" class="view">
 				<div id="contentChoixJeu">
-					<button class="btnStyleChoixJeu joinGame">Rejoindre Une Partie</button>
+					<button class="btnStyleChoixJeu joinGame">
+						Rejoindre Une Partie
+					</button>
 					<button class="btnStyleChoixJeu newGame">Nouvelle Partie</button>
 					<button class="btnStyleChoixJeu history">Mode Histoire</button>
 				</div>
 			</div>
-				<div id="ChoixDiff">
-					<div id="contentChoixJeu">
+			<div id="vueJeu">
+				<canvas id="game"></canvas>
+			</div>
+			<div id="ChoixDiff">
+				<div id="contentChoixJeu">
 					<button class="btnStyleDiffF facile">Facile</button>
 					<button class="btnStyleDiffM moyen">Moyen</button>
 					<button class="btnStyleDiffD difficile">Difficile</button>
 				</div>
-				</div>
+			</div>
 		</main>
 	</body>
 </html>

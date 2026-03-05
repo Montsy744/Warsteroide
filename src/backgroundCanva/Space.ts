@@ -5,7 +5,7 @@ export class Space {
 	ctx : CanvasRenderingContext2D;
 
 	stars : Array<Star>= [];
-	STAR_COUNT = 500;
+	STAR_COUNT = 1000;
 
 	constructor(canvas : HTMLCanvasElement) {
 		this.canvas = canvas;

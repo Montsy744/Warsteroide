@@ -1,4 +1,3 @@
-import Router from '../Router/Router';
 import View from './View';
 
 export default class ChoixDiffView extends View {
