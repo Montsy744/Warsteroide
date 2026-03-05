@@ -1,3 +1,4 @@
+import Router from '../Router/Router';
 import View from './View';
 
 export default class ChoixJeuView extends View {
@@ -14,6 +15,7 @@ export default class ChoixJeuView extends View {
             .querySelector('.newGame')?.addEventListener('click', e => {
                 e.preventDefault();
                 /*code pour lancer une nouvel partie*/
+                Router.navigate('/choixDiff');
             });
 
         this.element
