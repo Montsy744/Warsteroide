@@ -125,3 +125,28 @@ select#selectPerso {
 	color: var(--font-color);
 	cursor: pointer;
 }
+
+select#selectdiff {
+	width: 250px;
+	height: 40px;
+	border-radius: 5px;
+	border: 2px solid var(--main-color);
+	background-color: var(--bg-color);
+	box-shadow: 4px 4px var(--main-color);
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--font-color-sub);
+	padding: 5px 10px;
+	outline: none;
+	cursor: pointer;
+	appearance: none; 
+}
+
+#selectdiff option {
+	background-color: #111;
+	color: var(--font-color-sub);
+}
+
+#selectdiff:focus {
+	border: 2px solid var(--input-focus);
+}
