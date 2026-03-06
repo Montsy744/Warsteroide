@@ -1,6 +1,8 @@
 import Entite from "./Entite";
 
 export default class Joueur extends Entite {
+    public static joueurs: Joueur[] = [];
+    
     score : number;
     is_invincible : boolean;
 
@@ -8,5 +10,7 @@ export default class Joueur extends Entite {
         super(nom, image_path, vie_max, vitesse);
         this.score = 0;
         this.is_invincible = false;
+
+        Joueur.joueurs.push(this);
     }
 }
