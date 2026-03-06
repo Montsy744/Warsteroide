@@ -48,16 +48,3 @@
     cursor: pointer;
 }
 
-.btnStyleDiffF:active {
-    box-shadow: 0px 0px var(--main-color);
-    transform: translate(3px, 3px);
-}
-.btnStyleDiffM:active {
-    box-shadow: 0px 0px var(--main-color);
-    transform: translate(3px, 3px);
-}
-.btnStyleDiffD:active {
-    box-shadow: 0px 0px var(--main-color);
-    transform: translate(3px, 3px);
-}
-

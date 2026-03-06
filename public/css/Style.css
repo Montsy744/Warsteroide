@@ -30,5 +30,19 @@ canvas {
 	position: fixed;
 	top: 0;
 	left: 0;
+}
+
+#bgCanva {
 	z-index: 1;
+}
+
+.button-confirm:active,
+.btnStyleAcceuil:active,
+.lanceGame:active, 
+.btnStyleDiffM:active,
+.btnStyleDiffF:active,
+.btnStyleDiffD:active,
+.btnStyleChoixJeu:active   {
+	box-shadow: 0px 0px var(--main-color);
+	transform: translate(3px, 3px);
 }
