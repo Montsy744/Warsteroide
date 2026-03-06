@@ -19,6 +19,9 @@ export default class AccueilView extends View {
 	}
 
 	handleSubmit(e: Event) {
+		// Si il y a les variables du formulaire, les récupérer et créer un joueur
+		// et on exporte ce joueur, puis on Router.navigate
+		// Sinon : On indique qu'il faut remplir le formulaire, et on reste
 		e.preventDefault();
 		Router.navigate('/choixJeu');
 	}
