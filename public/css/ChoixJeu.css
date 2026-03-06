@@ -19,8 +19,3 @@
 	color: var(--font-color);
 	cursor: pointer;
 }
-
-.btnStyleChoixJeu:active {
-	box-shadow: 0px 0px var(--main-color);
-	transform: translate(3px, 3px);
-}
