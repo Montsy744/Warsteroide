@@ -11,13 +11,13 @@ new Space(canvas);
 
 const AccueilVue = new AccueilView(document.querySelector('#Accueil')!);
 const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu')!);
-const gameVue = new GameView(document.querySelector('#vueJeu')!);
 const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!);
+const gameVue = new GameView(document.querySelector('#vueJeu')!);
 
 Router.routes = [
 	{ path:'/', view: AccueilVue },
     { path:'/choixJeu',view: choixJeuVue },
-    { path:'/game', view: gameVue },
-    { path:'/choixDiff', view: ChoixDiff }
+    { path:'/choixDiff', view: ChoixDiff },
+    { path:'/game', view: gameVue }
 ];
 Router.navigate('/');
