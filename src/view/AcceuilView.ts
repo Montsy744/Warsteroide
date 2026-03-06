@@ -40,6 +40,7 @@ export default class AccueilView extends View {
 			alert("Le pseudo doit contenir entre 3 et 16 caractères");
 			return;
 		}
+		
 		const pseudoPattern = new RegExp('^[a-zA-Z0-9_-]+$');
 		if (!pseudoPattern.test(pseudo)) {
 			alert("Le pseudo ne peut contenir que des lettres, chiffres, - ou _");
