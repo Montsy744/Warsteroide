@@ -6,13 +6,21 @@
     max-height: 100vh;
 }
 
+#contentViewGame {
+	z-index: 15;
+	position: fixed;
+	width: 100vw;
+	height: 100vh;
+	top: 0;
+	left: 0;
+}
+
 .lanceGame {
     margin: 50px 10px 10px 10px;
 	width: 120px;
 	height: 40px;
 	border-radius: 5px;
 	border: 2px solid var(--main-color);
-	background-color: var(--bg-color);
 	box-shadow: 4px 4px var(--main-color);
 	font-size: 17px;
 	font-weight: 600;

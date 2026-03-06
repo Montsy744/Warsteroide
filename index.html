@@ -7,7 +7,10 @@
 		<link rel="stylesheet" href="/css/Accueil.css" />
 		<link rel="stylesheet" href="/css/ChoixJeu.css" />
 		<link rel="stylesheet" href="/css/ChoixDiff.css" />
+		<link rel="stylesheet" href="/css/Game.css" />
+
 		<link rel="stylesheet" href="/css/Style.css" />
+
 		<script type="module" src="/src/main.js" defer></script>
 	</head>
 	<body>
@@ -54,8 +57,12 @@
 					<button class="btnStyleChoixJeu history">Mode Histoire</button>
 				</div>
 			</div>
-			<div id="vueJeu">
+			<div id="vueJeu" class="view">
 				<canvas id="game"></canvas>
+				<div id="contentViewGame">
+					<button class="lanceGame">Jouer</button>
+				</div>
+				
 			</div>
 			<div id="ChoixDiff" class="view">
 				<div id="contentChoixDiff">
