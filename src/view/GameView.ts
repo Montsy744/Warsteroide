@@ -91,8 +91,38 @@ export default class GameView extends View {
 		console.log("joueur vie", joueur.vie);
 	}
 
-	
+	dessinerInterface() {
+        const j = Joueur.joueurs[0];
+        this.ctx.fillStyle = 'white';
+        this.ctx.font = 'bold 16px Arial';
 
+        // PV : afficher la barre de vie du joueur
+		const margin = 20;  
+		const barWidth = 200;
+		const barHeight = 25;  
+		
+		this.ctx.fillStyle = 'rgba(0, 255, 55, 0.95)';
+		this.ctx.fillRect(this.canvas.width - margin - barWidth, margin, barWidth, barHeight);
+		this.ctx.fillText(`${j.vie} / ${j.vie_max}`, this.canvas.width - margin - barWidth/2, margin + barHeight - 7);
+
+        if (this.imgJoueur.complete) {
+        this.ctx.drawImage(
+            this.imgJoueur,
+            j.pos_x - 32,
+            j.pos_y - 32,
+            64, 64
+        );
+        }
+
+        // pseudo joueur
+        this.ctx.fillStyle = 'white';;
+        this.ctx.textAlign = 'center';
+        this.ctx.fillText(j.nom, j.pos_x, j.pos_y - 45);
+        //aff score
+        this.ctx.fillText(`Score: ${j.score}`, 40, 30);
+       
+    }
+	
 	show() {
 		super.show();
 	}
@@ -100,10 +130,11 @@ export default class GameView extends View {
 	hide() {
 		super.hide();
 	}
-	
+
 	lancerJeu() {
         const loop = () => {
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+			this.dessinerInterface();
             requestAnimationFrame(loop);
         };
         loop();
