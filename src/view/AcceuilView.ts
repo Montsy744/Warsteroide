@@ -52,16 +52,16 @@ export default class AccueilView extends View {
 
 		switch (perso) {
 			case "perso1": // Tinoratops
-				image_path = "/assets/perso1.png"; // TODO asset
+				image_path = "/assets/perso1.jpg"; // TODO asset
 				break;
 			case "perso2": // Evaraptor
-				image_path = "/assets/perso2.png"; // TODO asset
+				image_path = "/assets/perso2.jpg"; // TODO asset
 				break;
 			case "perso3": // Hugosaure
-				image_path = "/assets/perso3.png"; // TODO asset
+				image_path = "/assets/perso3.jpg"; // TODO asset
 				break;
 			case "perso4": // Neofritschus
-				image_path = "/assets/perso4.png"; // TODO asset
+				image_path = "/assets/perso4.jpg"; // TODO asset
 				break;
 		}
 
