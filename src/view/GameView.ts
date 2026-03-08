@@ -1,8 +1,13 @@
+import Joueur from '../entite/Joueur';
 import View from './View';
 
 export default class GameView extends View {
 	canvas: HTMLCanvasElement;
 	ctx: CanvasRenderingContext2D;
+	imgJoueur: HTMLImageElement = new Image();
+	nomJoueur: string = "";
+	score: number = 0;
+	joueur_vie: number = 0;
 
 	constructor(element: HTMLElement) {
 		super(element);
@@ -10,7 +15,6 @@ export default class GameView extends View {
 		this.ctx = this.canvas.getContext('2d')!;
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight;
-
         const btnLancerPartie = this.element.querySelector('#contentViewGame .lanceGame') as HTMLButtonElement;
 
         btnLancerPartie.addEventListener('click', (e) => {
@@ -23,6 +27,7 @@ export default class GameView extends View {
 
 
 	decompte() {
+		this.initJoueur();
 		const sequence = [
 			'/assets/3-removebg-preview.png',
 			'/assets/2-removebg-preview.png',
@@ -36,6 +41,7 @@ export default class GameView extends View {
 			if (index >= sequence.length) {
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 				//code de lancement de jeu
+				this.lancerJeu();
 				return;
 			}
 
@@ -50,12 +56,42 @@ export default class GameView extends View {
 				this.ctx.drawImage(img, x, y);
 
 				index++;
-				setTimeout(afficherSuivant, 1000); // prochaine image dans 1 seconde
+				setTimeout(afficherSuivant, 10); // prochaine image dans 1 seconde (1000)
 			};
 		};
 
 		afficherSuivant();
 	}
+
+	initJoueur() {
+		const joueur = Joueur.joueurs[0];
+		const diff = localStorage.getItem('difficulte');
+		console.log( "tableau", Joueur.joueurs[0]);
+		console.log( "joueur", Joueur.joueurs);
+
+		switch (diff) {
+            case 'facile':
+                joueur.vie_max = 5;
+                break;
+            case 'moyen':
+                joueur.vie_max = 3;
+                break;
+            case 'difficile':
+                joueur.vie_max = 1;
+                break;
+        }
+		joueur.vie = joueur.vie_max;
+		this.joueur_vie = joueur.vie;
+		this.imgJoueur.src = joueur.image_path;
+		this.nomJoueur = joueur.nom;
+		this.score = joueur.score;
+		joueur.pos_x = 64;
+    	joueur.pos_y = this.canvas.height /2;
+		console.log("joueur vie max", joueur.vie_max);
+		console.log("joueur vie", joueur.vie);
+	}
+
+	
 
 	show() {
 		super.show();
@@ -64,4 +100,12 @@ export default class GameView extends View {
 	hide() {
 		super.hide();
 	}
+	
+	lancerJeu() {
+        const loop = () => {
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+            requestAnimationFrame(loop);
+        };
+        loop();
+    }
 }
