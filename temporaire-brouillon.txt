@@ -17,21 +17,21 @@ leur projet a finalement vu le jour.
 Ce jeu est le fruit du travail de :
 
 Hugo Straseele
-Alias : 
+Alias : Hugosaure
 Pilote principal du code
 Jeu vidéo préféré : Days Gone
 Contribution au projet : %
 
 Eva Chen
-Alias : 
+Alias : Evaraptor
 Architecte du gameplay
-Jeu vidéo préféré : 
+Jeu vidéo préféré : Doki Doki Litterature Club
 Contribution au projet :  %
 
 Valentino Paganin
-Alias : 
+Alias : Tinoratops
 Maître des bugs et des corrections
-Jeu vidéo préféré :
+Jeu vidéo préféré : 
 Contribution au projet :  %
 
 Équipe 1 : Les papas pingouins
