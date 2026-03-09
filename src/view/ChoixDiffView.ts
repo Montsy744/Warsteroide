@@ -8,18 +8,21 @@ constructor(element : HTMLElement) {
 		this.element
             .querySelector('.facile')?.addEventListener('click', e => {
                 e.preventDefault();
+                localStorage.setItem('difficulte', 'facile');
                 Router.navigate('/game');
             });
 
         this.element
             .querySelector('.moyen')?.addEventListener('click', e => {
                 e.preventDefault();
+                localStorage.setItem('difficulte', 'moyen');
                 Router.navigate('/game');
             });
 
         this.element
             .querySelector('.difficile')?.addEventListener('click', e => {
                 e.preventDefault();
+                localStorage.setItem('difficulte', 'difficile');
                 Router.navigate('/game');
             });
 	}
