@@ -1,14 +1,17 @@
+import type { Space } from '../backgroundCanva/Space';
 import Joueur from '../entite/Joueur';
 import View from './View';
 
 export default class GameView extends View {
 	canvas: HTMLCanvasElement;
+	space: Space;
 	ctx: CanvasRenderingContext2D;
 	imgJoueur: HTMLImageElement = new Image();
 	joueur: Joueur;
 
-	constructor(element: HTMLElement) {
+	constructor(element: HTMLElement, space: Space) {
 		super(element);
+		this.space = space;
 		this.joueur = new Joueur('temp', '/assets/temp.jpg', 1, 1); // Joueur temporaire pour éviter problèmes de compilation
 		this.canvas = this.element.querySelector('#game') as HTMLCanvasElement;
 		this.ctx = this.canvas.getContext('2d')!;
@@ -86,7 +89,7 @@ export default class GameView extends View {
 		console.log('joueur vie max', this.joueur.vie_max);
 		console.log('joueur vie', this.joueur.vie);
 	}
-	
+
 	deplacerJoueur(dx: number, dy: number) {
 		this.joueur.pos_x += dx * this.joueur.vitesse * this.joueur.coef_vitesse;
 		this.joueur.pos_y += dy * this.joueur.vitesse * this.joueur.coef_vitesse;
@@ -163,6 +166,9 @@ export default class GameView extends View {
 	}
 
 	lancerJeu() {
+
+		this.space.setSpeed(4); // augmentation de la vitesse des étoiles
+
 		const loop = () => {
 			this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 			this.dessinerInterface();
