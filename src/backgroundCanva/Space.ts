@@ -50,4 +50,10 @@ export class Space {
 
 		requestAnimationFrame(this.animateStars);
 	}
+
+	setSpeed(speed: number) {
+		this.stars.forEach(star => {
+			star.speed = star.speed * speed
+		});
+	}
 }

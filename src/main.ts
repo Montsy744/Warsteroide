@@ -7,12 +7,12 @@ import GameView from './view/GameView';
 import Router from './Router/Router';
 
 const canvas : HTMLCanvasElement = document.getElementById('bgCanva') as HTMLCanvasElement;
-new Space(canvas);
+const space = new Space(canvas);
 
 const AccueilVue = new AccueilView(document.querySelector('#Accueil')!);
 const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu')!);
 const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!);
-const gameVue = new GameView(document.querySelector('#vueJeu')!);
+const gameVue = new GameView(document.querySelector('#vueJeu')!, space);
 
 Router.routes = [
 	{ path:'/', view: AccueilVue },

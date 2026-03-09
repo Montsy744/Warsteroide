@@ -25,50 +25,53 @@
 					/>
 
 					<form class="form" method="post">
-						<div class="title">
+						<div class="title futur">
 							Bienvenue,<br /><span>que la force soit avec toi </span>
 						</div>
 						<input
-							class="input"
+							class="input futur"
 							name="pseudo"
 							placeholder="Pseudo"
 							type="text"
 						/>
 						<select name="selectPerso" id="selectPerso" title="titre">
-							<option value="">-- Votre perso --</option>
-							<option value="perso1">Tinoratops</option>
-							<option value="perso2">Evaraptor</option>
-							<option value="perso3">Hugosaure</option>
-							<option value="perso4">Neofritschus</option>
+							<option value="" class="futur">-- Votre perso --</option>
+							<option value="perso1" class="futur">Tinoratops</option>
+							<option value="perso2" class="futur">Evaraptor</option>
+							<option value="perso3" class="futur">Hugosaure</option>
+							<option value="perso4" class="futur">Neofritschus</option>
 						</select>
-						<button class="button-confirm">Jouer →</button>
+						<button class="button-confirm futur">Jouer →</button>
 					</form>
 					<div class="containerBtn">
-						<button class="btnStyleAcceuil">Crédits</button>
+						<button class="btnStyleAcceuil futur">Crédits</button>
 					</div>
 				</div>
 			</div>
 			<div id="choixJeu" class="view">
 				<div id="contentChoixJeu">
-					<button class="btnStyleChoixJeu joinGame">
+					<button class="btnStyleChoixJeu joinGame futur">
 						Rejoindre Une Partie
 					</button>
-					<button class="btnStyleChoixJeu newGame">Nouvelle Partie</button>
-					<button class="btnStyleChoixJeu history">Mode Histoire</button>
+					<button class="btnStyleChoixJeu newGame futur">Nouvelle Partie</button>
+					<button class="btnStyleChoixJeu history futur">Mode Histoire</button>
 				</div>
 			</div>
 			<div id="vueJeu" class="view">
 				<canvas id="game"></canvas>
 				<div id="contentViewGame">
-					<button class="lanceGame">Jouer</button>
+					<button class="lanceGame futur">Jouer</button>
+					<div class="life"></div>
+					<div class="score"></div>
+					
 				</div>
 				
 			</div>
 			<div id="ChoixDiff" class="view">
 				<div id="contentChoixDiff">
-					<button class="btnStyleDiffF facile">Facile</button>
-					<button class="btnStyleDiffM moyen">Moyen</button>
-					<button class="btnStyleDiffD difficile">Difficile</button>
+					<button class="btnStyleDiffF facile futur">Facile</button>
+					<button class="btnStyleDiffM moyen futur">Moyen</button>
+					<button class="btnStyleDiffD difficile futur">Difficile</button>
 				</div>
 			</div>
 		</main>
