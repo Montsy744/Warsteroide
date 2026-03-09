@@ -28,5 +28,33 @@
 	cursor: pointer;
 
     position: fixed;
-    bottom: 10;
+    bottom: 10vh;
+	left: 50%;
+    transform: translate(-50%, 50%);
 }
+
+.life img {
+	width: 50px;
+	margin: 5px;
+}
+
+.life {
+	min-width: 200px;
+	margin: 20px;
+	height: 25px;
+
+	position: fixed;
+	top: 10px;
+	right: 10px;
+}
+
+.score {
+	min-width: 200px;
+	margin: 20px;
+	height: 25px;
+
+	position: fixed;
+	top: 10px;
+	left: 10px;
+}
+
