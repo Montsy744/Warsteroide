@@ -5,12 +5,11 @@ export default class GameView extends View {
 	canvas: HTMLCanvasElement;
 	ctx: CanvasRenderingContext2D;
 	imgJoueur: HTMLImageElement = new Image();
-	nomJoueur: string = "";
-	score: number = 0;
-	joueur_vie: number = 0;
+	joueur: Joueur;
 
 	constructor(element: HTMLElement) {
 		super(element);
+		this.joueur = new Joueur("temp", "/assets/temp.jpg", 1, 1); // Joueur temporaire pour éviter problèmes de compilation
 		this.canvas = this.element.querySelector('#game') as HTMLCanvasElement;
 		this.ctx = this.canvas.getContext('2d')!;
 		this.canvas.width = window.innerWidth;
@@ -64,35 +63,31 @@ export default class GameView extends View {
 	}
 
 	initJoueur() {
-		const joueur = Joueur.joueurs[0];
+		this.joueur = Joueur.joueurs[1];
 		const diff = localStorage.getItem('difficulte');
-		console.log( "tableau", Joueur.joueurs[0]);
+		console.log( "tableau", Joueur.joueurs[1]);
 		console.log( "joueur", Joueur.joueurs);
 
 		switch (diff) {
             case 'facile':
-                joueur.vie_max = 5;
+                this.joueur.vie_max = 5;
                 break;
             case 'moyen':
-                joueur.vie_max = 3;
+                this.joueur.vie_max = 3;
                 break;
             case 'difficile':
-                joueur.vie_max = 1;
+                this.joueur.vie_max = 1;
                 break;
         }
-		joueur.vie = joueur.vie_max;
-		this.joueur_vie = joueur.vie;
-		this.imgJoueur.src = joueur.image_path;
-		this.nomJoueur = joueur.nom;
-		this.score = joueur.score;
-		joueur.pos_x = 64;
-    	joueur.pos_y = this.canvas.height /2;
-		console.log("joueur vie max", joueur.vie_max);
-		console.log("joueur vie", joueur.vie);
+		this.joueur.vie = this.joueur.vie_max;
+		this.joueur.pos_x = 64;
+    	this.joueur.pos_y = this.canvas.height /2;
+		this.imgJoueur.src = this.joueur.image_path;
+		console.log("joueur vie max", this.joueur.vie_max);
+		console.log("joueur vie", this.joueur.vie);
 	}
 
 	dessinerInterface() {
-        const j = Joueur.joueurs[0];
         this.ctx.fillStyle = 'white';
         this.ctx.font = 'bold 16px Arial';
 
@@ -103,13 +98,13 @@ export default class GameView extends View {
 		
 		this.ctx.fillStyle = 'rgba(0, 255, 55, 0.95)';
 		this.ctx.fillRect(this.canvas.width - margin - barWidth, margin, barWidth, barHeight);
-		this.ctx.fillText(`${j.vie} / ${j.vie_max}`, this.canvas.width - margin - barWidth/2, margin + barHeight - 7);
+		this.ctx.fillText(`${this.joueur.vie} / ${this.joueur.vie_max}`, this.canvas.width - margin - barWidth/2, margin + barHeight - 7);
 
         if (this.imgJoueur.complete) {
         this.ctx.drawImage(
             this.imgJoueur,
-            j.pos_x - 32,
-            j.pos_y - 32,
+            this.joueur.pos_x - 32,
+            this.joueur.pos_y - 32,
             64, 64
         );
         }
@@ -117,11 +112,18 @@ export default class GameView extends View {
         // pseudo joueur
         this.ctx.fillStyle = 'white';;
         this.ctx.textAlign = 'center';
-        this.ctx.fillText(j.nom, j.pos_x, j.pos_y - 45);
+        this.ctx.fillText(this.joueur.nom, this.joueur.pos_x, this.joueur.pos_y - 45);
         //aff score
-        this.ctx.fillText(`Score: ${j.score}`, 40, 30);
-       
+        this.ctx.fillText(`Score: ${this.joueur.score}`, 40, 30);
     }
+
+	deplacerJoueur(dx: number, dy: number) {
+		this.joueur.pos_x += dx * this.joueur.vitesse * this.joueur.coef_vitesse;
+		this.joueur.pos_y += dy * this.joueur.vitesse * this.joueur.coef_vitesse;
+		// limite deplacement dans le canvas
+		this.joueur.pos_x = Math.max(0, Math.min(this.canvas.width - 64, this.joueur.pos_x));
+		this.joueur.pos_y = Math.max(0, Math.min(this.canvas.height - 64, this.joueur.pos_y));
+	}
 	
 	show() {
 		super.show();
@@ -136,7 +138,27 @@ export default class GameView extends View {
             this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 			this.dessinerInterface();
             requestAnimationFrame(loop);
+
+			window.addEventListener('keydown', event => {
+				console.log(`key property value is "${event.key}"`);
+				if (event.key === 'ArrowRight') {
+					this.deplacerJoueur(1, 0);
+				}
+				if (event.key === 'ArrowLeft') {
+					this.deplacerJoueur(-1, 0);
+				}
+				if (event.key === 'ArrowDown') {
+					this.deplacerJoueur(0, 1);
+				}
+				if (event.key === 'ArrowUp') {
+					this.deplacerJoueur(0, -1);
+				}
+		}
+	);
+
         };
         loop();
     }
+
+	
 }
