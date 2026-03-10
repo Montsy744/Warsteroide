@@ -1,13 +1,37 @@
-import Entite from "./Entite";
+import Entite from './Entite';
+import { EnnemiType } from './EnnemiType';
 
+// Interface qui définit la structure des stats d'un ennemi
+interface EnnemiConfig {
+    image_path: string;
+    vie_max: number;
+    vitesse: number;
+    score_on_kill: number;
+    poids: number;
+}
+
+// Dictionnaire qui associe chaque type d'ennemi à ses stats
+// Record<EnnemiType, EnnemiConfig> = objet dont les clés sont des EnnemiType et les valeurs des EnnemiConfig
+const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
+    [EnnemiType.METEOR]:   { image_path: '/assets/meteor.png',   vie_max: 1,  vitesse: 10, score_on_kill: 10,  poids: 1  },
+    [EnnemiType.COMETE]:     { image_path: '/assets/comete.png',     vie_max: 3, vitesse: 5, score_on_kill: 50,  poids: 5  },
+};
 
 export default class Ennemi extends Entite {
-    score_on_kill : number;
-    poids : number;
+    score_on_kill: number;
+    poids: number;
+    pos_x: number;
+    pos_y: number;
+    type: EnnemiType; // Stocke le type de l'ennemi
 
-    constructor(nom:string, image_path : string, vie_max : number, vitesse : number, score_on_kill : number, poids : number){
-        super(nom, image_path, vie_max, vitesse);
-        this.score_on_kill = score_on_kill;
-        this.poids = poids;
+    constructor(type: EnnemiType, x: number, y: number) {
+        // On récupère les stats correspondant au type passé en paramètre
+        const config = ENNEMI_CONFIGS[type];
+        super("", config.image_path, config.vie_max, config.vitesse);
+        this.type = type;
+        this.score_on_kill = config.score_on_kill;
+        this.poids = config.poids;
+        this.pos_x = x;
+        this.pos_y = y;
     }
 }
