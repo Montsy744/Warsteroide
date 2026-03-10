@@ -88,6 +88,18 @@ export default class Partie {
 		}
 	}
 
+    dessineEnnemi() {
+        for (const ennemi of this.ennemis) {
+				this.view.ctx.drawImage(
+					ennemi.image,
+					ennemi.pos_x,
+					ennemi.pos_y,
+					50,
+					50
+				);
+			}
+    }
+
 	play() {
 		const loop = (timestamp: number) => {
 			// timestamp représente le temps écoulé en ms depuis le lancement de la page (il est donner par requestAnimationFrame)
@@ -102,16 +114,8 @@ export default class Partie {
 
 			this.spawnEnemi(timestamp);
 			this.destroyEnnemi();
-
-			for (const ennemi of this.ennemis) {
-				this.view.ctx.drawImage(
-					ennemi.image,
-					ennemi.pos_x,
-					ennemi.pos_y,
-					50,
-					50
-				);
-			}
+            this.dessineEnnemi();
+			
 
 			if (this.isAlive) {
 				//vérif si le joueur est en vie
