@@ -61,6 +61,33 @@ export default class Partie {
 		this.ennemis.push(nouvelEnnemi);
 	}
 
+	spawnEnemi(timestamp: number) {
+		if (this.ennemis_spawned < this.ENEMI_COUNT) {
+			if (timestamp - this.last_spawn_time >= this.spawn_interval) {
+				this.respawnEnnemi();
+				this.ennemis_spawned++;
+				this.last_spawn_time = timestamp;
+			}
+		}
+	}
+
+	destroyEnnemi() {
+		let nbDetruit = 0;
+
+		this.ennemis = this.ennemis.filter(ennemi => {
+			ennemi.deplacer();
+			if (ennemi.estSorti()) {
+				nbDetruit++;
+				return false;
+			}
+			return true;
+		});
+
+		for (let i = 0; i < nbDetruit; i++) {
+			this.respawnEnnemi();
+		}
+	}
+
 	play() {
 		const loop = (timestamp: number) => {
 			// timestamp représente le temps écoulé en ms depuis le lancement de la page (il est donner par requestAnimationFrame)
@@ -73,31 +100,17 @@ export default class Partie {
 			this.view.deplacerJoueur();
 			this.view.dessinerInterface();
 
-			if (this.ennemis_spawned < this.ENEMI_COUNT) {
-				if (timestamp - this.last_spawn_time >= this.spawn_interval) {
-					this.respawnEnnemi();
-					this.ennemis_spawned++;
-					this.last_spawn_time = timestamp;
-				}
-			}
-
-			let nbDetruit = 0;
-
-            this.ennemis = this.ennemis.filter(ennemi => {
-                ennemi.deplacer();
-                if (ennemi.estSorti()) {
-                    nbDetruit++;
-                    return false;
-                }
-                return true;
-            });
-
-            for (let i = 0; i < nbDetruit; i++) {
-                this.respawnEnnemi();
-            }
+			this.spawnEnemi(timestamp);
+			this.destroyEnnemi();
 
 			for (const ennemi of this.ennemis) {
-				this.view.ctx.drawImage(ennemi.image, ennemi.pos_x, ennemi.pos_y, 64, 64);
+				this.view.ctx.drawImage(
+					ennemi.image,
+					ennemi.pos_x,
+					ennemi.pos_y,
+					50,
+					50
+				);
 			}
 
 			if (this.isAlive) {
