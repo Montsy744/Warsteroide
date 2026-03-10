@@ -8,6 +8,8 @@ export default class GameView extends View {
 	ctx: CanvasRenderingContext2D;
 	imgJoueur: HTMLImageElement = new Image();
 	joueur: Joueur;
+	touches : { [key: string]: boolean } = {};
+	vitesse : number = 4;
 
 	constructor(element: HTMLElement, space: Space) {
 		super(element);
@@ -20,6 +22,14 @@ export default class GameView extends View {
 		const btnLancerPartie = this.element.querySelector(
 			'#contentViewGame .lanceGame'
 		) as HTMLButtonElement;
+
+		window.addEventListener('keydown', (e) => {
+            this.touches[e.key.toLowerCase()] = true;
+        });
+
+        window.addEventListener('keyup', (e) => {
+            this.touches[e.key.toLowerCase()] = false;
+        });
 
 		btnLancerPartie.addEventListener('click', e => {
 			e.preventDefault();
@@ -90,18 +100,13 @@ export default class GameView extends View {
 		console.log('joueur vie', this.joueur.vie);
 	}
 
-	deplacerJoueur(dx: number, dy: number) {
-		this.joueur.pos_x += dx * this.joueur.vitesse * this.joueur.coef_vitesse;
-		this.joueur.pos_y += dy * this.joueur.vitesse * this.joueur.coef_vitesse;
-		// limite deplacement dans le canvas
-		this.joueur.pos_x = Math.max(
-			0,
-			Math.min(this.canvas.width - 64, this.joueur.pos_x)
-		);
-		this.joueur.pos_y = Math.max(
-			0,
-			Math.min(this.canvas.height - 64, this.joueur.pos_y)
-		);
+	deplacerJoueur() {
+		if (this.touches['z'] || this.touches['arrowup'])    this.joueur.pos_y -= this.vitesse;
+        if (this.touches['s'] || this.touches['arrowdown'])  this.joueur.pos_y += this.vitesse;
+        if (this.touches['q'] || this.touches['arrowleft'])  this.joueur.pos_x -= this.vitesse;
+        if (this.touches['d'] || this.touches['arrowright']) this.joueur.pos_x += this.vitesse;
+		this.joueur.pos_x = Math.max(32, Math.min(this.canvas.width - 32, this.joueur.pos_x));
+        this.joueur.pos_y = Math.max(32, Math.min(this.canvas.height - 32, this.joueur.pos_y));
 	}
 
 	dessinerInterface() {
@@ -171,24 +176,9 @@ export default class GameView extends View {
 
 		const loop = () => {
 			this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+			this.deplacerJoueur();
 			this.dessinerInterface();
 			requestAnimationFrame(loop);
-
-			window.addEventListener('keydown', event => {
-				console.log(`key property value is "${event.key}"`);
-				if (event.key === 'ArrowRight') {
-					this.deplacerJoueur(1, 0);
-				}
-				if (event.key === 'ArrowLeft') {
-					this.deplacerJoueur(-1, 0);
-				}
-				if (event.key === 'ArrowDown') {
-					this.deplacerJoueur(0, 1);
-				}
-				if (event.key === 'ArrowUp') {
-					this.deplacerJoueur(0, -1);
-				}
-			});
 		};
 		loop();
 	}
