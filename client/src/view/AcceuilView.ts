@@ -1,4 +1,4 @@
-import Joueur from '../entite/Joueur';
+import Joueur from '../../../common/entite/Joueur';
 import Router from '../Router/Router';
 import View from './View';
 
@@ -32,36 +32,35 @@ export default class AccueilView extends View {
 		const perso = data.get('selectPerso')?.toString();
 
 		if (!pseudo || !perso) {
-			alert("Veuillez remplir tous les champs");
+			alert('Veuillez remplir tous les champs');
 			return;
 		}
 
 		if (pseudo.length < 3 || pseudo.length > 16) {
-			alert("Le pseudo doit contenir entre 3 et 16 caractères");
+			alert('Le pseudo doit contenir entre 3 et 16 caractères');
 			return;
 		}
-		
+
 		const pseudoPattern = new RegExp('^[a-zA-Z0-9_-]+$');
 		if (!pseudoPattern.test(pseudo)) {
-			alert("Le pseudo ne peut contenir que des lettres, chiffres, - ou _");
+			alert('Le pseudo ne peut contenir que des lettres, chiffres, - ou _');
 			return;
 		}
 
-
-		let image_path = "";
+		let image_path = '';
 
 		switch (perso) {
-			case "perso1": // Tinoratops
-				image_path = "/assets/perso1.png";
+			case 'perso1': // Tinoratops
+				image_path = '/assets/perso1.png';
 				break;
-			case "perso2": // Evaraptor
-				image_path = "/assets/perso2.png";
+			case 'perso2': // Evaraptor
+				image_path = '/assets/perso2.png';
 				break;
-			case "perso3": // Hugosaure
-				image_path = "/assets/perso3.png"; 
+			case 'perso3': // Hugosaure
+				image_path = '/assets/perso3.png';
 				break;
-			case "perso4": // Neofritschus
-				image_path = "/assets/perso4.png"; 
+			case 'perso4': // Neofritschus
+				image_path = '/assets/perso4.png';
 				break;
 		}
 
@@ -69,8 +68,8 @@ export default class AccueilView extends View {
 		const joueur = new Joueur(
 			pseudo,
 			image_path,
-			5,	// vie_max
-			10 	// vitesse
+			5, // vie_max
+			10 // vitesse
 		);
 
 		Router.navigate('/choixJeu');

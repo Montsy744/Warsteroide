@@ -1,5 +1,5 @@
-import Ennemi from './entite/Ennemi';
-import { EnnemiType } from './entite/EnnemiType';
+import Ennemi from '../../common/entite/Ennemi';
+import { EnnemiType } from '../../common/entite/EnnemiType';
 import type GameView from './view/GameView';
 
 export default class Partie {
@@ -88,17 +88,11 @@ export default class Partie {
 		}
 	}
 
-    dessineEnnemi() {
-        for (const ennemi of this.ennemis) {
-				this.view.ctx.drawImage(
-					ennemi.image,
-					ennemi.pos_x,
-					ennemi.pos_y,
-					50,
-					50
-				);
-			}
-    }
+	dessineEnnemi() {
+		for (const ennemi of this.ennemis) {
+			this.view.ctx.drawImage(ennemi.image, ennemi.pos_x, ennemi.pos_y, 50, 50);
+		}
+	}
 
 	play() {
 		const loop = (timestamp: number) => {
@@ -114,8 +108,7 @@ export default class Partie {
 
 			this.spawnEnemi(timestamp);
 			this.destroyEnnemi();
-            this.dessineEnnemi();
-			
+			this.dessineEnnemi();
 
 			if (this.isAlive) {
 				//vérif si le joueur est en vie

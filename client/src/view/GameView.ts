@@ -1,18 +1,17 @@
 import type { Space } from '../backgroundCanva/Space';
-import Joueur from '../entite/Joueur';
+import Joueur from '../../../common/entite/Joueur';
 import Partie from '../Partie';
 import View from './View';
 
 export default class GameView extends View {
-
-	partie : Partie;
+	partie: Partie;
 	canvas: HTMLCanvasElement;
 	space: Space;
 	ctx: CanvasRenderingContext2D;
 	imgJoueur: HTMLImageElement = new Image();
 	joueur: Joueur;
-	touches : { [key: string]: boolean } = {};
-	vitesse : number = 4;
+	touches: { [key: string]: boolean } = {};
+	vitesse: number = 4;
 
 	constructor(element: HTMLElement, space: Space) {
 		super(element);
@@ -27,13 +26,13 @@ export default class GameView extends View {
 			'#contentViewGame .lanceGame'
 		) as HTMLButtonElement;
 
-		window.addEventListener('keydown', (e) => {
-            this.touches[e.key.toLowerCase()] = true;
-        });
+		window.addEventListener('keydown', e => {
+			this.touches[e.key.toLowerCase()] = true;
+		});
 
-        window.addEventListener('keyup', (e) => {
-            this.touches[e.key.toLowerCase()] = false;
-        });
+		window.addEventListener('keyup', e => {
+			this.touches[e.key.toLowerCase()] = false;
+		});
 
 		btnLancerPartie.addEventListener('click', e => {
 			e.preventDefault();
@@ -105,12 +104,22 @@ export default class GameView extends View {
 	}
 
 	deplacerJoueur() {
-		if (this.touches['z'] || this.touches['arrowup'])    this.joueur.pos_y -= this.vitesse;
-        if (this.touches['s'] || this.touches['arrowdown'])  this.joueur.pos_y += this.vitesse;
-        if (this.touches['q'] || this.touches['arrowleft'])  this.joueur.pos_x -= this.vitesse;
-        if (this.touches['d'] || this.touches['arrowright']) this.joueur.pos_x += this.vitesse;
-		this.joueur.pos_x = Math.max(32, Math.min(this.canvas.width - 32, this.joueur.pos_x));
-        this.joueur.pos_y = Math.max(32, Math.min(this.canvas.height - 32, this.joueur.pos_y));
+		if (this.touches['z'] || this.touches['arrowup'])
+			this.joueur.pos_y -= this.vitesse;
+		if (this.touches['s'] || this.touches['arrowdown'])
+			this.joueur.pos_y += this.vitesse;
+		if (this.touches['q'] || this.touches['arrowleft'])
+			this.joueur.pos_x -= this.vitesse;
+		if (this.touches['d'] || this.touches['arrowright'])
+			this.joueur.pos_x += this.vitesse;
+		this.joueur.pos_x = Math.max(
+			32,
+			Math.min(this.canvas.width - 32, this.joueur.pos_x)
+		);
+		this.joueur.pos_y = Math.max(
+			32,
+			Math.min(this.canvas.height - 32, this.joueur.pos_y)
+		);
 	}
 
 	dessinerInterface() {
@@ -124,14 +133,14 @@ export default class GameView extends View {
 			let htmlString = '';
 			if (this.joueur.vie === this.joueur.vie_max) {
 				for (let i = 0; i < this.joueur.vie_max; i++) {
-					htmlString += `<img src='/assets/heart.png' alt="Img d'un coeur">`
+					htmlString += `<img src='/assets/heart.png' alt="Img d'un coeur">`;
 				}
 			} else {
 				for (let i = 0; i < this.joueur.vie; i++) {
-					htmlString += `<img src='/assets/heart.png' alt="Img d'un coeur">`
+					htmlString += `<img src='/assets/heart.png' alt="Img d'un coeur">`;
 				}
-				for(let i = this.joueur.vie; i < this.joueur.vie_max; i++) {
-					htmlString += `<img src='/assets/heartVide.png' alt="Img d'un coeur vide">`
+				for (let i = this.joueur.vie; i < this.joueur.vie_max; i++) {
+					htmlString += `<img src='/assets/heartVide.png' alt="Img d'un coeur vide">`;
 				}
 			}
 
@@ -163,7 +172,8 @@ export default class GameView extends View {
 	}
 
 	afficherScore() {
-		this.element.querySelector('.score')!.innerHTML = `<h1 class="futur">${this.joueur.score}</h1>`;
+		this.element.querySelector('.score')!.innerHTML =
+			`<h1 class="futur">${this.joueur.score}</h1>`;
 	}
 
 	show() {
@@ -175,8 +185,9 @@ export default class GameView extends View {
 	}
 
 	lancerJeu() {
-
 		this.space.setSpeed(4); // augmentation de la vitesse des étoiles
 		this.partie.play();
 	}
+
+	// socket.on
 }

@@ -9,9 +9,9 @@
   "homepage": "https://gitlab.univ-lille.fr/jsae",
   "license": "UNLICENSED",
   "scripts": {
-    "start": "vite --port=8000",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "client:start": "vite --port=8000 client",
+    "client:build": "tsc && vite build",
+    "client:preview": "vite preview"
   },
   "devDependencies": {
     "prettier": "^3.8.1",

@@ -17,7 +17,7 @@ cd jsae
 npm install
 
 # démarrer le serveur de développement
-npm start
+npm client:start
 ```
 
 Le serveur écoute sur `http://localhost:8000`. Ouvrez cette adresse dans votre navigateur pour jouer.
