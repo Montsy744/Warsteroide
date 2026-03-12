@@ -154,10 +154,10 @@ export default class GameView extends View {
 		if (this.imgJoueur.complete) {
 			this.ctx.drawImage(
 				this.imgJoueur,
-				this.joueur.pos_x - 32,
-				this.joueur.pos_y - 32,
-				64,
-				64
+				this.joueur.pos_x - 64,
+				this.joueur.pos_y - 64,
+				128,
+				128
 			);
 		}
 
@@ -167,7 +167,7 @@ export default class GameView extends View {
 		this.ctx.fillText(
 			this.joueur.nom,
 			this.joueur.pos_x,
-			this.joueur.pos_y - 45
+			this.joueur.pos_y - 70
 		);
 	}
 
