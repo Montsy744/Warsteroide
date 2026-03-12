@@ -184,8 +184,7 @@ export default class Partie {
 
 			this.spawnEnemi(timestamp);
 			this.destroyEnnemi();
-            this.dessineEnnemi();
-			
+			this.dessineEnnemi();
 			if (timestamp - lastShot >= shotInterval) {
 				this.addTir();
 				lastShot = timestamp;
