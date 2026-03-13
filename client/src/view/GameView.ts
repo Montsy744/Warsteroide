@@ -78,30 +78,6 @@ export default class GameView extends View {
 		afficherSuivant();
 	}
 
-	initJoueur() {
-		this.joueur = Joueur.joueurs[1];
-		const diff = localStorage.getItem('difficulte');
-		console.log('tableau', Joueur.joueurs[1]);
-		console.log('joueur', Joueur.joueurs);
-
-		switch (diff) {
-			case 'facile':
-				this.joueur.vie_max = 5;
-				break;
-			case 'moyen':
-				this.joueur.vie_max = 3;
-				break;
-			case 'difficile':
-				this.joueur.vie_max = 1;
-				break;
-		}
-		this.joueur.vie = this.joueur.vie_max;
-		this.joueur.pos_x = 64;
-		this.joueur.pos_y = this.canvas.height / 2;
-		this.imgJoueur.src = this.joueur.image_path;
-		console.log('joueur vie max', this.joueur.vie_max);
-		console.log('joueur vie', this.joueur.vie);
-	}
 
 	deplacerJoueur() {
 		if (this.touches['z'] || this.touches['arrowup'])
@@ -122,9 +98,9 @@ export default class GameView extends View {
 		);
 	}
 
-	dessinerInterface() {
+	dessinerInterface(joueur : Joueur) {
 		this.afficherBarreDeVie();
-		this.dessinerJoueur();
+		this.dessinerJoueur(joueur);
 		this.afficherScore();
 	}
 
@@ -150,8 +126,8 @@ export default class GameView extends View {
 		this.element.querySelector('.life')!.innerHTML = html();
 	}
 
-	dessinerJoueur() {
-		if (this.imgJoueur.complete) {
+	dessinerJoueur(joueur : Joueur) {
+		if (joueur.image_path.complete) {
 			this.ctx.drawImage(
 				this.imgJoueur,
 				this.joueur.pos_x - 64,

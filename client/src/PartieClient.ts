@@ -1,7 +1,8 @@
+import type { Socket } from 'socket.io';
 import Ennemi from '../../common/entite/Ennemi';
 import type Entite from '../../common/entite/Entite';
 import type GameView from './view/GameView';
-
+import { io } from 'socket.io-client';
 
 export default class Partie {
 	view: GameView;

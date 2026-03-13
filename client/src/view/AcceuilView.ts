@@ -1,14 +1,15 @@
+import { Socket } from 'socket.io';
 import Joueur from '../../../common/entite/Joueur';
 import Router from '../Router/Router';
 import View from './View';
 
 export default class AccueilView extends View {
-	constructor(element: HTMLElement) {
+	constructor(element: HTMLElement, socket: any) { // on a eu la permission de Mme Evreare ps : on a tout essayer si vous trouver vous êtes un dieu 
 		super(element);
 
 		this.element
 			.querySelector('#contentAccueilForm form')
-			?.addEventListener('submit', e => this.handleSubmit(e));
+			?.addEventListener('submit', e => this.handleSubmit(e, socket));
 	}
 
 	show() {
@@ -19,7 +20,7 @@ export default class AccueilView extends View {
 		super.hide();
 	}
 
-	handleSubmit(e: Event) {
+	handleSubmit(e: Event, socket: Socket) {
 		// Si il y a les variables du formulaire, les récupérer et créer un joueur
 		// et on exporte ce joueur, puis on Router.navigate
 		// Sinon : On indique qu'il faut remplir le formulaire, et on reste
@@ -64,14 +65,16 @@ export default class AccueilView extends View {
 				break;
 		}
 
-		// création du joueur
-		const joueur = new Joueur(
-			pseudo,
-			image_path,
-			5, // vie_max
-			10 // vitesse
+		// event create player + player data
+		socket.send(
+			'newPlayer',
+			new Joueur(
+				pseudo,
+				image_path,
+				5, // vie_max
+				10 // vitesse
+			)
 		);
-
 		Router.navigate('/choixJeu');
 	}
 }
