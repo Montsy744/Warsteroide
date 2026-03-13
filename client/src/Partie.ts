@@ -1,4 +1,5 @@
 import Ennemi from '../../common/entite/Ennemi';
+import Entite from '../../common/entite/Entite';
 import { EnnemiType } from '../../common/entite/EnnemiType';
 import type GameView from './view/GameView';
 
@@ -89,33 +90,26 @@ export default class Partie {
 		}
 	}
 
-    dessineEnnemi() {
-        for (const ennemi of this.ennemis) {
-				this.view.ctx.drawImage(
-					ennemi.image,
-					ennemi.pos_x,
-					ennemi.pos_y,
-					50,
-					50
-				);
-			}
-    }
+	dessineEnnemi() {
+		for (const ennemi of this.ennemis) {
+			this.view.ctx.drawImage(ennemi.image, ennemi.pos_x, ennemi.pos_y, 50, 50);
+		}
+	}
 
-	addTir(){
-		const tir : Entite = new Entite("tir","asset(TODO?)",1,10);
+	addTir() {
+		const tir: Entite = new Entite('tir', 'asset(TODO?)', 1, 10);
 		tir.pos_x = this.view.joueur.pos_x;
 		tir.pos_y = this.view.joueur.pos_y;
-		
+
 		this.tirs.push(tir);
-		
 	}
 
 	drawTirs() {
 		this.deplacerTirs();
 		for (const tir of this.tirs) {
-			this.view.ctx.fillStyle="RED";
-			this.view.ctx.fillRect(tir.pos_x,tir.pos_y, 10, 10);
-			this.view.ctx.fillStyle="WHITE";
+			this.view.ctx.fillStyle = 'RED';
+			this.view.ctx.fillRect(tir.pos_x, tir.pos_y, 10, 10);
+			this.view.ctx.fillStyle = 'WHITE';
 		}
 	}
 
@@ -126,7 +120,9 @@ export default class Partie {
 
 		// Supprimer les tirs hors écran
 		this.tirs = this.tirs.filter(
-			tir => tir.pos_x < this.view.canvas.width && tir.pos_y < this.view.canvas.height
+			tir =>
+				tir.pos_x < this.view.canvas.width &&
+				tir.pos_y < this.view.canvas.height
 		);
 	}
 
@@ -134,13 +130,17 @@ export default class Partie {
 		this.ennemis = this.ennemis.filter(ennemi => {
 			let touche = false;
 			for (const tir of this.tirs) {
-				if (tir.pos_x < ennemi.pos_x + 50 && tir.pos_x + 10 > ennemi.pos_x &&
-					tir.pos_y < ennemi.pos_y + 50 && tir.pos_y + 10 > ennemi.pos_y) {
+				if (
+					tir.pos_x < ennemi.pos_x + 50 &&
+					tir.pos_x + 10 > ennemi.pos_x &&
+					tir.pos_y < ennemi.pos_y + 50 &&
+					tir.pos_y + 10 > ennemi.pos_y
+				) {
 					touche = true;
 					break;
 				}
 			}
-					
+
 			if (touche) {
 				this.view.joueur.score += ennemi.score_on_kill;
 			}
@@ -151,21 +151,22 @@ export default class Partie {
 	}
 
 	toucheJoueur() {
-
 		const joueurSize = 128;
 		const ennemiSize = 50;
 
 		for (const ennemi of this.ennemis) {
-			if (this.view.joueur.pos_x - joueurSize / 2 < ennemi.pos_x + ennemiSize && this.view.joueur.pos_x + joueurSize / 2 > ennemi.pos_x &&
-				this.view.joueur.pos_y - joueurSize / 2 < ennemi.pos_y + ennemiSize && this.view.joueur.pos_y + joueurSize / 2 > ennemi.pos_y) {
-				
+			if (
+				this.view.joueur.pos_x - joueurSize / 2 < ennemi.pos_x + ennemiSize &&
+				this.view.joueur.pos_x + joueurSize / 2 > ennemi.pos_x &&
+				this.view.joueur.pos_y - joueurSize / 2 < ennemi.pos_y + ennemiSize &&
+				this.view.joueur.pos_y + joueurSize / 2 > ennemi.pos_y
+			) {
 				this.view.joueur.addVie(-1);
 				this.ennemis = [];
 				this.ennemis_spawned = this.ennemis.length;
 			}
 		}
 	}
-
 
 	play() {
 		let lastShot = 0;
@@ -185,6 +186,7 @@ export default class Partie {
 			this.spawnEnemi(timestamp);
 			this.destroyEnnemi();
 			this.dessineEnnemi();
+
 			if (timestamp - lastShot >= shotInterval) {
 				this.addTir();
 				lastShot = timestamp;

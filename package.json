@@ -4,18 +4,25 @@
   "main": "index.js",
   "private": true,
   "type": "module",
-  "description": "TP de JSAE à l'IUT de Lille - reproduction interdite",
-  "author": "Thomas Fritsch <thomas.fritsch@univ-lille.fr> (https://gitlab.univ-lille.fr/thomas.fritsch)",
+  "description": "JSAE - Projet unniversitaire pour découvrire ts",
+  "author": "Hugo Straseele <hugo.straseele.etu@univ-lille.fr> Eva Chen <eva.chen.etu@univ-lille.fr> Valentino Paganin <valentino.paganin.etu@univ-lille.fr>",
   "homepage": "https://gitlab.univ-lille.fr/jsae",
   "license": "UNLICENSED",
   "scripts": {
     "client:start": "vite --port=8000 client",
     "client:build": "tsc && vite build",
-    "client:preview": "vite preview"
+    "client:preview": "vite preview",
+    "server": "node ."
   },
   "devDependencies": {
+    "@types/node": "^25.5.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.3",
     "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3"
   }
 }
