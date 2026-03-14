@@ -68,5 +68,45 @@ export default class GameView extends View {
         this.socket.emit('input', this.touches);
       }
     }, 1000 / 60);
-    }
+
+    const btnLancerPartie = this.element.querySelector(
+      '#contentViewGame .lanceGame'
+    ) as HTMLButtonElement;
+
+    btnLancerPartie.addEventListener('click', e => {
+      e.preventDefault();
+      btnLancerPartie.style.display = 'none';
+      this.decompte();
+    });
+  }
+
+  decompte() {
+      const sequence = [
+        '/assets/3-removebg-preview.png',
+        '/assets/2-removebg-preview.png',
+        '/assets/1-removebg-preview.png',
+        '/assets/go-removebg-preview.png',
+      ];
+      let index = 0;
+      const afficherSuivant = () => {
+        if (index >= sequence.length) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          this.lancerJeu();
+          return;
+        }
+        const img = new Image();
+        img.src = sequence[index];
+        img.onload = () => {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          this.ctx.drawImage(img, this.canvas.width / 2 - img.width / 2, this.canvas.height / 2 - img.height / 2);
+          index++;
+          setTimeout(afficherSuivant, 1000);
+        };
+      };
+      afficherSuivant();
+  }
+  
+
+  show() { super.show(); }
+  hide() { super.hide(); }
 }
