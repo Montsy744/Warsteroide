@@ -4,7 +4,7 @@ import Entite from '../common/entite/Entite';
 import type Joueur from '../common/entite/Joueur';
 
 export default class Partie {
-	joueur: Joueur;
+	joueurs : Joueur[] = [];
 	score_total: number;
 	coef_difficulte: number;
 	ennemis_possible: Ennemi[] = [];
@@ -20,14 +20,17 @@ export default class Partie {
 	spawn_interval: number = 350;
 	last_spawn_time: number = 0;
 
-	constructor(j: Joueur) {
-		this.joueur = j;
+	constructor() {
 		this.score_total = 0;
 		this.coef_difficulte = 1.0;
 
 		this.ennemis_possible = Object.values(EnnemiType).map(
 			type => new Ennemi(type, 0, 0)
 		);
+	}
+
+	addJoueur(j: Joueur) {
+		this.joueurs.push(j);
 	}
 
 	getRandomEnnemi() {

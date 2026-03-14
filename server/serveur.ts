@@ -8,9 +8,7 @@ import type Joueur from '../common/entite/Joueur';
 dotenv.config();
 const PORT = process.env.PORT || '8080';
 
-const joueur : Joueur;
-
-const ps = new PartieServeur(joueur);
+const ps = new PartieServeur();
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
@@ -21,6 +19,9 @@ const io = new IOServer(httpServer, { cors: { origin: true } });
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
+	socket.on('newPlayer', (j : Joueur) => {
+		ps.addJoueur(j);
+	})
 	/* 
     socket.on('message', (data : Message) => {
 		ch.addMessage(data.text, data.author);
@@ -31,6 +32,8 @@ io.on('connection', socket => {
     socket.on('moov', () => {
         io.emit('moov', );
     });
+
+
 });
 
 httpServer.listen(PORT, () => {
