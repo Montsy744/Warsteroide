@@ -21,7 +21,7 @@ io.on('connection', socket => {
 
 	socket.on('newPlayer', (j : Joueur) => {
 		ps.addJoueur(j);
-	})
+	});
 	/* 
     socket.on('message', (data : Message) => {
 		ch.addMessage(data.text, data.author);
