@@ -1,5 +1,5 @@
 import { EnnemiImageMap } from '../../../common/entite/EnnemiType';
-import type { GameState } from '../../../common/GameState';
+import type { GameState, PlayerState } from '../../../common/GameState';
 import type { Space } from '../backgroundCanva/Space';
 import Partie from '../Partie';
 import View from './View';
@@ -104,6 +104,38 @@ export default class GameView extends View {
         };
       };
       afficherSuivant();
+  }
+
+  getEnnemiImage(type: string): HTMLImageElement | undefined {
+    return this.ennemiImages.get(type);
+  }
+
+  getJoueurImage(socketId: string): HTMLImageElement | undefined {
+    return this.joueurImages.get(socketId);
+  }
+
+  dessinerJoueur(player: PlayerState) {
+    const img = this.joueurImages.get(player.id);
+    if (img?.complete) {
+      this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
+    }
+    this.ctx.fillStyle = 'white';
+    this.ctx.textAlign = 'center';
+    this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
+  }
+
+  updateUI(player: PlayerState) {
+    // Barre de vie
+    let html = '';
+    for (let i = 0; i < player.vie; i++)
+      html += `<img src='/assets/heart.png' alt="coeur">`;
+    for (let i = player.vie; i < player.vie_max; i++)
+      html += `<img src='/assets/heartVide.png' alt="coeur vide">`;
+    this.element.querySelector('.life')!.innerHTML = html;
+
+    // Score
+    this.element.querySelector('.score')!.innerHTML =
+      `<h1 class="futur">${player.score}</h1>`;
   }
 
   lancerJeu() {
