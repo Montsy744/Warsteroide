@@ -68,12 +68,13 @@ export default class AccueilView extends View {
 		// event create player + player data
 		socket.send(
 			'newPlayer',
-			new Joueur(
-				pseudo,
-				image_path,
-				5, // vie_max
-				10 // vitesse
-			)
+			{
+				nom: pseudo,
+				img: image_path,
+				vie: 5,
+				vitesse : 10
+			}
+			
 		);
 		Router.navigate('/choixJeu');
 	}

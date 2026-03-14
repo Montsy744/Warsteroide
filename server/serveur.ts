@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 
 import { Server as IOServer } from 'socket.io';
 import PartieServeur from './PartieServeur';
-import type Joueur from '../common/entite/Joueur';
+import Joueur from '../common/entite/Joueur';
 
 dotenv.config();
 const PORT = process.env.PORT || '8080';
@@ -19,8 +19,9 @@ const io = new IOServer(httpServer, { cors: { origin: true } });
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
-	socket.on('newPlayer', (j : Joueur) => {
-		ps.addJoueur(j);
+	socket.on('newPlayer', ( {nom, img, vie, vitesse}) => {
+		const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
+		ps.addJoueur(joueur);
 	});
 	/* 
     socket.on('message', (data : Message) => {
