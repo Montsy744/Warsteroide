@@ -2,7 +2,7 @@ import http from 'http';
 import dotenv from 'dotenv';
 
 import { Server as IOServer } from 'socket.io';
-import PartieServeur from './PartieServeur';
+import PartieServeur from './Partie/PartieServeur';
 import Joueur from '../common/entite/Joueur';
 
 dotenv.config();
