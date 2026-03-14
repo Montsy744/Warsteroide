@@ -1,10 +1,10 @@
-import { Socket } from 'socket.io';
+import { Socket } from 'socket.io-client';
 import Joueur from '../../../common/entite/Joueur';
 import Router from '../Router/Router';
 import View from './View';
 
 export default class AccueilView extends View {
-	constructor(element: HTMLElement, socket: any) { // on a eu la permission de Mme Evreare ps : on a tout essayer si vous trouver vous êtes un dieu 
+	constructor(element: HTMLElement, socket: Socket) { 
 		super(element);
 
 		this.element
