@@ -14,4 +14,8 @@ export default class Partie {
     this.gameState = state;
   }
 
+  play() {
+    
+  }
+
 }

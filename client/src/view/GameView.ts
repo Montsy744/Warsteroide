@@ -105,6 +105,11 @@ export default class GameView extends View {
       };
       afficherSuivant();
   }
+
+  lancerJeu() {
+    this.space.setSpeed(4);
+    this.partie.play();
+  }
   
 
   show() { super.show(); }
