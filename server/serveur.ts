@@ -29,13 +29,12 @@ io.on('connection', socket => {
 	});
     */
 
-    socket.on('moov', () => {
-        io.emit('moov', );
-    });
-
-
+    socket.on('disconnect', () => {
+		console.log(`Déconnexion : ${socket.id}`);
+		ps.removeJoueur(socket.id);
+	});
 });
 
 httpServer.listen(PORT, () => {
-	console.log(`Server running at http://localhost:${PORT}/`);
+  console.log(`Serveur démarré sur http://localhost:${PORT}/`);
 });
