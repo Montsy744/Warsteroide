@@ -16,7 +16,7 @@ const space = new Space(canvas);
 const AccueilVue = new AccueilView(document.querySelector('#Accueil')!, socket);
 const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu')!);
 const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!);
-const gameVue = new GameView(document.querySelector('#vueJeu')!, space);
+const gameVue = new GameView(document.querySelector('#vueJeu')!, space, socket);
 
 Router.routes = [
 	{ path: '/', view: AccueilVue },
@@ -26,12 +26,3 @@ Router.routes = [
 ];
 Router.navigate('/');
 
-socket.on('moov', data => {
-	// appel update
-	// jsuis sur la vue game
-	// si update alors update canvas
-	socket.on('newDataOnMap', (map: string[]) => {
-		// display
-		gameVue.dessinerInterface();
-	});
-});
