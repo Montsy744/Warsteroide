@@ -42,7 +42,7 @@ export default class Ennemi extends Entite {
 	pos_x: number;
 	pos_y: number;
 	type: EnnemiType; // Stocke le type de l'ennemi
-    image: HTMLImageElement;
+    image: string;
 
 	constructor(type: EnnemiType, x: number, y: number) {
 		// On récupère les stats correspondant au type passé en paramètre
@@ -52,10 +52,8 @@ export default class Ennemi extends Entite {
 		this.score_on_kill = config.score_on_kill;
 		this.poids = config.poids;
 		this.pos_x = x;
-		this.pos_y = y;
-
-		this.image = new Image();
-		this.image.src = config.image_path;
+		this.pos_y = y
+		this.image = config.image_path;
 	}
 
 	setY(y: number) {
