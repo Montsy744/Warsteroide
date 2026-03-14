@@ -24,6 +24,8 @@ export default class GameView extends View {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
 
-	
+	this.socket.on('connect', () => { // a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
+      this.mySocketId = this.socket.id || '';
+    });
   }
 }
