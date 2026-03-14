@@ -1,0 +1,133 @@
+// server/PartieServeur.ts
+// Source de vérité du jeu. Tourne une boucle à ~60ms côté serveur.
+// Reçoit les inputs des clients, calcule l'état, l'émet à tous.
+
+import Joueur from '../../common/entite/Joueur';
+import type { GameState, TirState } from '../../common/GameState';
+import SpawnManager from './SpawnManager';
+import GestionnaireCollisions from './GestionnaireCollisions';
+import { Server as IOServer } from 'socket.io';
+
+const CANVAS_WIDTH = 1280;
+const CANVAS_HEIGHT = 720;
+const TICK_MS = 1000 / 60;
+const SHOT_INTERVAL_MS = 1000;
+
+export default class PartieServeur {
+  private joueurs: Map<string, Joueur> = new Map();
+  private inputs: Map<string, Record<string, boolean>> = new Map();
+  private tirs: TirState[] = [];
+  private spawnManager: SpawnManager;
+  private io: IOServer;
+  private tick: number = 0;
+  private lastShots: Map<string, number> = new Map();
+  private running: boolean = false;
+
+  constructor(io: IOServer) {
+    this.io = io;
+    this.spawnManager = new SpawnManager(CANVAS_WIDTH, CANVAS_HEIGHT);
+  }
+
+  addJoueur(socketId: string, joueur: Joueur) {
+    joueur.pos_x = 200;
+    joueur.pos_y = CANVAS_HEIGHT / 2;
+    this.joueurs.set(socketId, joueur);
+    this.inputs.set(socketId, {});
+    this.lastShots.set(socketId, 0);
+    console.log(`Joueur ajouté : ${joueur.nom} (${socketId})`);
+  }
+
+  removeJoueur(socketId: string) {
+    this.joueurs.delete(socketId);
+    this.inputs.delete(socketId);
+    this.lastShots.delete(socketId);
+    console.log(`Joueur retiré : ${socketId}`);
+  }
+
+  setInput(socketId: string, touches: Record<string, boolean>) {
+    this.inputs.set(socketId, touches);
+  }
+
+  start() {
+    if (this.running) return;
+    this.running = true;
+    setInterval(() => this.update(), TICK_MS);
+    console.log('Boucle de jeu démarrée');
+  }
+
+  private update() {
+    const now = Date.now();
+    this.tick++;
+
+    // Déplacer les joueurs selon leurs inputs
+    this.joueurs.forEach((joueur, socketId) => {
+      const touches = this.inputs.get(socketId) ?? {};
+      if (touches['z'] || touches['arrowup'])    joueur.pos_y -= joueur.vitesse;
+      if (touches['s'] || touches['arrowdown'])  joueur.pos_y += joueur.vitesse;
+      if (touches['q'] || touches['arrowleft'])  joueur.pos_x -= joueur.vitesse;
+      if (touches['d'] || touches['arrowright']) joueur.pos_x += joueur.vitesse;
+
+      joueur.pos_x = Math.max(32, Math.min(CANVAS_WIDTH - 32, joueur.pos_x));
+      joueur.pos_y = Math.max(32, Math.min(CANVAS_HEIGHT - 32, joueur.pos_y));
+
+      // Tir automatique
+      const lastShot = this.lastShots.get(socketId) ?? 0;
+      if (now - lastShot >= SHOT_INTERVAL_MS) {
+        this.tirs.push({
+          id: crypto.randomUUID(),
+          pos_x: joueur.pos_x,
+          pos_y: joueur.pos_y,
+          owner_id: socketId,
+        });
+        this.lastShots.set(socketId, now);
+      }
+    });
+
+    // Déplacer les tirs
+    this.tirs.forEach(t => { t.pos_x += 10; });
+    this.tirs = this.tirs.filter(t => t.pos_x < CANVAS_WIDTH);
+
+    // Spawn / déplacement des ennemis
+    this.spawnManager.tick(now);
+
+    // Collisions
+    const { ennemis: ennemisApresHit, tirs: tirsApresHit } =
+      GestionnaireCollisions.toucheEnnemi(this.tirs, this.spawnManager.getEnnemis(), this.joueurs);
+    this.tirs = tirsApresHit;
+    this.spawnManager.setEnnemis(ennemisApresHit);
+
+    const { joueurs: joueursMisAJour, ennemis: ennemisApresContact } =
+      GestionnaireCollisions.toucheJoueur(this.joueurs, this.spawnManager.getEnnemis());
+    this.joueurs = joueursMisAJour;
+    this.spawnManager.setEnnemis(ennemisApresContact);
+
+    // Construire et émettre le GameState
+    const gameState: GameState = {
+      tick: this.tick,
+      players: Array.from(this.joueurs.entries()).map(([id, j]) => ({
+        id,
+        nom: j.nom,
+        image_path: j.image_path,
+        pos_x: j.pos_x,
+        pos_y: j.pos_y,
+        vie: j.vie,
+        vie_max: j.vie_max,
+        vitesse: j.vitesse,
+        coef_vitesse: j.coef_vitesse,
+        score: j.score,
+        is_invincible: j.is_invincible,
+      })),
+      ennemis: this.spawnManager.getEnnemis().map(e => ({
+        id: e.id,
+        type: e.type,
+        pos_x: e.pos_x,
+        pos_y: e.pos_y,
+        vie: e.vie,
+        vie_max: e.vie_max,
+      })),
+      tirs: this.tirs,
+    };
+
+    this.io.emit('gameState', gameState);
+  }
+}

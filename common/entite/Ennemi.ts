@@ -37,6 +37,7 @@ const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 };
 
 export default class Ennemi extends Entite {
+	id: string; 
 	score_on_kill: number;
 	poids: number;
 	pos_x: number;
@@ -48,6 +49,7 @@ export default class Ennemi extends Entite {
 		// On récupère les stats correspondant au type passé en paramètre
 		const config = ENNEMI_CONFIGS[type];
 		super('', config.image_path, config.vie_max, config.vitesse);
+		this.id = crypto.randomUUID(); //creer un id unique pour cahque ennemie
 		this.type = type;
 		this.score_on_kill = config.score_on_kill;
 		this.poids = config.poids;
