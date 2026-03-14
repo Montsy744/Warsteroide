@@ -1,6 +1,6 @@
-// server/SpawnManager.ts
+
 // Responsable de faire apparaître et disparaître les ennemis.
-// Tournait dans Partie avant — maintenant isolé côté serveur uniquement.
+
 
 import Ennemi from '../../common/entite/Ennemi';
 import { EnnemiType } from '../../common/entite/EnnemiType';
