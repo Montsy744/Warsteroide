@@ -41,7 +41,7 @@ export default class GameView extends View {
     // Écoute du gameState serveur
     this.socket.on('gameState', (state: GameState) => {
       this.partie.applyState(state);
-      // Précharger les images des joueurs inconnus
+      // Précharger les images des joueurs
       for (const p of state.players) {
         if (!this.joueurImages.has(p.id)) {
           const img = new Image();
@@ -53,6 +53,20 @@ export default class GameView extends View {
 
     this.socket.on('connect', () => { // a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
         this.mySocketId = this.socket.id || '';
-      });
+    });
+
+    window.addEventListener('keydown', e => {
+      this.touches[e.key.toLowerCase()] = true;
+    });
+    window.addEventListener('keyup', e => {
+      this.touches[e.key.toLowerCase()] = false;
+    });
+
+    // Envoi des inputs au serveur à ~60fps
+    setInterval(() => {
+      if (this.mySocketId) {
+        this.socket.emit('input', this.touches);
+      }
+    }, 1000 / 60);
     }
 }
