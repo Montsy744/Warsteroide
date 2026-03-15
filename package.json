@@ -1,7 +1,7 @@
 {
   "name": "jsae",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "server/serveur.ts",
   "private": true,
   "type": "module",
   "description": "JSAE - Projet unniversitaire pour découvrire ts",
