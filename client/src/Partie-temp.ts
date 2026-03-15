@@ -1,6 +1,12 @@
+<<<<<<< HEAD:client/src/Partie-temp.ts
 import Ennemi from '../../common/entite/Ennemi';
 import Entite from '../../common/entite/Entite';
 import { EnnemiType } from '../../common/entite/EnnemiType';
+=======
+import Ennemi from './entite/Ennemi';
+import { EnnemiType } from './entite/EnnemiType';
+import Entite from './entite/Entite';
+>>>>>>> 40469506b50b32f7d7fc84e5370c3db12d0103ae:src/Partie.ts
 import type GameView from './view/GameView';
 
 export default class Partie {
@@ -168,6 +174,72 @@ export default class Partie {
 		}
 	}
 
+	addTir(){
+		const tir : Entite = new Entite("tir","asset(TODO?)",1,10);
+		tir.pos_x = this.view.joueur.pos_x;
+		tir.pos_y = this.view.joueur.pos_y;
+		
+		this.tirs.push(tir);
+		
+	}
+
+	drawTirs() {
+		this.deplacerTirs();
+		for (const tir of this.tirs) {
+			this.view.ctx.fillStyle="RED";
+			this.view.ctx.fillRect(tir.pos_x,tir.pos_y, 10, 10);
+			this.view.ctx.fillStyle="WHITE";
+		}
+	}
+
+	deplacerTirs() {
+		for (const tir of this.tirs) {
+			tir.pos_x += tir.vitesse;
+		}
+
+		// Supprimer les tirs hors écran
+		this.tirs = this.tirs.filter(
+			tir => tir.pos_x < this.view.canvas.width && tir.pos_y < this.view.canvas.height
+		);
+	}
+
+	toucheEnnemi() {
+		this.ennemis = this.ennemis.filter(ennemi => {
+			let touche = false;
+			for (const tir of this.tirs) {
+				if (tir.pos_x < ennemi.pos_x + 50 && tir.pos_x + 10 > ennemi.pos_x &&
+					tir.pos_y < ennemi.pos_y + 50 && tir.pos_y + 10 > ennemi.pos_y) {
+					touche = true;
+					break;
+				}
+			}
+					
+			if (touche) {
+				this.view.joueur.score += ennemi.score_on_kill;
+			}
+
+			return !touche;
+		});
+		this.ennemis_spawned = this.ennemis.length;
+	}
+
+	toucheJoueur() {
+
+		const joueurSize = 128;
+		const ennemiSize = 50;
+
+		for (const ennemi of this.ennemis) {
+			if (this.view.joueur.pos_x - joueurSize / 2 < ennemi.pos_x + ennemiSize && this.view.joueur.pos_x + joueurSize / 2 > ennemi.pos_x &&
+				this.view.joueur.pos_y - joueurSize / 2 < ennemi.pos_y + ennemiSize && this.view.joueur.pos_y + joueurSize / 2 > ennemi.pos_y) {
+				
+				this.view.joueur.addVie(-1);
+				this.ennemis = [];
+				this.ennemis_spawned = this.ennemis.length;
+			}
+		}
+	}
+
+
 	play() {
 		let lastShot = 0;
 		const shotInterval = 1000; // 1 seconde
@@ -185,8 +257,13 @@ export default class Partie {
 
 			this.spawnEnemi(timestamp);
 			this.destroyEnnemi();
+<<<<<<< HEAD:client/src/Partie-temp.ts
 			this.dessineEnnemi();
 
+=======
+            this.dessineEnnemi();
+			
+>>>>>>> 40469506b50b32f7d7fc84e5370c3db12d0103ae:src/Partie.ts
 			if (timestamp - lastShot >= shotInterval) {
 				this.addTir();
 				lastShot = timestamp;
