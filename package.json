@@ -12,7 +12,8 @@
     "client:start": "vite --port=8000 client",
     "client:build": "tsc && vite build",
     "client:preview": "vite preview",
-    "server": "node ."
+    "server": "node .",
+    "server:watch": "node --watch ."
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
