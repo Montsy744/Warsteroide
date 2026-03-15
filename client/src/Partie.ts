@@ -1,0 +1,63 @@
+import type GameView from './view/GameView';
+import type { GameState } from '../../common/GameState';
+
+export default class Partie {
+  view: GameView;
+  gameState: GameState | null = null;
+  isRunning: boolean = false;
+
+  constructor(view: GameView) {
+    this.view = view;
+  }
+
+  applyState(state: GameState) {
+    this.gameState = state;
+  }
+
+  play() {
+    this.isRunning = true;
+    const loop = () => {
+        if (!this.isRunning) return;
+        this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
+
+        if (this.gameState) {
+        // Dessiner les ennemis
+        for (const ennemi of this.gameState.ennemis) {
+          const img = this.view.getEnnemiImage(ennemi.type);
+          if (img?.complete) {
+            this.view.ctx.drawImage(img, ennemi.pos_x, ennemi.pos_y, 50, 50);
+          }
+        }
+
+        // Dessiner les tirs
+        for (const tir of this.gameState.tirs) {
+          this.view.ctx.fillStyle = 'RED';
+          this.view.ctx.fillRect(tir.pos_x, tir.pos_y, 10, 10);
+          this.view.ctx.fillStyle = 'WHITE';
+        }
+
+        // Dessiner tous les joueurs
+        for (const player of this.gameState.players) {
+          this.view.dessinerJoueur(player);
+        }
+
+        // Mettre à jour l'UI du joueur local
+        const local = this.gameState.players.find(
+          p => p.id === this.view.mySocketId
+        );
+        if (local) {
+          this.view.updateUI(local);
+        }
+      }
+
+      requestAnimationFrame(loop);
+
+    }
+    requestAnimationFrame(loop);
+  }
+
+  stop() {
+    this.isRunning = false;
+  }
+
+}

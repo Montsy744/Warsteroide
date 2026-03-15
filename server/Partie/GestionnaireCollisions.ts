@@ -1,0 +1,61 @@
+
+// Détecte les collisions entre tirs/ennemis et joueurs/ennemis.
+
+import Joueur from '../../common/entite/Joueur';
+import Ennemi from '../../common/entite/Ennemi';
+import type { TirState } from '../../common/GameState';
+
+export default class GestionnaireCollisions {
+  static toucheEnnemi(
+    tirs: TirState[],
+    ennemis: Ennemi[],
+    joueurs: Map<string, Joueur>
+  ): { ennemis: Ennemi[]; tirs: TirState[] } { // un tir touche un ennemi
+    const tirsRestants: TirState[] = [...tirs]; // copie du tab tirs pour pas utiliser l'original
+
+    ennemis = ennemis.filter(ennemi => {
+      const tirIndex = tirsRestants.findIndex(tir =>
+        tir.pos_x < ennemi.pos_x + 50 &&
+        tir.pos_x + 10 > ennemi.pos_x &&
+        tir.pos_y < ennemi.pos_y + 50 &&
+        tir.pos_y + 10 > ennemi.pos_y
+      );
+      if (tirIndex !== -1) {
+        const tir = tirsRestants[tirIndex];
+        tirsRestants.splice(tirIndex, 1);
+        const joueur = joueurs.get(tir.owner_id);
+        if (joueur) joueur.score += ennemi.score_on_kill;
+        return false;
+      }
+      return true;
+    });
+
+    return { ennemis, tirs: tirsRestants };
+  }
+
+  static toucheJoueur(
+    joueurs: Map<string, Joueur>,
+    ennemis: Ennemi[]
+  ): { joueurs: Map<string, Joueur>; ennemis: Ennemi[] } { //un ennemi touche un joueur
+    const JOUEUR_SIZE = 128;
+    const ENNEMI_SIZE = 50;
+
+    joueurs.forEach(joueur => {
+      ennemis = ennemis.filter(ennemi => {
+        const collision =
+          joueur.pos_x - JOUEUR_SIZE / 2 < ennemi.pos_x + ENNEMI_SIZE &&
+          joueur.pos_x + JOUEUR_SIZE / 2 > ennemi.pos_x &&
+          joueur.pos_y - JOUEUR_SIZE / 2 < ennemi.pos_y + ENNEMI_SIZE &&
+          joueur.pos_y + JOUEUR_SIZE / 2 > ennemi.pos_y;
+
+        if (collision) {
+          joueur.addVie(-1);
+          return false;
+        }
+        return true;
+      });
+    });
+
+    return { joueurs, ennemis };
+  }
+}

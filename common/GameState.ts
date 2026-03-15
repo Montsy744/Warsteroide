@@ -1,0 +1,41 @@
+// common/GameState.ts
+
+import type { EnnemiType } from "./entite/EnnemiType";
+
+
+export interface PlayerState {
+  id: string;
+  nom: string;
+  image_path: string;
+  pos_x: number;
+  pos_y: number;
+  vie: number;
+  vie_max: number;
+  vitesse: number;
+  coef_vitesse: number;
+  score: number;
+  is_invincible: boolean;
+}
+
+export interface EnemyState {
+  id: string;
+  type: EnnemiType;
+  pos_x: number;
+  pos_y: number;
+  vie: number;
+  vie_max: number;
+}
+
+export interface TirState {
+  id: string;
+  pos_x: number;
+  pos_y: number;
+  owner_id: string;
+}
+
+export interface GameState {
+  players: PlayerState[];
+  ennemis: EnemyState[];
+  tirs: TirState[];
+  tick: number;
+}
