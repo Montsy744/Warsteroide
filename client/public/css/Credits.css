@@ -1,5 +1,44 @@
-
+@font-face {
+    font-family: 'StarWars';
+    src: url('./../font/Roboto_Condensed-Bold.ttf');
+}
 
 #Credit {
+    min-height: 100vh;
+    background: transparent;
     overflow: hidden;
+    font-family: 'StarWars';
+}
+
+.wrapper {
+    display: flex;
+    height: 100%;
+    width: 60%;
+    margin: 0 auto;
+}
+
+.scroll-text {
+    color: #ffc909;
+    font-size: 3vw;
+    line-height: 1.5em;
+    text-align: justify;
+    position: relative;
+    animation: scroll 60s linear forwards;
+}
+
+.scroll-text p {
+    margin: 10% 0px;
+}
+
+.scroll-text img {
+    width: 100%;
+}
+
+.scroll-text .presentation {
+    text-align: center;
+}
+
+@keyframes scroll {
+    from {  top: 0; }
+    to{ top: -6500px; }
 }
