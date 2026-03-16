@@ -17,8 +17,6 @@ const httpServer = http.createServer((_req, res) => {
 const io = new IOServer(httpServer, { cors: { origin: true } });
 const ps = new PartieServeur(io);
 
-ps.start();
-
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
@@ -32,6 +30,10 @@ io.on('connection', socket => {
 		io.emit('transmition', ch.messageHistory);
 	});
     */
+	socket.on('startGame', (data) => {
+		console.log(`Lancement de la partie en difficulté : ${data.difficulte}`);
+		ps.start(); // C'est ICI que la boucle setInterval se lance
+	});
 
     socket.on('disconnect', () => {
 		console.log(`Déconnexion : ${socket.id}`);

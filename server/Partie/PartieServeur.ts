@@ -22,6 +22,7 @@ export default class PartieServeur {
   private tick: number = 0;
   private lastShots: Map<string, number> = new Map();
   private running: boolean = false;
+  private intervalId : NodeJS.Timeout | null = null;
 
   constructor(io: IOServer) {
     this.io = io;
@@ -42,7 +43,24 @@ export default class PartieServeur {
     this.inputs.delete(socketId);
     this.lastShots.delete(socketId);
     console.log(`Joueur retiré : ${socketId}`);
+
+    if (this.joueurs.size === 0) {
+        this.stop();
+    }
   }
+
+  stop() {
+    if (this.intervalId) {
+        clearInterval(this.intervalId);
+        this.intervalId = null;
+        this.running = false;
+        console.log('--- Serveur mis en PAUSE (0 joueurs) ---');
+
+        this.tirs = [];
+        this.spawnManager.setEnnemis([]); // Vide les ennemis
+        this.tick = 0;
+    }
+}
 
   setInput(socketId: string, touches: Record<string, boolean>) {
     this.inputs.set(socketId, touches);
@@ -51,7 +69,7 @@ export default class PartieServeur {
   start() {
     if (this.running) return;
     this.running = true;
-    setInterval(() => this.update(), TICK_MS);
+    this.intervalId = setInterval(() => this.update(), TICK_MS);
     console.log('Boucle de jeu démarrée');
   }
 
@@ -128,6 +146,12 @@ export default class PartieServeur {
       tirs: this.tirs,
     };
 
+    if (this.tick % 60 === 0) { // Log toutes les 60 frames pour ne pas flood
+    console.log("Nombre de joueurs en vie:", gameState.players.length);
+    if (gameState.players.length > 0) {
+        console.log("Position du premier joueur:", gameState.players[0].pos_x, gameState.players[0].pos_y);
+    }
+}
     this.io.emit('gameState', gameState);
   }
 }

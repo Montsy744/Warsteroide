@@ -141,6 +141,9 @@ export default class GameView extends View {
   lancerJeu() {
     this.space.setSpeed(4);
     this.partie.play();
+
+    const diff = localStorage.getItem('difficulte') || 'facile';
+    this.socket.emit('startGame', { difficulte: diff });
   }
   
 
