@@ -18,13 +18,14 @@ const AccueilVue = new AccueilView(document.querySelector('#Accueil')!, socket);
 const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu')!);
 const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!);
 const gameVue = new GameView(document.querySelector('#vueJeu')!, space, socket);
-const créditVue = new CreditView(document.querySelector('#Credit'));
+const creditVue = new CreditView(document.querySelector('#Credit')!);
 
 Router.routes = [
 	{ path: '/', view: AccueilVue },
 	{ path: '/choixJeu', view: choixJeuVue },
 	{ path: '/choixDiff', view: ChoixDiff },
 	{ path: '/game', view: gameVue },
+	{ path: '/credits', view: creditVue }
 ];
 Router.navigate('/');
 

@@ -9,6 +9,13 @@ export default class AccueilView extends View {
 		this.element
 			.querySelector('#contentAccueilForm form')
 			?.addEventListener('submit', e => this.handleSubmit(e, socket));
+
+		this.element
+			.querySelector('.containerBtn button')
+			?.addEventListener('click', e => {
+				e.preventDefault();
+				Router.navigate('/credits')
+			});
 	}
 
 	show() {
