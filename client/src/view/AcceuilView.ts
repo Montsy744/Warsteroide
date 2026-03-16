@@ -1,5 +1,4 @@
 import { Socket } from 'socket.io-client';
-import Joueur from '../../../common/entite/Joueur';
 import Router from '../Router/Router';
 import View from './View';
 
@@ -21,9 +20,6 @@ export default class AccueilView extends View {
 	}
 
 	handleSubmit(e: Event, socket: Socket) {
-		// Si il y a les variables du formulaire, les récupérer et créer un joueur
-		// et on exporte ce joueur, puis on Router.navigate
-		// Sinon : On indique qu'il faut remplir le formulaire, et on reste
 		e.preventDefault();
 
 		const form = e.target as HTMLFormElement;
@@ -65,14 +61,13 @@ export default class AccueilView extends View {
 				break;
 		}
 
-		// event create player + player data
 		socket.emit(
 			'newPlayer',
 			{
 				nom: pseudo,
 				img: image_path,
 				vie: 5,
-				vitesse : 10
+				vitesse : 5
 			}
 			
 		);

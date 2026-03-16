@@ -27,7 +27,7 @@ io.on('connection', socket => {
 
 	socket.on('startGame', (data) => {
 		console.log(`Lancement de la partie en difficulté : ${data.difficulte}`);
-		ps.start(); // C'est ICI que la boucle setInterval se lance
+		ps.start();
 	});
 
 	socket.on('input', (touches) => {
