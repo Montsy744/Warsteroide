@@ -24,16 +24,15 @@ io.on('connection', socket => {
 		const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
 		ps.addJoueur(socket.id, joueur);
 	});
-	/* 
-    socket.on('message', (data : Message) => {
-		ch.addMessage(data.text, data.author);
-		io.emit('transmition', ch.messageHistory);
-	});
-    */
+
 	socket.on('startGame', (data) => {
 		console.log(`Lancement de la partie en difficulté : ${data.difficulte}`);
 		ps.start(); // C'est ICI que la boucle setInterval se lance
 	});
+
+	socket.on('input', (touches) => {
+        ps.setInput(socket.id, touches); 
+    });
 
     socket.on('disconnect', () => {
 		console.log(`Déconnexion : ${socket.id}`);
