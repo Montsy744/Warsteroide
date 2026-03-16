@@ -1,29 +1,31 @@
 @font-face {
-    font-family: 'StarWars';
-    src: url('./../font/Roboto_Condensed-Bold.ttf');
+	font-family: 'StarWars';
+	src: url('./../font/Roboto_Condensed-Bold.ttf');
 }
 
-#Credit {
-    min-height: 100vh;
-    background: transparent;
-    overflow: hidden;
-    font-family: 'StarWars';
+#creditContent {
+	overflow: hidden;
+	background: transparent;
+	font-family: 'StarWars';
+	position: relative;
 }
 
 .wrapper {
-    display: flex;
-    height: 100%;
-    width: 60%;
-    margin: 0 auto;
+	display: flex;
+	height: 100%;
+	width: 60%;
+	margin: 0 auto;
+	perspective: 450px;
 }
 
 .scroll-text {
-    color: #ffc909;
-    font-size: 3vw;
-    line-height: 1.5em;
-    text-align: justify;
-    position: relative;
-    animation: scroll 60s linear forwards;
+	color: #ffc909;
+	font-size: 3vw;
+	line-height: 1.5em;
+	font-weight: bold;
+	text-align: justify;
+	position: relative;
+	animation: scroll 60s linear forwards;
 }
 
 .scroll-text p {
@@ -38,7 +40,14 @@
     text-align: center;
 }
 
+
 @keyframes scroll {
-    from {  top: 0; }
-    to{ top: -6500px; }
+	from {
+		top: 100vh;
+		/*transform: translateZ(0px) rotateX(20deg);*/
+	}
+	to {
+		top: -5500px;
+		/*transform: translateZ(-2500px) rotateX(21deg);*/
+	}
 }
