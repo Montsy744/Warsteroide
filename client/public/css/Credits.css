@@ -8,7 +8,15 @@
 	background: transparent;
 	font-family: 'StarWars';
 	position: relative;
+
+	mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 25%
+    );
 }
+
+
 
 .wrapper {
 	display: flex;
