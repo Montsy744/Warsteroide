@@ -2,10 +2,10 @@
 // Source de vérité du jeu. Tourne une boucle à ~60ms côté serveur.
 // Reçoit les inputs des clients, calcule l'état, l'émet à tous.
 
-import Joueur from '../../common/entite/Joueur';
-import type { GameState, TirState } from '../../common/GameState';
-import SpawnManager from './SpawnManager';
-import GestionnaireCollisions from './GestionnaireCollisions';
+import Joueur from '../../common/entite/Joueur.ts';
+import type { GameState, TirState } from '../../common/GameState.ts';
+import SpawnManager from './SpawnManager.ts';
+import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
 
 const CANVAS_WIDTH = 1280;

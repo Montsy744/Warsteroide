@@ -1,8 +1,11 @@
-export enum EnnemiType {
-    METEOR = 'METEOR',
-    COMETE = 'COMETE',
-    ALIEN = 'ALIEN',
-};
+export const EnnemiType = {
+    METEOR: 'METEOR',
+    COMETE: 'COMETE',
+    ALIEN: 'ALIEN',
+} as const;
+
+type EnnemiKeys = keyof typeof EnnemiType;
+export type EnnemiType = typeof EnnemiType[EnnemiKeys];
 
 // Interface qui définit la structure des stats d'un ennemi
 interface EnnemiConfig {

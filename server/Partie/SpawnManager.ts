@@ -2,8 +2,8 @@
 // Responsable de faire apparaître et disparaître les ennemis.
 
 
-import Ennemi from '../../common/entite/Ennemi';
-import { EnnemiType } from '../../common/entite/EnnemiType';
+import Ennemi from '../../common/entite/Ennemi.ts';
+import { EnnemiType } from '../../common/entite/EnnemiType.ts';
 
 export default class SpawnManager {
   private ennemis: Ennemi[] = [];

@@ -1,4 +1,4 @@
-import Entite from "./Entite";
+import Entite from "./Entite.ts";
 
 export default class Joueur extends Entite {
     public static joueurs: Joueur[] = [];

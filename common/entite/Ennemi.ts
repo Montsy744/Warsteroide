@@ -1,5 +1,5 @@
-import Entite from './Entite';
-import { ENNEMI_CONFIGS, EnnemiType } from './EnnemiType';
+import Entite from './Entite.ts';
+import { ENNEMI_CONFIGS, EnnemiType } from './EnnemiType.ts';
 
 
 export default class Ennemi extends Entite {

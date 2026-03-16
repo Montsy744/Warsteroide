@@ -1,6 +1,6 @@
 // common/GameState.ts
 
-import type { EnnemiType } from "./entite/EnnemiType";
+import type { EnnemiType } from "./entite/EnnemiType.ts";
 
 
 export interface PlayerState {

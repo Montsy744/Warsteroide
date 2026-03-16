@@ -1,9 +1,9 @@
 
 // Détecte les collisions entre tirs/ennemis et joueurs/ennemis.
 
-import Joueur from '../../common/entite/Joueur';
-import Ennemi from '../../common/entite/Ennemi';
-import type { TirState } from '../../common/GameState';
+import Joueur from '../../common/entite/Joueur.ts';
+import Ennemi from '../../common/entite/Ennemi.ts';
+import type { TirState } from '../../common/GameState.ts';
 
 export default class GestionnaireCollisions {
   static toucheEnnemi(

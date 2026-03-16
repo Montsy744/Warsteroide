@@ -2,13 +2,12 @@ import http from 'http';
 import dotenv from 'dotenv';
 
 import { Server as IOServer } from 'socket.io';
-import PartieServeur from './Partie/PartieServeur';
-import Joueur from '../common/entite/Joueur';
+import PartieServeur from './Partie/PartieServeur.ts';
+import Joueur from '../common/entite/Joueur.ts';
 
 dotenv.config();
 const PORT = process.env.PORT || '8080';
 
-const ps = new PartieServeur();
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
@@ -16,12 +15,16 @@ const httpServer = http.createServer((_req, res) => {
 });
 
 const io = new IOServer(httpServer, { cors: { origin: true } });
+const ps = new PartieServeur(io);
+
+ps.start();
+
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
 	socket.on('newPlayer', ( {nom, img, vie, vitesse}) => {
 		const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
-		ps.addJoueur(joueur);
+		ps.addJoueur(socket.id, joueur);
 	});
 	/* 
     socket.on('message', (data : Message) => {
