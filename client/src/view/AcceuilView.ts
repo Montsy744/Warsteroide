@@ -66,7 +66,7 @@ export default class AccueilView extends View {
 		}
 
 		// event create player + player data
-		socket.send(
+		socket.emit(
 			'newPlayer',
 			{
 				nom: pseudo,
