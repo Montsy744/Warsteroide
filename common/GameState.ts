@@ -33,9 +33,17 @@ export interface TirState {
   owner_id: string;
 }
 
+export interface BonusState {
+  id: string;
+  type: string;
+  pos_x: number;
+  pos_y: number;
+}
+
 export interface GameState {
   players: PlayerState[];
   ennemis: EnemyState[];
+  bonuses: BonusState[];
   tirs: TirState[];
   tick: number;
 }
