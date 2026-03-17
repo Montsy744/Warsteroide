@@ -6,6 +6,7 @@ import GameView from './view/GameView';
 import Router from './Router/Router';
 import { io } from 'socket.io-client';
 import { CreditView } from './view/CreditView';
+import LobbyView from './view/LobbyView';
 
 
 const socket = io(window.location.hostname + ':8080');
@@ -16,16 +17,18 @@ const canvas: HTMLCanvasElement = document.getElementById(
 const space = new Space(canvas);
 const AccueilVue = new AccueilView(document.querySelector('#Accueil')!, socket);
 const choixJeuVue = new ChoixJeuView(document.querySelector('#choixJeu')!);
-const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!);
 const gameVue = new GameView(document.querySelector('#vueJeu')!, space, socket);
 const creditVue = new CreditView(document.querySelector('#Credit')!);
+const lobbyVue = new LobbyView(document.querySelector('#Lobby')!, socket, gameVue);
+const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!, socket, gameVue);
 
 Router.routes = [
 	{ path: '/', view: AccueilVue },
 	{ path: '/choixJeu', view: choixJeuVue },
 	{ path: '/choixDiff', view: ChoixDiff },
 	{ path: '/game', view: gameVue },
-	{ path: '/credits', view: creditVue }
+	{ path: '/credits', view: creditVue },
+	{ path: '/lobby', view: lobbyVue}
 ];
 Router.navigate('/');
 

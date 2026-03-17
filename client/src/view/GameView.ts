@@ -15,6 +15,7 @@ export default class GameView extends View {
   socket: Socket;
   mySocketId: string = '';
   touches: Record<string, boolean> = {};
+  currentRoomId: string = '';
 
   // Cache des images ennemis & joueurs
   private ennemiImages: Map<string, HTMLImageElement> = new Map();
@@ -70,8 +71,11 @@ export default class GameView extends View {
 
     // Envoi des inputs au serveur à ~60fps
     setInterval(() => {
-      if (this.mySocketId) {
-        this.socket.emit('input', this.touches);
+      if (this.mySocketId && this.currentRoomId) {
+        this.socket.emit('input', { 
+          roomId: this.currentRoomId, 
+          touches: this.touches 
+        });
       }
     }, 1000 / 60);
 
@@ -84,6 +88,10 @@ export default class GameView extends View {
       btnLancerPartie.style.display = 'none';
       this.decompte();
     });
+  }
+
+  setRoomId(id: string) {
+    this.currentRoomId = id;
   }
 
   decompte() {
@@ -146,10 +154,28 @@ export default class GameView extends View {
 
   lancerJeu() {
     this.space.setSpeed(4);
-    this.partie.play();
+    setTimeout(() => {
+        console.log("Lancement effectif de la boucle...");
+        this.partie.play();
+    }, 50);
 
     const diff = localStorage.getItem('difficulte') || 'facile';
-    this.socket.emit('startGame', { difficulte: diff });
+    const nom = localStorage.getItem('pseudo') || 'Anonyme';
+    const img = localStorage.getItem('imagePerso') || 'perso1';
+
+    // On envoie le roomId pour que le serveur sache dans quelle instance ajouter le joueur
+    this.socket.emit('newPlayer', { 
+      nom, 
+      img, 
+      vie: 3, 
+      vitesse: 5, 
+      roomId: this.currentRoomId 
+    });
+
+    this.socket.emit('startGame', { 
+      difficulte: diff, 
+      roomId: this.currentRoomId 
+    });
   }
   
   dessinerBonus(bonus: any) {
@@ -160,6 +186,11 @@ export default class GameView extends View {
         }
     }
 
-  show() { super.show(); }
+  show() {
+    super.show();
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+    console.log("GameView est maintenant affichée, Canvas prêt.");
+}
   hide() { super.hide(); }
 }

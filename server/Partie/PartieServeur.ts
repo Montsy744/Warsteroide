@@ -15,6 +15,7 @@ const TICK_MS = 1000 / 60;
 const SHOT_INTERVAL_MS = 500;
 
 export default class PartieServeur {
+  private roomId: string;
   private joueurs: Map<string, Joueur> = new Map();
   private inputs: Map<string, Record<string, boolean>> = new Map();
   private tirs: TirState[] = [];
@@ -25,8 +26,9 @@ export default class PartieServeur {
   private running: boolean = false;
   private intervalId : NodeJS.Timeout | null = null;
 
-  constructor(io: IOServer) {
+  constructor(io: IOServer, roomId: string) {
     this.io = io;
+    this.roomId = roomId;
     this.spawnManager = new SpawnManager(CANVAS_WIDTH, CANVAS_HEIGHT);
   }
 
@@ -72,6 +74,14 @@ export default class PartieServeur {
     this.running = true;
     this.intervalId = setInterval(() => this.update(), TICK_MS);
     console.log('Boucle de jeu démarrée');
+  }
+
+  public getNbJoueurs(): number {
+    return this.joueurs.size;
+  }
+
+  public getDifficulte(): string {
+    return "Moyen"; // TODO : ajouter difficulté au constructeur
   }
 
   private update() {
@@ -164,6 +174,7 @@ export default class PartieServeur {
          console.log("Point de vie du joueur :", this.joueurs.get(gameState.players[0].id)?.vie);
     }
 }
-    this.io.emit('gameState', gameState);
+    //this.io.emit('gameState', gameState);
+    this.io.to(this.roomId).emit('gameState', gameState);
   }
 }
