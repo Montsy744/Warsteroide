@@ -1,0 +1,48 @@
+// server/LobbyManager.ts
+import type { Lobby } from '../common/Lobby.ts';
+import PartieServeur from './Partie/PartieServeur.ts';
+import { Server as IOServer } from 'socket.io';
+
+export default class LobbyManager {
+    private parties: Map<string, PartieServeur> = new Map();
+    private io: IOServer;
+
+    constructor(io: IOServer) {
+        this.io = io;
+    }
+
+    // Crée une nouvelle partie et la démarre
+    public créerPartie(): string {
+        const id = crypto.randomUUID();
+        const nouvellePartie = new PartieServeur(this.io, id);
+        
+        this.parties.set(id, nouvellePartie);
+        nouvellePartie.start();
+        
+        console.log(`Lobby créé : ${id}`);
+        return id;
+    }
+
+    // Récupère la liste pour la vue Lobby du client
+    public getLobbiesList() {
+        const tableauLobbies = [];
+
+        for (const [id, partie] of this.parties.entries()) {
+            
+            const donneesLobby: Lobby = {
+                id: id,
+                nom: "Escouade Livaï", // TODO
+                joueurs: partie.getNbJoueurs(),
+                maxJoueurs: 4,
+                difficulte: partie.getDifficulte()
+            };
+            tableauLobbies.push(donneesLobby);
+        }
+
+        return tableauLobbies;
+    }
+
+    public getPartie(id: string): PartieServeur | undefined {
+        return this.parties.get(id);
+    }
+}

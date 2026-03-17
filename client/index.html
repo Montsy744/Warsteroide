@@ -111,6 +111,27 @@
 					<button class="btnStyleChoixJeu history futur">Mode Histoire</button>
 				</div>
 			</div>
+			<div id="Lobby" class="view">
+                <div id="contentLobby">
+                    <h2 class="futur titleLobby">Parties en cours</h2>
+                    <div class="tableWrapper">
+                        <table class="lobbyTable futur">
+                            <thead>
+                                <tr>
+                                    <th>Hôte</th>
+                                    <th>Joueurs</th>
+                                    <th>Difficulté</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lobby-list">
+								
+                            </tbody>
+                        </table>
+                    </div>
+                    <button class="btnBack futur" onclick="window.history.back()">Retour</button>
+                </div>
+            </div>
 			<div id="vueJeu" class="view">
 				<canvas id="game"></canvas>
 				<div id="contentViewGame">

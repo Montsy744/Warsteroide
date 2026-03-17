@@ -15,10 +15,17 @@ export default class Partie {
   }
 
   play() {
+    console.log("Démarrage de la boucle play()");
     this.isRunning = true;
+    
     const loop = () => {
-        if (!this.isRunning) return;
+        if (!this.isRunning) {
+            console.log("Boucle stoppée : isRunning est false");
+            return;
+        }
+
         this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
+        console.log("Frame dessinée - Tick actuel :", this.gameState?.tick);
 
         if (this.gameState) {
         // Dessiner les ennemis
