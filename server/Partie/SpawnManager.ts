@@ -2,6 +2,7 @@
 // Responsable de faire apparaître et disparaître les ennemis.
 
 
+import type Bonus from '../../common/entite/Bonus.ts';
 import Ennemi from '../../common/entite/Ennemi.ts';
 import { EnnemiType } from '../../common/entite/EnnemiType.ts';
 
@@ -14,6 +15,10 @@ export default class SpawnManager {
   private ennemis_spawned: number = 0;
   private canvasWidth: number;
   private canvasHeight: number;
+  private bonus: Bonus[] = [];
+  private last_bonus_spawn : number = 0;
+  private bonus_spawn_interval : number = 30000;
+
 
   constructor(canvasWidth: number, canvasHeight: number) {
     this.canvasWidth = canvasWidth;
