@@ -21,11 +21,15 @@ export default class GestionnaireCollisions {
         tir.pos_y + 10 > ennemi.pos_y
       );
       if (tirIndex !== -1) {
+        ennemi.addVie(-1);
         const tir = tirsRestants[tirIndex];
         tirsRestants.splice(tirIndex, 1);
-        const joueur = joueurs.get(tir.owner_id);
-        if (joueur) joueur.score += ennemi.score_on_kill;
-        return false;
+        if(ennemi.vie == 0){
+          const joueur = joueurs.get(tir.owner_id);
+          if (joueur) joueur.score += ennemi.score_on_kill;
+          return false;
+        }
+        
       }
       return true;
     });

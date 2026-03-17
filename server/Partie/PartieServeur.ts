@@ -11,7 +11,7 @@ import { Server as IOServer } from 'socket.io';
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
 const TICK_MS = 1000 / 60;
-const SHOT_INTERVAL_MS = 1000;
+const SHOT_INTERVAL_MS = 500;
 
 export default class PartieServeur {
   private joueurs: Map<string, Joueur> = new Map();
