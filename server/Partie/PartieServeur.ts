@@ -7,6 +7,7 @@ import type { GameState, TirState } from '../../common/GameState.ts';
 import SpawnManager from './SpawnManager.ts';
 import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
+import type { BonusType } from '../../common/entite/BonusType.ts';
 
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
@@ -119,6 +120,9 @@ export default class PartieServeur {
     this.joueurs = joueursMisAJour;
     this.spawnManager.setEnnemis(ennemisApresContact);
 
+  const bonusRestants = GestionnaireCollisions.ramasserBonus(this.joueurs, this.spawnManager.getBonus());
+  this.spawnManager.setBonus(bonusRestants);
+
     // Construire et émettre le GameState
     const gameState: GameState = {
       tick: this.tick,
@@ -143,6 +147,12 @@ export default class PartieServeur {
         vie: e.vie,
         vie_max: e.vie_max,
       })),
+      bonus: this.spawnManager.getBonus().map(b => ({
+        id: crypto.randomUUID(),
+        type: b.typeEffet as BonusType,
+        pos_x: b.pos_x,
+        pos_y: b.pos_y
+      })),
       tirs: this.tirs,
     };
 
@@ -150,6 +160,7 @@ export default class PartieServeur {
     console.log("Nombre de joueurs en vie:", gameState.players.length);
     if (gameState.players.length > 0) {
         console.log("Position du premier joueur:", gameState.players[0].pos_x, gameState.players[0].pos_y);
+        console.log("Nombre de bonus actifs :", this.spawnManager.getBonus().length);
     }
 }
     this.io.emit('gameState', gameState);
