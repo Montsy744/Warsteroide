@@ -177,11 +177,11 @@ export default class GameView extends View {
         }
     }
 
-  show() {
+  show() { 
     super.show();
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
     console.log("GameView est maintenant affichée, Canvas prêt.");
-}
+  }
   hide() { super.hide(); }
 }
