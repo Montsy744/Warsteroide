@@ -1,4 +1,5 @@
 import { EnnemiImageMap } from '../../../common/entite/EnnemiType';
+import { BonusImageMap } from '../../../common/entite/BonusType.ts';
 import type { GameState, PlayerState } from '../../../common/GameState';
 import type { Space } from '../backgroundCanva/Space';
 import Partie from '../Partie';
@@ -18,6 +19,7 @@ export default class GameView extends View {
   // Cache des images ennemis & joueurs
   private ennemiImages: Map<string, HTMLImageElement> = new Map();
   private joueurImages: Map<string, HTMLImageElement> = new Map();
+  private bonusImages: Map<string, HTMLImageElement> = new Map();
 
   constructor(element: HTMLElement, space: Space, socket: Socket) {
     super(element);
@@ -29,7 +31,12 @@ export default class GameView extends View {
     this.ctx = this.canvas.getContext('2d')!;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
-
+    //Précharger bonus
+    for (const [type, path] of Object.entries(BonusImageMap)) {
+            const img = new Image();
+            img.src = path;
+            this.bonusImages.set(type, img);
+    }
     // Précharger les images des ennemis
     for (const [type, path] of Object.entries(EnnemiImageMap)) {
       const img = new Image();
@@ -145,7 +152,7 @@ export default class GameView extends View {
     this.socket.emit('startGame', { difficulte: diff });
   }
   
-
+  
   show() { super.show(); }
   hide() { super.hide(); }
 }
