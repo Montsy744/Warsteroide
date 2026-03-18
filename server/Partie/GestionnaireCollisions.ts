@@ -4,6 +4,7 @@
 import Joueur from '../../common/entite/Joueur.ts';
 import Ennemi from '../../common/entite/Ennemi.ts';
 import type { TirState } from '../../common/GameState.ts';
+import type Bonus from '../../common/entite/Bonus.ts';
 
 export default class GestionnaireCollisions {
   static toucheEnnemi(
@@ -45,13 +46,13 @@ export default class GestionnaireCollisions {
     const ENNEMI_SIZE = 50;
 
     joueurs.forEach(joueur => {
+      if (joueur.is_invincible) return;
       ennemis = ennemis.filter(ennemi => {
         const collision =
           joueur.pos_x - JOUEUR_SIZE / 2 < ennemi.pos_x + ENNEMI_SIZE &&
           joueur.pos_x + JOUEUR_SIZE / 2 > ennemi.pos_x &&
           joueur.pos_y - JOUEUR_SIZE / 2 < ennemi.pos_y + ENNEMI_SIZE &&
           joueur.pos_y + JOUEUR_SIZE / 2 > ennemi.pos_y;
-
         if (collision) {
           joueur.addVie(-1);
           return false;
@@ -61,5 +62,25 @@ export default class GestionnaireCollisions {
     });
 
     return { joueurs, ennemis };
+  }
+  
+  static ramasserBonus(joueurs: Map<string, Joueur>, bonus: Bonus[]): Bonus[] {
+    const BONUS_SIZE = 64;
+
+    joueurs.forEach(joueur => {
+      bonus = bonus.filter(b => {
+        const collision =
+          joueur.pos_x - BONUS_SIZE / 2 < b.pos_x + BONUS_SIZE &&
+          joueur.pos_x + BONUS_SIZE / 2 > b.pos_x &&
+          joueur.pos_y - BONUS_SIZE / 2 < b.pos_y + BONUS_SIZE &&
+          joueur.pos_y + BONUS_SIZE / 2 > b.pos_y;
+        if (collision) {
+          b.appliquerEffet(joueur);
+          return false;
+        }
+        return true;
+      });
+    });
+    return bonus;
   }
 }
