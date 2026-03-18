@@ -84,7 +84,6 @@ export default class PartieServeur {
 	public getDifficulte(): string {
 		return 'Moyen'; // TODO : ajouter difficulté au constructeur
 	}
-
 	private update() {
 		const now = Date.now();
 		this.tick++;
@@ -140,6 +139,12 @@ export default class PartieServeur {
 		this.joueurs = joueursMisAJour;
 		this.spawnManager.setEnnemis(ennemisApresContact);
 
+		const bonusRestants = GestionnaireCollisions.ramasserBonus(
+			this.joueurs,
+			this.spawnManager.getBonus()
+		);
+		this.spawnManager.setBonus(bonusRestants);
+
 		// Construire et émettre le GameState
 		const gameState: GameState = {
 			tick: this.tick,
@@ -164,6 +169,12 @@ export default class PartieServeur {
 				vie: e.vie,
 				vie_max: e.vie_max,
 			})),
+			bonus: this.spawnManager.getBonus().map(b => ({
+				id: crypto.randomUUID(),
+				type: b.typeEffet as BonusType,
+				pos_x: b.pos_x,
+				pos_y: b.pos_y,
+			})),
 			tirs: this.tirs,
 		};
 
@@ -176,9 +187,12 @@ export default class PartieServeur {
 					gameState.players[0].pos_x,
 					gameState.players[0].pos_y
 				);
+				console.log(
+					'Nombre de bonus actifs :',
+					this.spawnManager.getBonus().length
+				);
 			}
 		}
-		//this.io.emit('gameState', gameState);
-		this.io.to(this.roomId).emit('gameState', gameState);
+		this.io.emit('gameState', gameState);
 	}
 }
