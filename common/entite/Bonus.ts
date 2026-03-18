@@ -1,4 +1,5 @@
 import Entite from "./Entite.ts";
+import type Joueur from "./Joueur.ts";
 
 export default class Bonus extends Entite {
     typeEffet : string;
@@ -11,7 +12,7 @@ export default class Bonus extends Entite {
         this.valeur = valeur;
     }
 
-    appliquerEffet(joueur : any) {
+    appliquerEffet(joueur : Joueur) {
         switch(this.typeEffet) {
             case 'BonusType.VIE':
                 joueur.vie = Math.min(joueur.vie + this.valeur, joueur.vie_max);
