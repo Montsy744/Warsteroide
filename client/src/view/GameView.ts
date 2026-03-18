@@ -152,7 +152,14 @@ export default class GameView extends View {
     this.socket.emit('startGame', { difficulte: diff });
   }
   
-  
+  dessinerBonus(bonus: any) {
+        const img = this.bonusImages.get(bonus.type);
+        if (img?.complete) {
+            // Dessine le bonus centré (64x64)
+            this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
+        }
+    }
+
   show() { super.show(); }
   hide() { super.hide(); }
 }
