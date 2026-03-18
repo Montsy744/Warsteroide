@@ -88,7 +88,18 @@ export default class SpawnManager {
     });
     for (let i = 0; i < nbDetruit; i++) this.respawn();
     this.ennemis_spawned = this.ennemis.length;
+    
+    // Spawn bonus
+    if (timestamp - this.last_bonus_spawn >= this.bonus_spawn_interval) {
+      this.spawnBonus();
+      this.last_bonus_spawn = timestamp;
+    }
 
+    // Déplacement + destruction des sortis
+    this.bonus = this.bonus.filter(b => {
+      b.pos_x -= b.vitesse;
+      return b.pos_x > -64;
+    });
   }
 
   getEnnemis(): Ennemi[] {
