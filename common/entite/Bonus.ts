@@ -1,9 +1,9 @@
-import Entite from "./Entite";
+import Entite from "./Entite.ts";
 
 export default class Bonus extends Entite {
     typeEffet : string;
     valeur : number;
-
+    
 
     constructor(nom:string, image_path : string, vie_max : number, vitesse : number, typeEffet : string, valeur : number){
         super(nom, image_path, vie_max, vitesse);
@@ -13,15 +13,13 @@ export default class Bonus extends Entite {
 
     appliquerEffet(joueur : any) {
         switch(this.typeEffet) {
-            case 'vie':
+            case 'BonusType.VIE':
                 joueur.vie = Math.min(joueur.vie + this.valeur, joueur.vie_max);
                 break;
-            // case 'score':
-            //     setTimeout(() => {
-            //         joueur.score = this.valeur;
-            //     }, 3000);
-            //     break;
-            case 'invincibilite':
+            case 'BonusType.SCORE':
+                joueur.score += this.valeur;
+                break;
+            case 'BonusType.INVINCIBILITE':
                 joueur.is_invincible = true;
                 setTimeout(() => {
                     joueur.is_invincible = false;
