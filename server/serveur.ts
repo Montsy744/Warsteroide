@@ -4,13 +4,13 @@ import dotenv from 'dotenv';
 import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
-import type { Lobby } from '../common/Lobby.ts';
+/*import type { Lobby } from '../common/Lobby.ts';*/
 
 dotenv.config();
 const PORT = process.env.PORT || '8080';
 
-const lobbies: Lobby[] = [];
-
+/*const lobbies: Lobby[] = [];*/
+const joueurs: Joueur[] = [];
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
@@ -25,55 +25,71 @@ io.on('connection', socket => {
 
 	// --- LOGIQUE DES LOBBY ---
 	socket.on('getLobbies', () => {
-        socket.emit('listLobbies', lobbyManager.getLobbiesList());
-    });
+		socket.emit('listLobbies', lobbyManager.getLobbiesList());
+	});
 
 	socket.on('createGame', () => {
-        const roomId = lobbyManager.créerPartie();
-        // On renvoie l'ID au créateur pour qu'il sache où aller
-        socket.emit('gameCreated', roomId); 
-    });
+		const roomId = lobbyManager.créerPartie();
+		// On renvoie l'ID au créateur pour qu'il sache où aller
+		socket.emit('gameCreated', roomId);
+	});
 
-	socket.on('joinRoom', (roomId) => {
-        const partie = lobbyManager.getPartie(roomId);
-        if (partie) {
-            socket.join(roomId);
-            console.log(`Joueur ${socket.id} a rejoint le lobby ${roomId}`);
-        }
-    });
+	socket.on('joinRoom', roomId => {
+		const partie = lobbyManager.getPartie(roomId);
+		if (partie) {
+
+			const joueur = joueurs.filter(e => e.id === socket.id);
+			if (joueur[0]) {
+				partie.addJoueur(socket.id, joueur[0]);
+			}
+
+			socket.join(roomId);
+			console.log(`Joueur ${socket.id} a rejoint le lobby ${roomId}`);
+		}
+	});
 
 	// // --- LOGIQUE EN JEU ---
-	socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {
+	/*socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {
 		const partie = lobbyManager.getPartie(roomId);
         if (partie) {
             const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
             partie.addJoueur(socket.id, joueur);
         }
+	});*/
+
+	socket.on(
+		'basePlayer',
+		(a: { nom: string; img: string; vie: number; vitesse: number }) => {
+			joueurs.push(new Joueur(socket.id, a.nom, a.img, a.vie, a.vitesse));
+		}
+	);
+
+	socket.on('startGame', data => {
+		const partie = lobbyManager.getPartie(data.roomId);
+		if (partie) {
+			console.log(`Lancement de la partie : ${data.roomId}`);
+			partie.start();
+		} else {
+			console.error(
+				'Impossible de lancer la partie : ID introuvable',
+				data.roomId
+			);
+		}
 	});
 
-	socket.on('startGame', (data) => {
-    const partie = lobbyManager.getPartie(data.roomId);
-    if (partie) {
-        console.log(`Lancement de la partie : ${data.roomId}`);
-        partie.start();
-    } else {
-        console.error("Impossible de lancer la partie : ID introuvable", data.roomId);
-    }
-});
-
 	socket.on('input', ({ roomId, touches }) => {
-        const partie = lobbyManager.getPartie(roomId);
-        if (partie) {
-            partie.setInput(socket.id, touches);
-        }
-    });
+		const partie = lobbyManager.getPartie(roomId);
+		if (partie) {
+			partie.setInput(socket.id, touches);
+		}
+	});
 
-    socket.on('disconnect', () => {
+	socket.on('disconnect', () => {
 		console.log(`Déconnexion : ${socket.id}`);
 		// TODO : Stocker dans quel lobby était le joueur
 	});
 });
 
 httpServer.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}/`);
+	console.log(`Serveur démarré sur http://localhost:${PORT}/`);
 });

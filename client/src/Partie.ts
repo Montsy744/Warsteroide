@@ -12,6 +12,7 @@ export default class Partie {
 
   applyState(state: GameState) {
     this.gameState = state;
+    console.log("random : " + this.gameState);
   }
 
   play() {
