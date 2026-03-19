@@ -2,8 +2,10 @@
 // Responsable de faire apparaître et disparaître les ennemis.
 
 
+import Bonus from '../../common/entite/Bonus.ts';
 import Ennemi from '../../common/entite/Ennemi.ts';
 import { EnnemiType } from '../../common/entite/EnnemiType.ts';
+import { BonusType, BONUS_CONFIGS } from '../../common/entite/BonusType.ts';
 
 export default class SpawnManager {
   private ennemis: Ennemi[] = [];
@@ -14,6 +16,10 @@ export default class SpawnManager {
   private ennemis_spawned: number = 0;
   private canvasWidth: number;
   private canvasHeight: number;
+  private bonus: Bonus[] = [];
+  private last_bonus_spawn : number = 0;
+  private bonus_spawn_interval : number = 30000;
+
 
   constructor(canvasWidth: number, canvasHeight: number) {
     this.canvasWidth = canvasWidth;
@@ -40,6 +46,29 @@ export default class SpawnManager {
     this.ennemis.push(nouvel);
   }
 
+  private spawnBonus() {
+    // Calcul du poids total pour un tirage aléatoire pondéré
+        const configs = Object.entries(BONUS_CONFIGS);
+        const sommePoids = configs.reduce((s, [_, cfg]) => s + cfg.poids, 0);
+        let tirage = Math.random() * sommePoids;
+        
+        let typeChoisi: BonusType = BonusType.VIE;
+        for (const [type, cfg] of configs) {
+            tirage -= cfg.poids;
+            if (tirage <= 0) {
+                typeChoisi = type as BonusType;
+                break;
+            }
+        }
+        const config = BONUS_CONFIGS[typeChoisi];
+        const nouveauBonus = new Bonus(config.nom, '', 1, config.vitesse, typeChoisi,config.valeur);
+        nouveauBonus.pos_x = this.canvasWidth;
+        nouveauBonus.pos_y = Math.random() * (this.canvasHeight - 64);
+    
+    this.bonus.push(nouveauBonus);
+  }
+
+
   tick(timestamp: number) {
     // Spawn
     if (this.ennemis_spawned < this.ENNEMI_COUNT) {
@@ -59,6 +88,21 @@ export default class SpawnManager {
     });
     for (let i = 0; i < nbDetruit; i++) this.respawn();
     this.ennemis_spawned = this.ennemis.length;
+    
+    // Spawn bonus
+    if (timestamp - this.last_bonus_spawn >= this.bonus_spawn_interval) {
+      let unechancesurdeux = Math.random() < 0.5;
+      if(unechancesurdeux){
+        this.spawnBonus();
+        this.last_bonus_spawn = timestamp;
+      }
+    }
+
+    // Déplacement + destruction des sortis
+    this.bonus = this.bonus.filter(b => {
+      b.pos_x -= b.vitesse;
+      return b.pos_x > -64;
+    });
   }
 
   getEnnemis(): Ennemi[] {
@@ -68,5 +112,13 @@ export default class SpawnManager {
   setEnnemis(ennemis: Ennemi[]) {
     this.ennemis = ennemis;
     this.ennemis_spawned = ennemis.length;
+  }
+
+  getBonus(): Bonus[] {
+    return this.bonus;
+  }
+
+  setBonus(bonus: Bonus[]) {
+    this.bonus = bonus;
   }
 }

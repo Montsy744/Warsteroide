@@ -60,7 +60,13 @@ export default class Partie {
         for (const player of this.gameState.players) {
           this.view.dessinerJoueur(player);
         }
+
+        // Dessiner les bonus
+          for (const bonus of this.gameState.bonus) {
+          this.view.dessinerBonus(bonus);
+        }
         
+        // Mettre à jour l'UI du joueur local
         if (local) {
           this.view.updateUI(local);
         }
