@@ -161,6 +161,7 @@ export default class PartieServeur {
     if (gameState.players.length > 0) {
         console.log("Position du premier joueur:", gameState.players[0].pos_x, gameState.players[0].pos_y);
         console.log("Nombre de bonus actifs :", this.spawnManager.getBonus().length);
+         console.log("Point de vie du joueur :", this.joueurs.get(gameState.players[0].id)?.vie);
     }
 }
     this.io.emit('gameState', gameState);
