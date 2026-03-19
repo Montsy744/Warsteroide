@@ -8,6 +8,7 @@ import SpawnManager from './SpawnManager.ts';
 import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
 import type { BonusType } from '../../common/entite/BonusType.ts';
+import type Impact from '../../common/entite/Impact.ts';
 
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
@@ -25,7 +26,7 @@ export default class PartieServeur {
 	private lastShots: Map<string, number> = new Map();
 	private running: boolean = false;
 	private intervalId: NodeJS.Timeout | null = null;
-	private impacts: { x: number, y: number }[] = [];
+	private impacts: Impact[] = [];
 
 	constructor(io: IOServer, roomId: string) {
 		this.io = io;
@@ -123,7 +124,7 @@ export default class PartieServeur {
 		this.spawnManager.tick(now);
 
 		// Collisions
-		const { ennemis: ennemisApresHit, tirs: tirsApresHit, impacts } =
+		const { ennemis: ennemisApresHit, tirs: tirsApresHit, impact : impacts } =
 			GestionnaireCollisions.toucheEnnemi(
 				this.tirs,
 				this.spawnManager.getEnnemis(),
@@ -178,6 +179,7 @@ export default class PartieServeur {
 				pos_y: b.pos_y,
 			})),
 			tirs: this.tirs,
+			impact: this.impacts,
 		};
 
 		if (this.tick % 60 === 0) {
