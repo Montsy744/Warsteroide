@@ -4,14 +4,13 @@ import dotenv from 'dotenv';
 import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
+import type { Lobby } from '../common/Lobby.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
 import type { Lobby } from '../common/Lobby.ts';
 
 dotenv.config();
 const PORT = process.env.PORT || '8080';
 
-/*const lobbies: Lobby[] = [];*/
-const joueurs: Joueur[] = [];
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
