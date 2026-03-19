@@ -35,6 +35,7 @@ export interface TirState {
 }
 
 export interface BonusState {
+  id: string;
   type: BonusType;
   pos_x: number;
   pos_y: number;
