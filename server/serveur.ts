@@ -10,6 +10,8 @@ import type { Lobby } from '../common/Lobby.ts';
 dotenv.config();
 const PORT = process.env.PORT || '8080';
 
+/*const lobbies: Lobby[] = [];*/
+const joueurs: Joueur[] = [];
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
