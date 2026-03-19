@@ -1,0 +1,65 @@
+import { Socket } from 'socket.io-client';
+import View from './View';
+import Router from '../Router/Router';
+import type GameView from './GameView';
+
+export default class LobbyView extends View {
+    private socket: Socket;
+    private tableBody: HTMLElement;
+    private gameView: GameView;
+
+    constructor(element: HTMLElement, socket: Socket, gameView: GameView) {
+        super(element);
+        this.socket = socket;
+        this.gameView = gameView;
+        this.tableBody = this.element.querySelector('#lobby-list')!;
+
+        this.element
+            .querySelector('.btnBack')?.addEventListener('click', e => {
+                e.preventDefault();
+                /*code pour rejoindre une partie*/
+                Router.navigate('/choixJeu');
+            });
+
+        // Écouter la mise à jour des salons
+        this.socket.on('listLobbies', (lobbies: any[]) => {
+            this.renderLobbies(lobbies);
+        });
+    }
+
+    show() {
+        super.show();
+        this.socket.emit('getLobbies'); // Demander la liste à l'affichage
+    }
+
+    renderLobbies(lobbies: any[]) {
+        this.tableBody.innerHTML = ''; // On vide la liste actuelle
+
+        if (lobbies.length === 0) {
+            this.tableBody.innerHTML = '<tr><td colspan="4">Aucune partie trouvée... Crée-en une !</td></tr>';
+            return;
+        }
+
+        lobbies.forEach(lobby => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${lobby.nom}</td>
+                <td>${lobby.joueurs}/${lobby.max}</td>
+                <td><span class="badge">${lobby.difficulte}</span></td>
+                <td><button class="join-btn" data-id="${lobby.id}">Rejoindre</button></td>
+            `;
+
+            row.querySelector('.join-btn')?.addEventListener('click', () => {
+                this.joinLobby(lobby.id);
+            });
+
+            this.tableBody.appendChild(row);
+        });
+    }
+
+    joinLobby(lobbyId: string) {
+        this.gameView.setRoomId(lobbyId);
+        this.socket.emit('joinRoom', lobbyId);
+        Router.navigate('/game');
+    }
+}

@@ -9,6 +9,7 @@
 		<link rel="stylesheet" href="/css/ChoixDiff.css" />
 		<link rel="stylesheet" href="/css/Game.css" />
 		<link rel="stylesheet" href="/css/Credits.css" />
+		<link rel="stylesheet" href="/css/Lobby.css" />
 
 		<link rel="stylesheet" href="/css/Style.css" />
 
@@ -109,6 +110,29 @@
 						Nouvelle Partie
 					</button>
 					<button class="btnStyleChoixJeu history futur">Mode Histoire</button>
+				</div>
+			</div>
+			<div id="Lobby" class="view">
+				<div id="contentLobby">
+					<div id="contentTabLobby">
+						<h2 class="futur titleLobby">Parties en cours</h2>
+						<div class="tableWrapper">
+							<table class="lobbyTable futur">
+								<thead>
+									<tr class="titleTabe">
+										<th>Hôte</th>
+										<th>Joueurs</th>
+										<th>Difficulté</th>
+										<th>Action</th>
+									</tr>
+								</thead>
+								<tbody id="lobby-list"></tbody>
+							</table>
+						</div>
+						<button class="btnBack futur" onclick="window.history.back()">
+							Retour
+						</button>
+					</div>
 				</div>
 			</div>
 			<div id="vueJeu" class="view">

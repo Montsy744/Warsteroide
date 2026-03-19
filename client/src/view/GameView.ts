@@ -14,10 +14,10 @@ export default class GameView extends View {
   socket: Socket;
   mySocketId: string = '';
   touches: Record<string, boolean> = {};
+  currentRoomId: string = '';
 
   // Cache des images ennemis & joueurs
   private ennemiImages: Map<string, HTMLImageElement> = new Map();
-  private joueurImages: Map<string, HTMLImageElement> = new Map();
 
   constructor(element: HTMLElement, space: Space, socket: Socket) {
     super(element);
@@ -40,14 +40,6 @@ export default class GameView extends View {
     // Écoute du gameState serveur
     this.socket.on('gameState', (state: GameState) => {
       this.partie.applyState(state);
-      // Précharger les images des joueurs
-      for (const p of state.players) {
-        if (!this.joueurImages.has(p.id)) {
-          const img = new Image();
-          img.src = p.image_path;
-          this.joueurImages.set(p.id, img);
-        }
-      }
     });
 
     this.socket.on('connect', () => { // a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
@@ -63,8 +55,11 @@ export default class GameView extends View {
 
     // Envoi des inputs au serveur à ~60fps
     setInterval(() => {
-      if (this.mySocketId) {
-        this.socket.emit('input', this.touches);
+      if (this.mySocketId && this.currentRoomId) {
+        this.socket.emit('input', { 
+          roomId: this.currentRoomId, 
+          touches: this.touches 
+        });
       }
     }, 1000 / 60);
 
@@ -77,6 +72,10 @@ export default class GameView extends View {
       btnLancerPartie.style.display = 'none';
       this.decompte();
     });
+  }
+
+  setRoomId(id: string) {
+    this.currentRoomId = id;
   }
 
   decompte() {
@@ -109,12 +108,11 @@ export default class GameView extends View {
     return this.ennemiImages.get(type);
   }
 
-  getJoueurImage(socketId: string): HTMLImageElement | undefined {
-    return this.joueurImages.get(socketId);
-  }
 
   dessinerJoueur(player: PlayerState) {
-    const img = this.joueurImages.get(player.id);
+    const img : HTMLImageElement = new Image();
+    img.src = player.image_path;
+    console.log("" + img.src);
     if (img?.complete) {
       this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
     }
@@ -139,13 +137,36 @@ export default class GameView extends View {
 
   lancerJeu() {
     this.space.setSpeed(4);
-    this.partie.play();
+    setTimeout(() => {
+        console.log("Lancement effectif de la boucle...");
+        this.partie.play();
+    }, 50);
 
     const diff = localStorage.getItem('difficulte') || 'facile';
-    this.socket.emit('startGame', { difficulte: diff });
+    const nom = localStorage.getItem('pseudo') || 'Anonyme';
+    const img = localStorage.getItem('imagePerso') || 'perso1';
+
+    // On envoie le roomId pour que le serveur sache dans quelle instance ajouter le joueur
+    this.socket.emit('newPlayer', { 
+      nom, 
+      img, 
+      vie: 3, 
+      vitesse: 5, 
+      roomId: this.currentRoomId 
+    });
+
+    this.socket.emit('startGame', { 
+      difficulte: diff, 
+      roomId: this.currentRoomId 
+    });
   }
   
 
-  show() { super.show(); }
+  show() {
+    super.show();
+    this.canvas.width = window.innerWidth;
+    this.canvas.height = window.innerHeight;
+    console.log("GameView est maintenant affichée, Canvas prêt.");
+}
   hide() { super.hide(); }
 }

@@ -9,6 +9,7 @@ export default class ChoixJeuView extends View {
             .querySelector('.joinGame')?.addEventListener('click', e => {
                 e.preventDefault();
                 /*code pour rejoindre une partie*/
+                Router.navigate('/lobby');
             });
 
         this.element

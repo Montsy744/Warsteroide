@@ -69,14 +69,13 @@ export default class AccueilView extends View {
 		}
 
 		socket.emit(
-			'newPlayer',
+			'basePlayer',
 			{
 				nom: pseudo,
 				img: image_path,
 				vie: 5,
 				vitesse : 5
 			}
-			
 		);
 		Router.navigate('/choixJeu');
 	}
