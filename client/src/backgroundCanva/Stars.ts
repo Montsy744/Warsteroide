@@ -1,13 +1,8 @@
-export default class Star {
-    x : number;
-    y : number;
-    size : number;
-    speed : number;
+import SpaceElement from "./SpaceElement";
+
+export default class Star extends SpaceElement {
 
     constructor(x : number, y : number, size : number, speed : number) {
-        this.x = x;
-        this.y = y;
-        this.size = size;
-        this.speed = speed;
+        super(x, y, size, speed);
     }
 }

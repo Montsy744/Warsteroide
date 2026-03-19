@@ -7,6 +7,21 @@ export class Space {
 	stars : Array<Star>= [];
 	STAR_COUNT = 300;
 
+	MAX_OTHER_ASTRE = 5;
+	IMG_OTHER_ASTRE = [
+		"/assets/bg/spr_cluster1.png",
+		"/assets/bg/spr_cluster2.png",
+		"/assets/bg/spr_overlay_sky_starsblue.png",
+		"/assets/bg/spr_overlay_sky_starspurple.png",
+		"/assets/bg/spr_overlay_sky_starsred.png",
+		"/assets/bg/spr_planet_black.png",
+		"/assets/bg/spr_planet_blue.png",
+		"/assets/bg/spr_planet_pink.png",
+		"/assets/bg/spr_star_green.png",
+		"/assets/bg/spr_star_red.png",
+		"/assets/bg/spr_star_red2.png"
+	]
+
 	constructor(canvas : HTMLCanvasElement) {
 		this.canvas = canvas;
 		this.ctx = canvas.getContext('2d')!;
@@ -14,11 +29,11 @@ export class Space {
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight;
 
-		this.creatStar();
-		this.animateStars();
+		this.creatSpace();
+		this.animateSpace();
 	}
 
-	creatStar() {
+	creatSpace() {
 		for (let i = 0; i < this.STAR_COUNT; i++) {
 			this.stars.push({
 				x: Math.random() * this.canvas.width,
@@ -29,7 +44,7 @@ export class Space {
 		}
 	}
 
-	animateStars = () => {
+	animateSpace = () => {
 		this.ctx.fillStyle = 'black';
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -48,7 +63,7 @@ export class Space {
 			this.ctx.fill();
 		});
 
-		requestAnimationFrame(this.animateStars);
+		requestAnimationFrame(this.animateSpace);
 	}
 
 	setSpeed(speed: number) {
