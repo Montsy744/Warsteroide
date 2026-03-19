@@ -53,6 +53,11 @@ export default class Partie {
           for (const bonus of this.gameState.bonus) {
           this.view.dessinerBonus(bonus);
         }
+
+        //dessiner les explosions
+        for(const impact of this.gameState.impact){
+          this.view.dessinerExplosion(impact);
+        }
         
         // Mettre à jour l'UI du joueur local
         const local = this.gameState.players.find(
