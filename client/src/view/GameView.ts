@@ -1,11 +1,10 @@
 import { EnnemiImageMap } from '../../../common/entite/EnnemiType';
 import { BonusImageMap } from '../../../common/entite/BonusType.ts';
-import type { GameState, PlayerState } from '../../../common/GameState';
+import type { BonusState, GameState, PlayerState } from '../../../common/GameState';
 import type { Space } from '../backgroundCanva/Space';
 import Partie from '../Partie';
 import View from './View';
 import { Socket } from 'socket.io-client';
-
 
 export default class GameView extends View {
   partie: Partie;
@@ -15,7 +14,6 @@ export default class GameView extends View {
   socket: Socket;
   mySocketId: string = '';
   touches: Record<string, boolean> = {};
-  currentRoomId: string = '';
   currentRoomId: string = '';
 
   // Cache des images ennemis & joueurs
@@ -33,6 +31,7 @@ export default class GameView extends View {
     this.ctx = this.canvas.getContext('2d')!;
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
+    
     //Précharger bonus
     for (const [type, path] of Object.entries(BonusImageMap)) {
             const img = new Image();
@@ -44,6 +43,14 @@ export default class GameView extends View {
       const img = new Image();
       img.src = path;
       this.ennemiImages.set(type, img);
+    }
+
+    //Précharger les images des joueurs
+    for (let i = 1; i <= 5; i++) {
+      const img = new Image();
+      const imgPath = `/assets/perso${i}.png`;
+      img.src = imgPath;
+      this.joueurImages.set(`perso${i}`, img);
     }
 
     // Écoute du gameState serveur
@@ -170,7 +177,7 @@ export default class GameView extends View {
     });
   }
   
-  dessinerBonus(bonus: any) {
+  dessinerBonus(bonus: BonusState) {
         const img = this.bonusImages.get(bonus.type);
         if (img?.complete) {
             // Dessine le bonus centré (64x64)
@@ -180,17 +187,21 @@ export default class GameView extends View {
 
   show() { 
     super.show();
+    this.reinitialiserPourNouvellePartie();
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
     console.log("GameView est maintenant affichée, Canvas prêt.");
-}
-  dessinerBonus(bonus: any) {
-        const img = this.bonusImages.get(bonus.type);
-        if (img?.complete) {
-            // Dessine le bonus centré (64x64)
-            this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
-        }
-    }
+  }
+
+  reinitialiserPourNouvellePartie() {
+    this.partie.stop();
+    this.partie.reset();
+
+    const btnLancerPartie = this.element.querySelector('#contentViewGame .lanceGame') as HTMLButtonElement;
+    if (btnLancerPartie) btnLancerPartie.style.display = 'block';
+
+    this.space.setSpeed(0.5);
+  }
 
   hide() { super.hide(); }
 }
