@@ -49,6 +49,11 @@ export default class Partie {
           this.view.dessinerJoueur(player);
         }
 
+        // Dessiner les bonus
+          for (const bonus of this.gameState.bonus) {
+          this.view.dessinerBonus(bonus);
+        }
+        
         // Mettre à jour l'UI du joueur local
         const local = this.gameState.players.find(
           p => p.id === this.view.mySocketId

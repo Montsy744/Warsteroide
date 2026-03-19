@@ -1,5 +1,6 @@
 // common/GameState.ts
 
+import type { BonusType } from "./entite/BonusType.ts";
 import type { EnnemiType } from "./entite/EnnemiType.ts";
 
 
@@ -33,9 +34,17 @@ export interface TirState {
   owner_id: string;
 }
 
+export interface BonusState {
+  id: string;
+  type: BonusType;
+  pos_x: number;
+  pos_y: number;
+}
+
 export interface GameState {
   players: PlayerState[];
   ennemis: EnemyState[];
+  bonus: BonusState[];
   tirs: TirState[];
   tick: number;
 }
