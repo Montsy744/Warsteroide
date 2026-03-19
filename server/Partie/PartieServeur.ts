@@ -124,15 +124,21 @@ export default class PartieServeur {
 		this.spawnManager.tick(now);
 
 		// Collisions
-		const { ennemis: ennemisApresHit, tirs: tirsApresHit, impact : impacts } =
-			GestionnaireCollisions.toucheEnnemi(
-				this.tirs,
-				this.spawnManager.getEnnemis(),
-				this.joueurs
-			);
+		const {
+			ennemis: ennemisApresHit,
+			tirs: tirsApresHit,
+			impact: impacts,
+		} = GestionnaireCollisions.toucheEnnemi(
+			this.tirs,
+			this.spawnManager.getEnnemis(),
+			this.joueurs
+		);
 		this.tirs = tirsApresHit;
 		this.spawnManager.setEnnemis(ennemisApresHit);
-		this.impacts = impacts;
+		// Mise à jour des impacts existants et ajout des nouveaux
+		this.impacts.forEach(impact => impact.nextStep());
+		this.impacts = this.impacts.filter(impact => !impact.isFinished());
+		this.impacts.push(...impacts);
 
 		const { joueurs: joueursMisAJour, ennemis: ennemisApresContact } =
 			GestionnaireCollisions.toucheJoueur(

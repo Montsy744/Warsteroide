@@ -12,4 +12,12 @@ export default class Impact {
     getStep() : number {
         return this.step;
     }
+
+     nextStep(): void {
+        this.step++;
+    }
+
+    isFinished(): boolean {
+        return this.step > 10;
+    }
 }
