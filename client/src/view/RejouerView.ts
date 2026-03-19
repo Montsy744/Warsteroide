@@ -1,0 +1,39 @@
+import type { Socket } from "socket.io-client";
+import View from "./View";
+import Router from "../Router/Router";
+
+export default class RejouerView extends View {
+    socket: Socket;
+    constructor(element: HTMLElement, socket: Socket) {
+        super(element);
+        this.socket = socket;
+        this.element
+            .querySelector('.rejouer')?.addEventListener('click', e => {
+                e.preventDefault();
+                Router.navigate('/choixDiff');
+            });
+
+        this.element
+            .querySelector('.accueil')?.addEventListener('click', e => {
+                e.preventDefault();
+                Router.navigate('/');
+            });
+    }
+
+    updateStats(scorej: number, temps: number) {
+        const scoreHTML = this.element.querySelector('#final-score');
+        const timeHtml = this.element.querySelector('#final-time');
+        if (scoreHTML) scoreHTML.textContent = scorej.toString();
+        if (timeHtml) timeHtml.textContent = temps.toString();
+    }
+
+    show(){
+        super.show();
+        const temps = localStorage.getItem('tempsSurvecu') || "0";
+        const score = localStorage.getItem('scoreFinal') || "0";
+        this.updateStats(parseInt(score), parseInt(temps));
+    }
+    hide(){
+        super.hide();
+    }
+}
