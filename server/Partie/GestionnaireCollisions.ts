@@ -65,7 +65,7 @@ export default class GestionnaireCollisions {
   }
   
   static ramasserBonus(joueurs: Map<string, Joueur>, bonus: Bonus[]): Bonus[] {
-    const BONUS_SIZE = 64;
+    const BONUS_SIZE = 80;
 
     joueurs.forEach(joueur => {
       bonus = bonus.filter(b => {
