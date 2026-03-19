@@ -183,6 +183,14 @@ export default class GameView extends View {
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
     console.log("GameView est maintenant affichée, Canvas prêt.");
-  }
+}
+  dessinerBonus(bonus: any) {
+        const img = this.bonusImages.get(bonus.type);
+        if (img?.complete) {
+            // Dessine le bonus centré (64x64)
+            this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
+        }
+    }
+
   hide() { super.hide(); }
 }
