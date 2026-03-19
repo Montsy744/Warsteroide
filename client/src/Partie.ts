@@ -33,7 +33,7 @@ export default class Partie {
         const local = this.gameState.players.find(
           p => p.id === this.view.mySocketId
         );
-        if (local && local.vie <= 0) {
+        if (local && local.vie <= -1) {
           this.stop();
           const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
           localStorage.setItem('scoreFinal', local.score.toString());
