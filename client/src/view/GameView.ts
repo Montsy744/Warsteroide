@@ -18,7 +18,6 @@ export default class GameView extends View {
 
   // Cache des images ennemis & joueurs
   private ennemiImages: Map<string, HTMLImageElement> = new Map();
-  private joueurImages: Map<string, HTMLImageElement> = new Map();
 
   constructor(element: HTMLElement, space: Space, socket: Socket) {
     super(element);
@@ -41,14 +40,6 @@ export default class GameView extends View {
     // Écoute du gameState serveur
     this.socket.on('gameState', (state: GameState) => {
       this.partie.applyState(state);
-      // Précharger les images des joueurs
-      for (const p of state.players) {
-        if (!this.joueurImages.has(p.id)) {
-          const img = new Image();
-          img.src = p.image_path;
-          this.joueurImages.set(p.id, img);
-        }
-      }
     });
 
     this.socket.on('connect', () => { // a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
@@ -117,12 +108,11 @@ export default class GameView extends View {
     return this.ennemiImages.get(type);
   }
 
-  getJoueurImage(socketId: string): HTMLImageElement | undefined {
-    return this.joueurImages.get(socketId);
-  }
 
   dessinerJoueur(player: PlayerState) {
-    const img = this.joueurImages.get(player.id);
+    const img : HTMLImageElement = new Image();
+    img.src = player.image_path;
+    console.log("" + img.src);
     if (img?.complete) {
       this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
     }
