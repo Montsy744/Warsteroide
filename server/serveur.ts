@@ -38,7 +38,6 @@ io.on('connection', socket => {
 	socket.on('joinRoom', roomId => {
 		const partie = lobbyManager.getPartie(roomId);
 		if (partie) {
-
 			const joueur = joueurs.filter(e => e.id === socket.id);
 			if (joueur[0]) {
 				partie.addJoueur(socket.id, joueur[0]);

@@ -25,6 +25,7 @@ export default class PartieServeur {
 	private lastShots: Map<string, number> = new Map();
 	private running: boolean = false;
 	private intervalId: NodeJS.Timeout | null = null;
+	private impacts: { x: number, y: number }[] = [];
 
 	constructor(io: IOServer, roomId: string) {
 		this.io = io;
@@ -122,7 +123,7 @@ export default class PartieServeur {
 		this.spawnManager.tick(now);
 
 		// Collisions
-		const { ennemis: ennemisApresHit, tirs: tirsApresHit } =
+		const { ennemis: ennemisApresHit, tirs: tirsApresHit, impacts } =
 			GestionnaireCollisions.toucheEnnemi(
 				this.tirs,
 				this.spawnManager.getEnnemis(),
@@ -130,6 +131,7 @@ export default class PartieServeur {
 			);
 		this.tirs = tirsApresHit;
 		this.spawnManager.setEnnemis(ennemisApresHit);
+		this.impacts = impacts;
 
 		const { joueurs: joueursMisAJour, ennemis: ennemisApresContact } =
 			GestionnaireCollisions.toucheJoueur(
