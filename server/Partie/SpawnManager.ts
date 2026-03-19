@@ -18,7 +18,7 @@ export default class SpawnManager {
   private canvasHeight: number;
   private bonus: Bonus[] = [];
   private last_bonus_spawn : number = 0;
-  private bonus_spawn_interval : number = 1000;
+  private bonus_spawn_interval : number = 30000;
 
 
   constructor(canvasWidth: number, canvasHeight: number) {
@@ -91,8 +91,11 @@ export default class SpawnManager {
     
     // Spawn bonus
     if (timestamp - this.last_bonus_spawn >= this.bonus_spawn_interval) {
-      this.spawnBonus();
-      this.last_bonus_spawn = timestamp;
+      let unechancesurdeux = Math.random() < 0.5;
+      if(unechancesurdeux){
+        this.spawnBonus();
+        this.last_bonus_spawn = timestamp;
+      }
     }
 
     // Déplacement + destruction des sortis
