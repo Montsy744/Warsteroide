@@ -16,6 +16,7 @@ export default class GameView extends View {
   mySocketId: string = '';
   touches: Record<string, boolean> = {};
   currentRoomId: string = '';
+  currentRoomId: string = '';
 
   // Cache des images ennemis & joueurs
   private ennemiImages: Map<string, HTMLImageElement> = new Map();
