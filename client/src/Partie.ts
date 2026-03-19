@@ -1,5 +1,6 @@
 import type GameView from './view/GameView';
 import type { GameState } from '../../common/GameState';
+import Router from './Router/Router';
 
 export default class Partie {
   view: GameView;
@@ -29,6 +30,17 @@ export default class Partie {
         console.log("Frame dessinée - Tick actuel :", this.gameState?.tick);
 
         if (this.gameState) {
+        const local = this.gameState.players.find(
+          p => p.id === this.view.mySocketId
+        );
+        if (local && local.vie <= 0) {
+          this.stop();
+          const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
+          localStorage.setItem('scoreFinal', local.score.toString());
+          localStorage.setItem('tempsSurvecu', tempsSurvecu.toString());
+          Router.navigate('/rejouer');
+          return;
+        }
         // Dessiner les ennemis
         for (const ennemi of this.gameState.ennemis) {
           const img = this.view.getEnnemiImage(ennemi.type);
@@ -48,11 +60,7 @@ export default class Partie {
         for (const player of this.gameState.players) {
           this.view.dessinerJoueur(player);
         }
-
-        // Mettre à jour l'UI du joueur local
-        const local = this.gameState.players.find(
-          p => p.id === this.view.mySocketId
-        );
+        
         if (local) {
           this.view.updateUI(local);
         }
