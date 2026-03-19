@@ -78,6 +78,12 @@ export default class Partie {
     requestAnimationFrame(loop);
   }
 
+  reset() {
+    this.stop();
+    this.gameState = null;
+    this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
+  }
+
   stop() {
     this.isRunning = false;
   }
