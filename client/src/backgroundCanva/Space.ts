@@ -1,24 +1,40 @@
-import type Star from "./Stars";
+import type Astre from './Astre';
+import type Star from './Stars';
 
 export class Space {
-	canvas : HTMLCanvasElement;
-	ctx : CanvasRenderingContext2D;
+	canvas: HTMLCanvasElement;
+	ctx: CanvasRenderingContext2D;
 
-	stars : Array<Star>= [];
-	STAR_COUNT = 1000;
+	stars: Array<Star> = [];
+	STAR_COUNT = 300;
+	astres: Array<Astre> = [];
+	MAX_OTHER_ASTRE = 5;
+	IMG_OTHER_ASTRE = [
+		'/assets/bg/spr_cluster1.png',
+		'/assets/bg/spr_cluster2.png',
+		'/assets/bg/spr_overlay_sky_starsblue.png',
+		'/assets/bg/spr_overlay_sky_starspurple.png',
+		'/assets/bg/spr_overlay_sky_starsred.png',
+		'/assets/bg/spr_planet_black.png',
+		'/assets/bg/spr_planet_blue.png',
+		'/assets/bg/spr_planet_pink.png',
+		'/assets/bg/spr_star_green.png',
+		'/assets/bg/spr_star_red.png',
+		'/assets/bg/spr_star_red2.png',
+	];
 
-	constructor(canvas : HTMLCanvasElement) {
+	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas;
 		this.ctx = canvas.getContext('2d')!;
 
 		this.canvas.width = window.innerWidth;
-		this.canvas.height = window.innerHeight;
+		this.canvas.height = window.innerHeight - 100;
 
-		this.creatStar();
-		this.animateStars();
+		this.creatSpace();
+		this.animateSpace();
 	}
 
-	creatStar() {
+	creatSpace() {
 		for (let i = 0; i < this.STAR_COUNT; i++) {
 			this.stars.push({
 				x: Math.random() * this.canvas.width,
@@ -27,9 +43,60 @@ export class Space {
 				speed: Math.random() * 0.5,
 			});
 		}
+		this.spawnAstres();
 	}
 
-	animateStars = () => {
+	getImg() {
+		let index = 0;
+		const uniqueImgs = [
+			'/assets/bg/spr_planet_pink.png',
+			'/assets/bg/spr_planet_blue.png',
+		];
+
+		let img = '';
+
+		do {
+			index = Math.floor(Math.random() * this.IMG_OTHER_ASTRE.length);
+			img = this.IMG_OTHER_ASTRE[index];
+		} while (
+			uniqueImgs.includes(img) &&
+			this.astres.filter(a => a.img === img).length >= 1
+		);
+
+		return img;
+	}
+
+	spawnAstres() {
+		let img = '';
+
+		for (let i = 0; i < this.MAX_OTHER_ASTRE; i++) {
+			img = this.getImg();
+
+			this.astres.push({
+				x: Math.random() * this.canvas.width,
+				y: Math.random() * this.canvas.height,
+				size: Math.random(),
+				speed: Math.random() * 0.2,
+				img: img,
+			});
+		}
+	}
+
+	respawnAstres() {
+		let img = '';
+		for (let i = this.astres.length; i < this.MAX_OTHER_ASTRE; i++) {
+			img = this.getImg();
+			this.astres.push({
+				x: window.innerWidth,
+				y: Math.random() * this.canvas.height,
+				size: Math.random(),
+				speed: Math.random() * 2,
+				img: img,
+			});
+		}
+	}
+
+	animateSpace = () => {
 		this.ctx.fillStyle = 'black';
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -40,7 +107,7 @@ export class Space {
 
 			if (star.x < 0) {
 				star.x = window.innerWidth;
-				star.y = Math.random() * this.canvas.width;
+				star.y = Math.random() * this.canvas.height;
 			}
 
 			this.ctx.beginPath();
@@ -48,12 +115,32 @@ export class Space {
 			this.ctx.fill();
 		});
 
-		requestAnimationFrame(this.animateStars);
-	}
+		this.astres.forEach(astre => {
+			astre.x -= astre.speed;
+			const img = new Image();
+			img.src = astre.img;
+			if (img.complete) {
+				this.ctx.drawImage(img, astre.x, astre.y);
+			}
+		});
+
+		// Retire les astres sortis de l'écran
+		this.astres = this.astres.filter(astre => {
+			const img = new Image();
+			img.src = astre.img;
+			return astre.x + img.width >= 0;
+		});
+
+		if (this.astres.length < this.MAX_OTHER_ASTRE) {
+			this.respawnAstres();
+		}
+
+		requestAnimationFrame(this.animateSpace);
+	};
 
 	setSpeed(speed: number) {
 		this.stars.forEach(star => {
-			star.speed = star.speed * speed
+			star.speed = star.speed * speed;
 		});
 	}
 }
