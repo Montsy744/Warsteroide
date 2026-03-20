@@ -27,21 +27,35 @@ export default class LobbyView extends View {
 			this.renderLobbies(lobbies);
 		});
 
+		const resetDifficulte = () => {
+			(this.formCreatGame.querySelector('.facile') as HTMLElement).style.backgroundColor = 'rgba(50, 140, 50, 0.33)';
+			(this.formCreatGame.querySelector('.moyen') as HTMLElement).style.backgroundColor = 'rgba(255, 165, 0, 0.33)';
+			(this.formCreatGame.querySelector('.difficile') as HTMLElement).style.backgroundColor = 'rgba(255, 0, 0, 0.33)';
+		};
+
 		this.formCreatGame
 			.querySelector('.facile')
 			?.addEventListener('click', e => {
 				e.preventDefault();
 				localStorage.setItem('difficulte', 'facile');
+				resetDifficulte();
+				(e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(50, 140, 50, 0.7)';
 			});
+
 		this.formCreatGame.querySelector('.moyen')?.addEventListener('click', e => {
 			e.preventDefault();
 			localStorage.setItem('difficulte', 'moyen');
+			resetDifficulte();
+			(e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255, 165, 0, 0.7)';
 		});
+
 		this.formCreatGame
 			.querySelector('.difficile')
 			?.addEventListener('click', e => {
 				e.preventDefault();
 				localStorage.setItem('difficulte', 'difficile');
+				resetDifficulte();
+				(e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255, 0, 0, 0.7)';
 			});
 	}
 
