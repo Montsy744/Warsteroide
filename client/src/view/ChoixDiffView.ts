@@ -50,7 +50,11 @@ export default class ChoixDiffView extends View {
 
     private creerEtRejoindrePartie() {
         console.log("Demande de création de partie au serveur...");
-        this.socket.emit('createGame');
+        this.socket.emit('createGame', {
+            difficulte: localStorage.getItem('difficulte'),
+            canvas_width: window.innerWidth,
+            canvas_height: window.innerHeight
+        });
     }
 
 	show() {

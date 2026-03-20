@@ -93,3 +93,14 @@ export default class Partie {
   }
 
 }
+
+/* 
+const canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
+canvas.ResizeObserver.observe(canvas);
+
+function resampleCanvas() {
+  if(canvas.clientWidth === 0 || canvas.clientHeight === 0) return;
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+}
+*/

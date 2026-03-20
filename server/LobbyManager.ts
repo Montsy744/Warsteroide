@@ -12,9 +12,9 @@ export default class LobbyManager {
     }
 
     // Crée une nouvelle partie et la démarre
-    public créerPartie(): string {
+    public créerPartie(difficulte:string, canvas_width:number, canvas_height:number): string {
         const id = crypto.randomUUID();
-        const nouvellePartie = new PartieServeur(this.io, id);
+        const nouvellePartie = new PartieServeur(this.io, id, difficulte, canvas_width, canvas_height);
         
         this.parties.set(id, nouvellePartie);
         nouvellePartie.start();
