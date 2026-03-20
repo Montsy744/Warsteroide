@@ -27,16 +27,23 @@ export default class PartieServeur {
 	private running: boolean = false;
 	private intervalId: NodeJS.Timeout | null = null;
 	private impacts: Impact[] = [];
+	private canvas_width: number = CANVAS_WIDTH;
+	private canvas_height: number = CANVAS_HEIGHT;
+	private difficulte: string;
 
-	constructor(io: IOServer, roomId: string) {
+	constructor(io: IOServer, roomId: string, difficulte:string, canvas_width:number, canvas_height:number) {
 		this.io = io;
 		this.roomId = roomId;
-		this.spawnManager = new SpawnManager(CANVAS_WIDTH, CANVAS_HEIGHT);
+		this.difficulte = difficulte;
+		if(canvas_width) this.canvas_width = canvas_width;
+		if(canvas_height) this.canvas_height = canvas_height;
+
+		this.spawnManager = new SpawnManager(this.canvas_width, this.canvas_height);
 	}
 
 	addJoueur(socketId: string, joueur: Joueur) {
 		joueur.pos_x = 200;
-		joueur.pos_y = CANVAS_HEIGHT / 2;
+		joueur.pos_y = this.canvas_height / 2;
 		this.joueurs.set(socketId, joueur);
 		this.inputs.set(socketId, {});
 		this.lastShots.set(socketId, 0);
@@ -84,7 +91,8 @@ export default class PartieServeur {
 	}
 
 	public getDifficulte(): string {
-		return 'Moyen'; // TODO : ajouter difficulté au constructeur
+		if(this.difficulte) return this.difficulte;
+		return 'Moyen';
 	}
 	private update() {
 		const now = Date.now();
@@ -98,8 +106,8 @@ export default class PartieServeur {
 			if (touches['q'] || touches['arrowleft']) joueur.pos_x -= joueur.vitesse;
 			if (touches['d'] || touches['arrowright']) joueur.pos_x += joueur.vitesse;
 
-			joueur.pos_x = Math.max(32, Math.min(CANVAS_WIDTH - 32, joueur.pos_x));
-			joueur.pos_y = Math.max(32, Math.min(CANVAS_HEIGHT - 32, joueur.pos_y));
+			joueur.pos_x = Math.max(32, Math.min(this.canvas_width - 32, joueur.pos_x));
+			joueur.pos_y = Math.max(32, Math.min(this.canvas_height - 32, joueur.pos_y));
 
 			// Tir automatique
 			const lastShot = this.lastShots.get(socketId) ?? 0;
@@ -118,7 +126,7 @@ export default class PartieServeur {
 		this.tirs.forEach(t => {
 			t.pos_x += 10;
 		});
-		this.tirs = this.tirs.filter(t => t.pos_x < CANVAS_WIDTH);
+		this.tirs = this.tirs.filter(t => t.pos_x < this.canvas_width);
 
 		// Spawn / déplacement des ennemis
 		this.spawnManager.tick(now);
