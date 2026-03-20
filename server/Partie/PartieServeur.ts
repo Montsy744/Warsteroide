@@ -203,6 +203,6 @@ export default class PartieServeur {
 				);
 			}
 		}
-		this.io.emit('gameState', gameState);
+		this.io.to(this.roomId).emit('gameState', gameState);
 	}
 }
