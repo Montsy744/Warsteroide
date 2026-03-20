@@ -13,6 +13,8 @@ export default class SpawnManager {
   private ENNEMI_COUNT: number = 10;
   private spawn_interval: number = 350;
   private last_spawn_time: number = 0;
+  private last_new_spawn: number = 0;
+  private new_spawn_interval: number = 15000;
   private ennemis_spawned: number = 0;
   private canvasWidth: number;
   private canvasHeight: number;
@@ -77,6 +79,11 @@ export default class SpawnManager {
         this.ennemis_spawned = this.ennemis.length;
         this.last_spawn_time = timestamp;
       }
+    }
+
+    if(timestamp - this.last_new_spawn >= this.new_spawn_interval) {
+      this.ENNEMI_COUNT += 1;
+      this.last_new_spawn = timestamp;
     }
 
     // Déplacement + destruction des sortis
