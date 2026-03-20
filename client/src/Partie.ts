@@ -1,10 +1,12 @@
 import type GameView from './view/GameView';
 import type { GameState } from '../../common/GameState';
+import Router from './Router/Router';
 
 export default class Partie {
   view: GameView;
   gameState: GameState | null = null;
   isRunning: boolean = false;
+  private requestID: number | null = null;
 
   constructor(view: GameView) {
     this.view = view;
@@ -17,6 +19,11 @@ export default class Partie {
 
   play() {
     console.log("Démarrage de la boucle play()");
+    if (this.isRunning) {
+      return;
+    }
+
+    this.gameState = null;
     this.isRunning = true;
     
     const loop = () => {
@@ -25,10 +32,28 @@ export default class Partie {
             return;
         }
 
+        if (!this.gameState) {
+          this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
+          this.requestID = requestAnimationFrame(loop);
+          return;
+      }
+
         this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
         console.log("Frame dessinée - Tick actuel :", this.gameState?.tick);
 
+        
+
         if (this.gameState) {
+        const local = this.gameState.players.find(
+          p => p.id === this.view.mySocketId
+        );
+        if (local && local.vie <= 0) {
+          const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
+          localStorage.setItem('tempsSurvecu', tempsSurvecu.toString());
+          this.stop();
+          Router.navigate('/rejouer');
+          return;
+        }
         // Dessiner les ennemis
         for (const ennemi of this.gameState.ennemis) {
           const img = this.view.getEnnemiImage(ennemi.type);
@@ -48,34 +73,23 @@ export default class Partie {
         for (const player of this.gameState.players) {
           this.view.dessinerJoueur(player);
         }
-
-        // Dessiner les bonus
-          for (const bonus of this.gameState.bonus) {
-          this.view.dessinerBonus(bonus);
-        }
-
-        //dessiner les explosions
-        for(const impact of this.gameState.impact){
-          this.view.dessinerExplosion(impact);
-        }
         
-        // Mettre à jour l'UI du joueur local
-        const local = this.gameState.players.find(
-          p => p.id === this.view.mySocketId
-        );
         if (local) {
           this.view.updateUI(local);
         }
       }
 
-      requestAnimationFrame(loop);
+      this.requestID = requestAnimationFrame(loop);
 
     }
-    requestAnimationFrame(loop);
+    this.requestID = requestAnimationFrame(loop);
   }
 
   stop() {
     this.isRunning = false;
+    if (this.requestID) cancelAnimationFrame(this.requestID);
+    this.gameState = null;
+    this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
   }
 
 }

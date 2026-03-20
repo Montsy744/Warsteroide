@@ -33,7 +33,10 @@ export default class GestionnaireCollisions {
 
 				if (ennemi.vie == 0) {
 					const joueur = joueurs.get(tir.owner_id);
-					if (joueur) joueur.score += ennemi.score_on_kill;
+					if (joueur) {
+                    joueur.score += ennemi.score_on_kill;
+                    joueur.ennemisTues = (joueur.ennemisTues || 0) + 1;
+                }
 					return false;
 				}
 			}
