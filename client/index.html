@@ -103,12 +103,7 @@
 			</div>
 			<div id="choixJeu" class="view">
 				<div id="contentChoixJeu">
-					<button class="btnStyleChoixJeu joinGame futur">
-						Rejoindre Une Partie
-					</button>
-					<button class="btnStyleChoixJeu newGame futur">
-						Nouvelle Partie
-					</button>
+					<button class="btnStyleChoixJeu joinGame futur">Multijoueurs</button>
 					<button class="btnStyleChoixJeu history futur">Mode Histoire</button>
 				</div>
 			</div>
@@ -120,12 +115,40 @@
 							<table class="lobbyTable futur">
 								<thead>
 									<tr class="titleTabe">
-										<th>Hôte</th>
+										<th>Partie</th>
 										<th>Joueurs</th>
 										<th>Difficulté</th>
 										<th>Action</th>
 									</tr>
 								</thead>
+								<tr>
+									<th>
+										<input
+											class="inputNewGame futur"
+											name="nom"
+											placeholder="nom ..."
+											type="text"
+										/>
+									</th>
+									<th>
+										<input
+											class="inputNewGame futur"
+											name="nbJoueur"
+											placeholder="nombre de joueur"
+											type="text"
+										/>
+									</th>
+									<th>
+										<button class="btnStyleDiff  facile futur">Facile</button>
+										<button class="btnStyleDiff moyen futur">Moyen</button>
+										<button class="btnStyleDiff difficile futur">
+											Difficile
+										</button>
+									</th>
+									<th>
+										<button class="btnCreat futur">créer partie</button>
+									</th>
+								</tr>
 								<tbody id="lobby-list"></tbody>
 							</table>
 						</div>

@@ -13,13 +13,6 @@ export default class ChoixJeuView extends View {
             });
 
         this.element
-            .querySelector('.newGame')?.addEventListener('click', e => {
-                e.preventDefault();
-                /*code pour lancer une nouvel partie*/
-                Router.navigate('/choixDiff');
-            });
-
-        this.element
             .querySelector('.history')?.addEventListener('click', e => {
                 e.preventDefault();
                 /*code pour lancer le mode history*/
