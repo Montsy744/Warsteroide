@@ -177,6 +177,7 @@ export default class PartieServeur {
 				vitesse: j.vitesse,
 				coef_vitesse: j.coef_vitesse,
 				score: j.score,
+				ennemisTues: j.ennemisTues,
 				is_invincible: j.is_invincible,
 			})),
 			ennemis: this.spawnManager.getEnnemis().map(e => ({
@@ -231,6 +232,7 @@ export default class PartieServeur {
 			joueur.vie = 3; 
 			joueur.score = 0;
 			joueur.pos_x = 200;
+			
 			joueur.pos_y = CANVAS_HEIGHT / 2;
 			this.lastShots.set(socketId, 0);
 			this.inputs.set(socketId, {});

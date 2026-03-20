@@ -7,6 +7,7 @@ import View from './View';
 import { Socket } from 'socket.io-client';
 import type Impact from '../../../common/entite/Impact.ts';
 import { imgExploTab } from '../../constant/index.ts'
+import Router from '../Router/Router.ts';
 
 export default class GameView extends View {
 	partie: Partie;
@@ -78,6 +79,15 @@ export default class GameView extends View {
 		// Écoute du gameState serveur
 		this.socket.on('gameState', (state: GameState) => {
 			this.partie.applyState(state);
+      const moi = state.players.find(p => p.id === this.mySocketId);
+    if (moi) {
+        localStorage.setItem('scoreFinal', moi.score.toString());
+        localStorage.setItem('ennemisTues', moi.ennemisTues.toString());
+        if (moi.vie <= 0) {
+            this.reset();
+            Router.navigate('/rejouer');
+        }
+      }
 		});
 
 		this.socket.on('connect', () => {

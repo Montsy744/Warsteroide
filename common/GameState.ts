@@ -16,6 +16,7 @@ export interface PlayerState {
   vitesse: number;
   coef_vitesse: number;
   score: number;
+  ennemisTues: number;
   is_invincible: boolean;
 }
 
