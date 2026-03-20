@@ -17,6 +17,7 @@ export default class GameView extends View {
 	mySocketId: string = '';
 	touches: Record<string, boolean> = {};
 	currentRoomId: string = '';
+	canvasResizeObserver: ResizeObserver;
 
 	// Cache des images ennemis & joueurs
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
@@ -33,6 +34,8 @@ export default class GameView extends View {
 		this.ctx = this.canvas.getContext('2d')!;
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight;
+		this.canvasResizeObserver = new ResizeObserver(() => this.resampleCanvas());
+		this.canvasResizeObserver.observe(this.canvas);
 		//Précharger bonus
 		for (const [type, path] of Object.entries(BonusImageMap)) {
 			const img = new Image();
@@ -199,6 +202,12 @@ export default class GameView extends View {
 
   }
 
+  resampleCanvas() {
+		if(this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) return;
+		this.canvas.width = this.canvas.clientWidth;
+		this.canvas.height = this.canvas.clientHeight;
+	}
+
 	show() {
 		super.show();
 		this.canvas.width = window.innerWidth;
@@ -210,3 +219,14 @@ export default class GameView extends View {
 		super.hide();
 	}
 }
+
+/* 
+const canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
+canvas.ResizeObserver.observe(canvas);
+
+function resampleCanvas() {
+  if(canvas.clientWidth === 0 || canvas.clientHeight === 0) return;
+  canvas.width = canvas.clientWidth;
+  canvas.height = canvas.clientHeight;
+}
+*/
