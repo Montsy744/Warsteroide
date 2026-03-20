@@ -6,6 +6,7 @@ export default class Partie {
   view: GameView;
   gameState: GameState | null = null;
   isRunning: boolean = false;
+  private requestID: number | null = null;
 
   constructor(view: GameView) {
     this.view = view;
@@ -18,6 +19,11 @@ export default class Partie {
 
   play() {
     console.log("Démarrage de la boucle play()");
+    if (this.isRunning) {
+      return;
+    }
+
+    this.gameState = null;
     this.isRunning = true;
     
     const loop = () => {
@@ -26,18 +32,25 @@ export default class Partie {
             return;
         }
 
+        if (!this.gameState) {
+          this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
+          this.requestID = requestAnimationFrame(loop);
+          return;
+      }
+
         this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
         console.log("Frame dessinée - Tick actuel :", this.gameState?.tick);
+
+        
 
         if (this.gameState) {
         const local = this.gameState.players.find(
           p => p.id === this.view.mySocketId
         );
         if (local && local.vie <= 0) {
-          this.stop();
           const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
           localStorage.setItem('tempsSurvecu', tempsSurvecu.toString());
-          
+          this.stop();
           Router.navigate('/rejouer');
           return;
         }
@@ -66,14 +79,16 @@ export default class Partie {
         }
       }
 
-      requestAnimationFrame(loop);
+      this.requestID = requestAnimationFrame(loop);
 
     }
-    requestAnimationFrame(loop);
+    this.requestID = requestAnimationFrame(loop);
   }
 
   stop() {
     this.isRunning = false;
+    if (this.requestID) cancelAnimationFrame(this.requestID);
+    this.gameState = null;
     this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
   }
 

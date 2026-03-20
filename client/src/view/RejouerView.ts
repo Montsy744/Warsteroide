@@ -13,13 +13,17 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.rejouer')?.addEventListener('click', e => {
                 e.preventDefault();
-                this.gameView.restart();
+                
+                localStorage.removeItem('scoreFinal');
+                localStorage.removeItem('tempsSurvecu');
+                this.gameView.reset();
                 Router.navigate('/choixJeu');
             });
 
         this.element
             .querySelector('.accueil')?.addEventListener('click', e => {
                 e.preventDefault();
+                this.gameView.reset();
                 Router.navigate('/');
             });
 

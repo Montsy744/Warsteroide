@@ -86,8 +86,23 @@ io.on('connection', socket => {
 
 	socket.on('disconnect', () => {
 		console.log(`Déconnexion : ${socket.id}`);
+		// On parcourt les parties pour trouver celle où se trouve le joueur déconnecté
+		for (const partie of lobbyManager['parties'].values()) {
+			if (partie['joueurs'].has(socket.id)) {
+				partie.removeJoueur(socket.id);
+				break; // On peut s'arrêter une fois la partie trouvée
+			}
+		}
 		// TODO : Stocker dans quel lobby était le joueur
 	});
+
+	socket.on('leaveGame', ({ roomId }) => {
+    // On récupère l'instance de la partie correspondante au roomId
+    const partie = lobbyManager.getPartie(roomId); 
+    if (partie) {
+        partie.removeJoueur(socket.id);
+    }
+});
 });
 
 httpServer.listen(PORT, () => {

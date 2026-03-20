@@ -176,6 +176,7 @@ export default class GameView extends View {
 
 	lancerJeu() {
 		this.space.setSpeed(4);
+    this.socket.emit('resetGame', { roomId: this.currentRoomId });
 		setTimeout(() => {
 			console.log('Lancement effectif de la boucle...');
 			this.partie.play();
@@ -211,12 +212,34 @@ export default class GameView extends View {
   }
   
   dessinerBonus(bonus: BonusState) {
-        const img = this.bonusImages.get(bonus.type);
-        if (img?.complete) {
-            // Dessine le bonus centré (64x64)
-            this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
-        }
+    const img = this.bonusImages.get(bonus.type);
+    if (img?.complete) {
+        // Dessine le bonus centré (64x64)
+        this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
     }
+  }
+
+  reset() {
+    this.partie.stop(); 
+    this.space.setSpeed(0);
+
+    if (this.mySocketId && this.currentRoomId) {
+        this.socket.emit('leaveGame', { 
+            roomId: this.currentRoomId
+        });
+    }
+    
+    this.touches = {}; // On vide les touches enfoncées
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    
+    // Reset UI visuel
+    this.element.querySelector('.life')!.innerHTML = '';
+    this.element.querySelector('.score')!.innerHTML = '<h1 class="futur">0</h1>';
+    
+    // Réafficher le bouton si nécessaire
+    const btn = this.element.querySelector('.lanceGame') as HTMLElement;
+    if (btn) btn.style.display = 'block';
+  }
 
 	show() {
 		super.show();
@@ -225,16 +248,8 @@ export default class GameView extends View {
 		console.log('GameView est maintenant affichée, Canvas prêt.');
 	}
 
-  restart() {
-    if(this.partie.isRunning) {
-        this.partie.stop();
-    }
-      this.partie = new Partie(this);
-      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-      //this.decompte();
-  }
-
 	hide() {
 		super.hide();
+    this.partie.stop();
 	}
 }
