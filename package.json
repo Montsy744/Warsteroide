@@ -9,7 +9,7 @@
   "homepage": "https://gitlab.univ-lille.fr/jsae",
   "license": "UNLICENSED",
   "scripts": {
-    "client:start": "vite --port=8000 client",
+    "client:start": "vite --port=8000 --host 0.0.0.0 client",
     "client:build": "tsc && vite build",
     "client:preview": "vite preview",
     "server": "node .",
