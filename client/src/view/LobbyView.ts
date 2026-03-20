@@ -4,62 +4,81 @@ import Router from '../Router/Router';
 import type GameView from './GameView';
 
 export default class LobbyView extends View {
-    private socket: Socket;
-    private tableBody: HTMLElement;
-    private gameView: GameView;
+	private socket: Socket;
+	private tableBody: HTMLElement;
+	private formCreatGame: HTMLElement;
+	private gameView: GameView;
 
-    constructor(element: HTMLElement, socket: Socket, gameView: GameView) {
-        super(element);
-        this.socket = socket;
-        this.gameView = gameView;
-        this.tableBody = this.element.querySelector('#lobby-list')!;
+	constructor(element: HTMLElement, socket: Socket, gameView: GameView) {
+		super(element);
+		this.socket = socket;
+		this.gameView = gameView;
+		this.tableBody = this.element.querySelector('#lobby-list')!;
+		this.formCreatGame = this.element.querySelector('#formCreatGame')!;
 
-        this.element
-            .querySelector('.btnBack')?.addEventListener('click', e => {
-                e.preventDefault();
-                /*code pour rejoindre une partie*/
-                Router.navigate('/choixJeu');
-            });
+		this.element.querySelector('.btnBack')?.addEventListener('click', e => {
+			e.preventDefault();
+			/*code pour rejoindre une partie*/
+			Router.navigate('/choixJeu');
+		});
 
-        // Écouter la mise à jour des salons
-        this.socket.on('listLobbies', (lobbies: any[]) => {
-            this.renderLobbies(lobbies);
-        });
-    }
+		// Écouter la mise à jour des salons
+		this.socket.on('listLobbies', (lobbies: any[]) => {
+			this.renderLobbies(lobbies);
+		});
 
-    show() {
-        super.show();
-        this.socket.emit('getLobbies'); // Demander la liste à l'affichage
-    }
+		this.formCreatGame
+			.querySelector('.facile')
+			?.addEventListener('click', e => {
+				e.preventDefault();
+				localStorage.setItem('difficulte', 'facile');
+			});
+		this.formCreatGame.querySelector('.moyen')?.addEventListener('click', e => {
+			e.preventDefault();
+			localStorage.setItem('difficulte', 'moyen');
+		});
+		this.formCreatGame
+			.querySelector('.difficile')
+			?.addEventListener('click', e => {
+				e.preventDefault();
+				localStorage.setItem('difficulte', 'difficile');
+			});
+	}
 
-    renderLobbies(lobbies: any[]) {
-        this.tableBody.innerHTML = ''; // On vide la liste actuelle
+	show() {
+		super.show();
+		this.socket.emit('getLobbies'); // Demander la liste à l'affichage
+	}
 
-        if (lobbies.length === 0) {
-            this.tableBody.innerHTML = '<tr><td colspan="4">Aucune partie trouvée... Crée-en une !</td></tr>';
-            return;
-        }
+	renderLobbies(lobbies: any[]) {
+		this.tableBody.innerHTML = ''; // On vide la liste actuelle
 
-        lobbies.forEach(lobby => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
+		if (lobbies.length === 0) {
+			this.tableBody.innerHTML =
+				'<tr><td colspan="4">Aucune partie trouvée... Crée-en une !</td></tr>';
+			return;
+		}
+
+		lobbies.forEach(lobby => {
+			const row = document.createElement('tr');
+			row.innerHTML = `
                 <td>${lobby.nom}</td>
                 <td>${lobby.joueurs}/${lobby.max}</td>
                 <td><span class="badge">${lobby.difficulte}</span></td>
                 <td><button class="join-btn" data-id="${lobby.id}">Rejoindre</button></td>
             `;
 
-            row.querySelector('.join-btn')?.addEventListener('click', () => {
-                this.joinLobby(lobby.id);
-            });
+			row.querySelector('.join-btn')?.addEventListener('click', () => {
+				this.joinLobby(lobby.id);
+			});
 
-            this.tableBody.appendChild(row);
-        });
-    }
+			this.tableBody.appendChild(row);
+		});
+	}
 
-    joinLobby(lobbyId: string) {
-        this.gameView.setRoomId(lobbyId);
-        this.socket.emit('joinRoom', lobbyId);
-        Router.navigate('/game');
-    }
+	joinLobby(lobbyId: string) {
+		this.gameView.setRoomId(lobbyId);
+		this.socket.emit('joinRoom', lobbyId);
+		Router.navigate('/game');
+	}
 }
