@@ -29,10 +29,12 @@ export default class PartieServeur {
 	private impacts: Impact[] = [];
 	private canvas_width: number = CANVAS_WIDTH;
 	private canvas_height: number = CANVAS_HEIGHT;
+	private difficulte: string;
 
-	constructor(io: IOServer, roomId: string, canvas_width?:number, canvas_height?:number) {
+	constructor(io: IOServer, roomId: string, difficulte:string, canvas_width:number, canvas_height:number) {
 		this.io = io;
 		this.roomId = roomId;
+		this.difficulte = difficulte;
 		if(canvas_width) this.canvas_width = canvas_width;
 		if(canvas_height) this.canvas_height = canvas_height;
 
@@ -89,7 +91,8 @@ export default class PartieServeur {
 	}
 
 	public getDifficulte(): string {
-		return 'Moyen'; // TODO : ajouter difficulté au constructeur
+		if(this.difficulte) return this.difficulte;
+		return 'Moyen';
 	}
 	private update() {
 		const now = Date.now();
