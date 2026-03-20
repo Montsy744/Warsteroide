@@ -59,6 +59,31 @@ export default class LobbyView extends View {
 			});
 	}
 
+	handleFormSubmit(e: Event) {
+		e.preventDefault();
+		const form = e.target as HTMLFormElement;
+		const data = new FormData(form);
+		
+		const nom = data.get('nom')?.toString().trim();
+		const nbJoueur = data.get('nbJoueur')?.toString().trim();
+		const diff = localStorage.getItem('difficulte');
+
+		this.verifAllChamp(nom, nbJoueur, diff);
+	}
+
+	verifAllChamp(nom:string | undefined, nbJoueur: string | undefined, diff: string | null) {
+		if(!nom || !nbJoueur || !diff) {
+			alert('Veuillez remplir tous les champs');
+			return;
+		}
+		const regexNb = new RegExp('^\\d+$');
+
+		if (!regexNb.test(nbJoueur)) {
+			alert('Le nombre de joueurs doit contenir uniquement des chiffres');
+			return;
+		}
+	}
+
 	show() {
 		super.show();
 		this.socket.emit('getLobbies'); // Demander la liste à l'affichage
