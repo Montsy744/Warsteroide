@@ -187,21 +187,21 @@ export default class GameView extends View {
 
   show() { 
     super.show();
-    this.reinitialiserPourNouvellePartie();
     this.canvas.width = window.innerWidth;
     this.canvas.height = window.innerHeight;
     console.log("GameView est maintenant affichée, Canvas prêt.");
   }
 
-  reinitialiserPourNouvellePartie() {
-    this.partie.stop();
-    this.partie.reset();
-
-    const btnLancerPartie = this.element.querySelector('#contentViewGame .lanceGame') as HTMLButtonElement;
-    if (btnLancerPartie) btnLancerPartie.style.display = 'block';
-
-    this.space.setSpeed(0.5);
+  restart() {
+    if(this.partie.isRunning) {
+        this.partie.stop();
+    }
+      this.partie = new Partie(this);
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      //this.decompte();
   }
+
+
 
   hide() { super.hide(); }
 }

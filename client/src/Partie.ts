@@ -33,11 +33,11 @@ export default class Partie {
         const local = this.gameState.players.find(
           p => p.id === this.view.mySocketId
         );
-        if (local && local.vie <= -1) {
+        if (local && local.vie <= 0) {
           this.stop();
           const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
-          localStorage.setItem('scoreFinal', local.score.toString());
           localStorage.setItem('tempsSurvecu', tempsSurvecu.toString());
+          
           Router.navigate('/rejouer');
           return;
         }
@@ -60,13 +60,7 @@ export default class Partie {
         for (const player of this.gameState.players) {
           this.view.dessinerJoueur(player);
         }
-
-        // Dessiner les bonus
-          for (const bonus of this.gameState.bonus) {
-          this.view.dessinerBonus(bonus);
-        }
         
-        // Mettre à jour l'UI du joueur local
         if (local) {
           this.view.updateUI(local);
         }
@@ -78,14 +72,9 @@ export default class Partie {
     requestAnimationFrame(loop);
   }
 
-  reset() {
-    this.stop();
-    this.gameState = null;
-    this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
-  }
-
   stop() {
     this.isRunning = false;
+    this.view.ctx.clearRect(0, 0, this.view.canvas.width, this.view.canvas.height);
   }
 
 }
