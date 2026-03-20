@@ -14,7 +14,7 @@ export default class SpawnManager {
   private spawn_interval: number = 350;
   private last_spawn_time: number = 0;
   private last_new_spawn: number = 0;
-  private new_spawn_interval: number = 15000;
+  private new_spawn_interval: number = 100000;
   private ennemis_spawned: number = 0;
   private canvasWidth: number;
   private canvasHeight: number;
