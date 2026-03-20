@@ -8,6 +8,7 @@ import SpawnManager from './SpawnManager.ts';
 import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
 import type { BonusType } from '../../common/entite/BonusType.ts';
+import type Impact from '../../common/entite/Impact.ts';
 
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
@@ -25,6 +26,7 @@ export default class PartieServeur {
 	private lastShots: Map<string, number> = new Map();
 	private running: boolean = false;
 	private intervalId: NodeJS.Timeout | null = null;
+	private impacts: Impact[] = [];
 
 	constructor(io: IOServer, roomId: string) {
 		this.io = io;
@@ -122,14 +124,21 @@ export default class PartieServeur {
 		this.spawnManager.tick(now);
 
 		// Collisions
-		const { ennemis: ennemisApresHit, tirs: tirsApresHit } =
-			GestionnaireCollisions.toucheEnnemi(
-				this.tirs,
-				this.spawnManager.getEnnemis(),
-				this.joueurs
-			);
+		const {
+			ennemis: ennemisApresHit,
+			tirs: tirsApresHit,
+			impact: impacts,
+		} = GestionnaireCollisions.toucheEnnemi(
+			this.tirs,
+			this.spawnManager.getEnnemis(),
+			this.joueurs
+		);
 		this.tirs = tirsApresHit;
 		this.spawnManager.setEnnemis(ennemisApresHit);
+		// Mise à jour des impacts existants et ajout des nouveaux
+		this.impacts.forEach(impact => impact.nextStep());
+		this.impacts = this.impacts.filter(impact => !impact.isFinished());
+		this.impacts.push(...impacts);
 
 		const { joueurs: joueursMisAJour, ennemis: ennemisApresContact } =
 			GestionnaireCollisions.toucheJoueur(
@@ -176,6 +185,7 @@ export default class PartieServeur {
 				pos_y: b.pos_y,
 			})),
 			tirs: this.tirs,
+			impact: this.impacts,
 		};
 
 		if (this.tick % 60 === 0) {
@@ -193,6 +203,6 @@ export default class PartieServeur {
 				);
 			}
 		}
-		this.io.emit('gameState', gameState);
+		this.io.to(this.roomId).emit('gameState', gameState);
 	}
 }

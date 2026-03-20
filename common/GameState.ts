@@ -2,6 +2,7 @@
 
 import type { BonusType } from "./entite/BonusType.ts";
 import type { EnnemiType } from "./entite/EnnemiType.ts";
+import type Impact from "./entite/Impact.ts";
 
 
 export interface PlayerState {
@@ -47,4 +48,5 @@ export interface GameState {
   bonus: BonusState[];
   tirs: TirState[];
   tick: number;
+  impact: Impact[];
 }

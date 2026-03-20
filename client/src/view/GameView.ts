@@ -5,44 +5,55 @@ import type { Space } from '../backgroundCanva/Space';
 import Partie from '../Partie';
 import View from './View';
 import { Socket } from 'socket.io-client';
+import type Impact from '../../../common/entite/Impact.ts';
+import { imgExploTab } from '../../constant/index.ts'
 
 export default class GameView extends View {
-  partie: Partie;
-  canvas: HTMLCanvasElement;
-  space: Space;
-  ctx: CanvasRenderingContext2D;
-  socket: Socket;
-  mySocketId: string = '';
-  touches: Record<string, boolean> = {};
-  currentRoomId: string = '';
+	partie: Partie;
+	canvas: HTMLCanvasElement;
+	space: Space;
+	ctx: CanvasRenderingContext2D;
+	socket: Socket;
+	mySocketId: string = '';
+	touches: Record<string, boolean> = {};
+	currentRoomId: string = '';
 
-  // Cache des images ennemis & joueurs
-  private ennemiImages: Map<string, HTMLImageElement> = new Map();
+	// Cache des images ennemis & joueurs
+	private ennemiImages: Map<string, HTMLImageElement> = new Map();
+	private bonusImages: Map<string, HTMLImageElement> = new Map();
+  private ExplosionImg: Map<number, HTMLImageElement> = new Map();
   private joueurImages: Map<string, HTMLImageElement> = new Map();
-  private bonusImages: Map<string, HTMLImageElement> = new Map();
 
-  constructor(element: HTMLElement, space: Space, socket: Socket) {
-    super(element);
-    this.socket = socket;
-    this.partie = new Partie(this);
-    this.space = space;
+	constructor(element: HTMLElement, space: Space, socket: Socket) {
+		super(element);
+		this.socket = socket;
+		this.partie = new Partie(this);
+		this.space = space;
 
-    this.canvas = this.element.querySelector('#game') as HTMLCanvasElement;
-    this.ctx = this.canvas.getContext('2d')!;
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
-    
-    //Précharger bonus
-    for (const [type, path] of Object.entries(BonusImageMap)) {
-            const img = new Image();
-            img.src = path;
-            this.bonusImages.set(type, img);
-    }
-    // Précharger les images des ennemis
-    for (const [type, path] of Object.entries(EnnemiImageMap)) {
+		this.canvas = this.element.querySelector('#game') as HTMLCanvasElement;
+		this.ctx = this.canvas.getContext('2d')!;
+		this.canvas.width = window.innerWidth;
+		this.canvas.height = window.innerHeight;
+		//Précharger bonus
+		for (const [type, path] of Object.entries(BonusImageMap)) {
+			const img = new Image();
+			img.src = path;
+			this.bonusImages.set(type, img);
+		}
+		// Précharger les images des ennemis
+		for (const [type, path] of Object.entries(EnnemiImageMap)) {
+			const img = new Image();
+			img.src = path;
+			this.ennemiImages.set(type, img);
+		}
+
+    // precharger les images d'explosion
+    let i = 0;
+    for (const path of imgExploTab) {
+      i ++;
       const img = new Image();
-      img.src = path;
-      this.ennemiImages.set(type, img);
+			img.src = path;
+      this.ExplosionImg.set(i,img);
     }
 
     //Précharger les images des joueurs
@@ -53,128 +64,150 @@ export default class GameView extends View {
       this.joueurImages.set(`perso${i}`, img);
     }
 
-    // Écoute du gameState serveur
-    this.socket.on('gameState', (state: GameState) => {
-      this.partie.applyState(state);
-    });
-
-    this.socket.on('connect', () => { // a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
-        this.mySocketId = this.socket.id || '';
-    });
-
-    window.addEventListener('keydown', e => {
-      this.touches[e.key.toLowerCase()] = true;
-    });
-    window.addEventListener('keyup', e => {
-      this.touches[e.key.toLowerCase()] = false;
-    });
-
-    // Envoi des inputs au serveur à ~60fps
-    setInterval(() => {
-      if (this.mySocketId && this.currentRoomId) {
-        this.socket.emit('input', { 
-          roomId: this.currentRoomId, 
-          touches: this.touches 
-        });
-      }
-    }, 1000 / 60);
-
-    const btnLancerPartie = this.element.querySelector(
-      '#contentViewGame .lanceGame'
-    ) as HTMLButtonElement;
-
-    btnLancerPartie.addEventListener('click', e => {
-      e.preventDefault();
-      btnLancerPartie.style.display = 'none';
-      this.decompte();
-    });
-  }
-
-  setRoomId(id: string) {
-    this.currentRoomId = id;
-  }
-
-  decompte() {
-      const sequence = [
-        '/assets/3-removebg-preview.png',
-        '/assets/2-removebg-preview.png',
-        '/assets/1-removebg-preview.png',
-        '/assets/go-removebg-preview.png',
-      ];
-      let index = 0;
-      const afficherSuivant = () => {
-        if (index >= sequence.length) {
-          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-          this.lancerJeu();
-          return;
-        }
-        const img = new Image();
-        img.src = sequence[index];
-        img.onload = () => {
-          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-          this.ctx.drawImage(img, this.canvas.width / 2 - img.width / 2, this.canvas.height / 2 - img.height / 2);
-          index++;
-          setTimeout(afficherSuivant, 1000);
-        };
-      };
-      afficherSuivant();
-  }
-
-  getEnnemiImage(type: string): HTMLImageElement | undefined {
-    return this.ennemiImages.get(type);
-  }
-
-
-  dessinerJoueur(player: PlayerState) {
-    const img : HTMLImageElement = new Image();
-    img.src = player.image_path;
-    console.log("" + img.src);
-    if (img?.complete) {
-      this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
+    //Précharger les images des joueurs
+    for (let i = 1; i <= 5; i++) {
+      const img = new Image();
+      const imgPath = `/assets/perso${i}.png`;
+      img.src = imgPath;
+      this.joueurImages.set(`perso${i}`, img);
     }
-    this.ctx.fillStyle = 'white';
-    this.ctx.textAlign = 'center';
-    this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
-  }
 
-  updateUI(player: PlayerState) {
-    // Barre de vie
-    let html = '';
-    for (let i = 0; i < player.vie; i++)
-      html += `<img src='/assets/heart.png' alt="coeur">`;
-    for (let i = player.vie; i < player.vie_max; i++)
-      html += `<img src='/assets/heartVide.png' alt="coeur vide">`;
-    this.element.querySelector('.life')!.innerHTML = html;
+		// Écoute du gameState serveur
+		this.socket.on('gameState', (state: GameState) => {
+			this.partie.applyState(state);
+		});
 
-    // Score
-    this.element.querySelector('.score')!.innerHTML =
-      `<h1 class="futur">${player.score}</h1>`;
-  }
+		this.socket.on('connect', () => {
+			// a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
+			this.mySocketId = this.socket.id || '';
+		});
 
-  lancerJeu() {
-    this.space.setSpeed(4);
-    setTimeout(() => {
-        console.log("Lancement effectif de la boucle...");
-        this.partie.play();
-    }, 50);
+		window.addEventListener('keydown', e => {
+			this.touches[e.key.toLowerCase()] = true;
+		});
+		window.addEventListener('keyup', e => {
+			this.touches[e.key.toLowerCase()] = false;
+		});
 
-    const diff = localStorage.getItem('difficulte') || 'facile';
-    const nom = localStorage.getItem('pseudo') || 'Anonyme';
-    const img = localStorage.getItem('imagePerso') || 'perso1';
+		// Envoi des inputs au serveur à ~60fps
+		setInterval(() => {
+			if (this.mySocketId && this.currentRoomId) {
+				this.socket.emit('input', {
+					roomId: this.currentRoomId,
+					touches: this.touches,
+				});
+			}
+		}, 1000 / 60);
 
-    // On envoie le roomId pour que le serveur sache dans quelle instance ajouter le joueur
-    this.socket.emit('newPlayer', { 
-      nom, 
-      img, 
-      vie: 3, 
-      vitesse: 5, 
-      roomId: this.currentRoomId 
-    });
+		const btnLancerPartie = this.element.querySelector(
+			'#contentViewGame .lanceGame'
+		) as HTMLButtonElement;
 
-    this.socket.emit('startGame', { 
-      difficulte: diff, 
-      roomId: this.currentRoomId 
-    });
+		btnLancerPartie.addEventListener('click', e => {
+			e.preventDefault();
+			btnLancerPartie.style.display = 'none';
+			this.decompte();
+		});
+	}
+
+	setRoomId(id: string) {
+		this.currentRoomId = id;
+	}
+
+	decompte() {
+		const sequence = [
+			'/assets/3-removebg-preview.png',
+			'/assets/2-removebg-preview.png',
+			'/assets/1-removebg-preview.png',
+			'/assets/go-removebg-preview.png',
+		];
+		let index = 0;
+		const afficherSuivant = () => {
+			if (index >= sequence.length) {
+				this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+				this.lancerJeu();
+				return;
+			}
+			const img = new Image();
+			img.src = sequence[index];
+			img.onload = () => {
+				this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+				this.ctx.drawImage(
+					img,
+					this.canvas.width / 2 - img.width / 2,
+					this.canvas.height / 2 - img.height / 2
+				);
+				index++;
+				setTimeout(afficherSuivant, 1000);
+			};
+		};
+		afficherSuivant();
+	}
+
+	getEnnemiImage(type: string): HTMLImageElement | undefined {
+		return this.ennemiImages.get(type);
+	}
+
+	dessinerJoueur(player: PlayerState) {
+		const img: HTMLImageElement = new Image();
+		img.src = player.image_path;
+		console.log('' + img.src);
+		if (img?.complete) {
+			this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
+		}
+		this.ctx.fillStyle = 'white';
+		this.ctx.textAlign = 'center';
+		this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
+	}
+
+	updateUI(player: PlayerState) {
+		// Barre de vie
+		let html = '';
+		for (let i = 0; i < player.vie; i++)
+			html += `<img src='/assets/heart.png' alt="coeur">`;
+		for (let i = player.vie; i < player.vie_max; i++)
+			html += `<img src='/assets/heartVide.png' alt="coeur vide">`;
+		this.element.querySelector('.life')!.innerHTML = html;
+
+		// Score
+		this.element.querySelector('.score')!.innerHTML =
+			`<h1 class="futur">${player.score}</h1>`;
+	}
+
+	lancerJeu() {
+		this.space.setSpeed(4);
+		setTimeout(() => {
+			console.log('Lancement effectif de la boucle...');
+			this.partie.play();
+		}, 50);
+
+		const diff = localStorage.getItem('difficulte') || 'facile';
+		const nom = localStorage.getItem('pseudo') || 'Anonyme';
+		const img = localStorage.getItem('imagePerso') || 'perso1';
+
+		// On envoie le roomId pour que le serveur sache dans quelle instance ajouter le joueur
+		this.socket.emit('newPlayer', {
+			nom,
+			img,
+			vie: 3,
+			vitesse: 5,
+			roomId: this.currentRoomId,
+		});
+
+		this.socket.emit('startGame', {
+			difficulte: diff,
+			roomId: this.currentRoomId,
+		});
+
+
+	}
+
+  dessinerExplosion(impact: Impact) {
+    const img = this.ExplosionImg.get(impact.step);
+    if(img?.complete) {
+      this.ctx.drawImage(img, impact.x - img.width/2, impact.y - img.height/2);
+    }
+
   }
   
   dessinerBonus(bonus: BonusState) {
@@ -185,12 +218,12 @@ export default class GameView extends View {
         }
     }
 
-  show() { 
-    super.show();
-    this.canvas.width = window.innerWidth;
-    this.canvas.height = window.innerHeight;
-    console.log("GameView est maintenant affichée, Canvas prêt.");
-  }
+	show() {
+		super.show();
+		this.canvas.width = window.innerWidth;
+		this.canvas.height = window.innerHeight;
+		console.log('GameView est maintenant affichée, Canvas prêt.');
+	}
 
   restart() {
     if(this.partie.isRunning) {
@@ -201,7 +234,7 @@ export default class GameView extends View {
       //this.decompte();
   }
 
-
-
-  hide() { super.hide(); }
+	hide() {
+		super.hide();
+	}
 }
