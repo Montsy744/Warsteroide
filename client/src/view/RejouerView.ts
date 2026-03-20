@@ -1,16 +1,20 @@
 import type { Socket } from "socket.io-client";
 import View from "./View";
 import Router from "../Router/Router";
+import GameView from "./GameView";
 
 export default class RejouerView extends View {
     socket: Socket;
-    constructor(element: HTMLElement, socket: Socket) {
+    gameView: GameView;
+    constructor(element: HTMLElement, socket: Socket, gameView: GameView) {
         super(element);
         this.socket = socket;
+        this.gameView = gameView;
         this.element
             .querySelector('.rejouer')?.addEventListener('click', e => {
                 e.preventDefault();
-                Router.navigate('/choixDiff');
+                this.gameView.restart();
+                Router.navigate('/choixJeu');
             });
 
         this.element
@@ -18,6 +22,8 @@ export default class RejouerView extends View {
                 e.preventDefault();
                 Router.navigate('/');
             });
+
+        
     }
 
     updateStats(scorej: number, temps: number) {

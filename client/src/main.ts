@@ -22,7 +22,7 @@ const gameVue = new GameView(document.querySelector('#vueJeu')!, space, socket);
 const creditVue = new CreditView(document.querySelector('#Credit')!);
 const lobbyVue = new LobbyView(document.querySelector('#Lobby')!, socket, gameVue);
 const ChoixDiff = new ChoixDiffView(document.querySelector('#ChoixDiff')!, socket, gameVue);
-const rejouerView = new RejouerView(document.querySelector('#Rejouer')!, socket);
+const rejouerView = new RejouerView(document.querySelector('#Rejouer')!, socket, gameVue);
 
 Router.routes = [
 	{ path: '/', view: AccueilVue },
