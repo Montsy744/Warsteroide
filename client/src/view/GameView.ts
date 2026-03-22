@@ -68,14 +68,6 @@ export default class GameView extends View {
       this.joueurImages.set(`perso${i}`, img);
     }
 
-    //Précharger les images des joueurs
-    for (let i = 1; i <= 5; i++) {
-      const img = new Image();
-      const imgPath = `/assets/perso${i}.png`;
-      img.src = imgPath;
-      this.joueurImages.set(`perso${i}`, img);
-    }
-
 		// Écoute du gameState serveur
 		this.socket.on('gameState', (state: GameState) => {
 			this.partie.applyState(state);
