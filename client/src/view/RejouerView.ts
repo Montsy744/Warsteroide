@@ -13,10 +13,11 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.rejouer')?.addEventListener('click', e => {
                 e.preventDefault();
-                
+
                 localStorage.removeItem('scoreFinal');
                 localStorage.removeItem('tempsSurvecu');
                 localStorage.removeItem('ennemisTues');
+                this.gameView.reset();
 
                 Router.navigate('/choixJeu');
             });

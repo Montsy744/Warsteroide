@@ -225,8 +225,8 @@ export default class PartieServeur {
 		this.running = false;
 		this.tirs = [];
 		this.impacts = [];
-		this.spawnManager.setEnnemis([]); // Vide les ennemis via le manager
-		this.spawnManager.setBonus([]);   // Vide les bonus
+		this.spawnManager.setEnnemis([]); 
+		this.spawnManager.setBonus([]);  
 		this.tick = 0;
 		this.joueurs.forEach((joueur, socketId) => {
 			joueur.vie = 3; 

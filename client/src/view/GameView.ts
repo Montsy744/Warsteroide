@@ -7,7 +7,6 @@ import View from './View';
 import { Socket } from 'socket.io-client';
 import type Impact from '../../../common/entite/Impact.ts';
 import { imgExploTab } from '../../constant/index.ts'
-import Router from '../Router/Router.ts';
 
 export default class GameView extends View {
 	partie: Partie;
@@ -51,35 +50,31 @@ export default class GameView extends View {
 			this.ennemiImages.set(type, img);
 		}
 
-    // precharger les images d'explosion
-    let i = 0;
-    for (const path of imgExploTab) {
-      i ++;
-      const img = new Image();
-			img.src = path;
-      this.ExplosionImg.set(i,img);
-    }
+		// precharger les images d'explosion
+		let i = 0;
+		for (const path of imgExploTab) {
+		i ++;
+		const img = new Image();
+				img.src = path;
+		this.ExplosionImg.set(i,img);
+		}
 
-    //Précharger les images des joueurs
-    for (let i = 1; i <= 5; i++) {
-      const img = new Image();
-      const imgPath = `/assets/perso${i}.png`;
-      img.src = imgPath;
-      this.joueurImages.set(`perso${i}`, img);
-    }
+		//Précharger les images des joueurs
+		for (let i = 1; i <= 5; i++) {
+		const img = new Image();
+		const imgPath = `/assets/perso${i}.png`;
+		img.src = imgPath;
+		this.joueurImages.set(`perso${i}`, img);
+		}
 
 		// Écoute du gameState serveur
 		this.socket.on('gameState', (state: GameState) => {
 			this.partie.applyState(state);
-      const moi = state.players.find(p => p.id === this.mySocketId);
-    if (moi) {
-        localStorage.setItem('scoreFinal', moi.score.toString());
-        localStorage.setItem('ennemisTues', moi.ennemisTues.toString());
-        if (moi.vie <= 0) {
-            this.reset();
-            Router.navigate('/rejouer');
-        }
-      }
+			const moi = state.players.find(p => p.id === this.mySocketId);
+			if (moi) {
+				localStorage.setItem('scoreFinal', moi.score.toString());
+				localStorage.setItem('ennemisTues', moi.ennemisTues.toString());
+			}
 		});
 
 		this.socket.on('connect', () => {
@@ -154,11 +149,9 @@ export default class GameView extends View {
 	}
 
 	dessinerJoueur(player: PlayerState) {
-		const img: HTMLImageElement = new Image();
-		img.src = player.image_path;
-		console.log('' + img.src);
+		const img = this.joueurImages.get(player.image_path);
 		if (img?.complete) {
-			this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
+			this.ctx.drawImage(img,player.pos_x - 64,player.pos_y - 64,128,128);
 		}
 		this.ctx.fillStyle = 'white';
 		this.ctx.textAlign = 'center';
@@ -181,7 +174,7 @@ export default class GameView extends View {
 
 	lancerJeu() {
 		this.space.setSpeed(4);
-    this.socket.emit('resetGame', { roomId: this.currentRoomId });
+    	this.socket.emit('resetGame', { roomId: this.currentRoomId });
 		setTimeout(() => {
 			console.log('Lancement effectif de la boucle...');
 			this.partie.play();
@@ -191,7 +184,6 @@ export default class GameView extends View {
 		const nom = localStorage.getItem('pseudo') || 'Anonyme';
 		const img = localStorage.getItem('imagePerso') || 'perso1';
 
-		// On envoie le roomId pour que le serveur sache dans quelle instance ajouter le joueur
 		this.socket.emit('newPlayer', {
 			nom,
 			img,
@@ -204,8 +196,6 @@ export default class GameView extends View {
 			difficulte: diff,
 			roomId: this.currentRoomId,
 		});
-
-
 	}
 
   dessinerExplosion(impact: Impact) {
@@ -213,19 +203,18 @@ export default class GameView extends View {
     if(img?.complete) {
       this.ctx.drawImage(img, impact.x - img.width/2, impact.y - img.height/2);
     }
-
   }
   
   dessinerBonus(bonus: BonusState) {
     const img = this.bonusImages.get(bonus.type);
     if (img?.complete) {
-        // Dessine le bonus centré (64x64)
         this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
     }
   }
 
   reset() {
     this.partie.stop(); 
+	this.partie = new Partie(this);
     this.space.setSpeed(0);
 
     if (this.mySocketId && this.currentRoomId) {
@@ -233,15 +222,12 @@ export default class GameView extends View {
             roomId: this.currentRoomId
         });
     }
-    
-    this.touches = {}; // On vide les touches enfoncées
+    this.currentRoomId = '';
+    this.touches = {};
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    
-    // Reset UI visuel
     this.element.querySelector('.life')!.innerHTML = '';
     this.element.querySelector('.score')!.innerHTML = '<h1 class="futur">0</h1>';
     
-    // Réafficher le bouton si nécessaire
     const btn = this.element.querySelector('.lanceGame') as HTMLElement;
     if (btn) btn.style.display = 'block';
   }
@@ -261,7 +247,7 @@ export default class GameView extends View {
 
 	hide() {
 		super.hide();
-    this.partie.stop();
+    	this.partie.stop();
 	}
 }
 
