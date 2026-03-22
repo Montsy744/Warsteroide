@@ -214,6 +214,7 @@ export default class PartieServeur {
 
 		if (this.tick % 60 === 0) {
 			// Log toutes les 60 frames pour ne pas flood
+			console.log(gameState.players[0].nom);
 			console.log('Nombre de joueurs en vie:', gameState.players.length);
 			if (gameState.players.length > 0) {
 				console.log(
