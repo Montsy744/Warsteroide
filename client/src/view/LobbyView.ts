@@ -2,6 +2,7 @@ import { Socket } from 'socket.io-client';
 import View from './View';
 import Router from '../Router/Router';
 import type GameView from './GameView';
+import type { Lobby } from '../../../common/Lobby';
 
 export default class LobbyView extends View {
 	private socket: Socket;
@@ -23,7 +24,7 @@ export default class LobbyView extends View {
 		});
 
 		// Écouter la mise à jour des salons
-		this.socket.on('listLobbies', (lobbies: any[]) => {
+		this.socket.on('listLobbies', (lobbies: Lobby[]) => {
 			this.renderLobbies(lobbies);
 		});
 
@@ -121,7 +122,7 @@ export default class LobbyView extends View {
 		this.socket.emit('getLobbies'); // Demander la liste à l'affichage
 	}
 
-	renderLobbies(lobbies: any[]) {
+	renderLobbies(lobbies: Lobby[]) {
 		this.tableBody.innerHTML = ''; // On vide la liste actuelle
 
 		if (lobbies.length === 0) {

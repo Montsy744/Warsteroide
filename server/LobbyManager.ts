@@ -24,7 +24,7 @@ export default class LobbyManager {
     }
 
     // Récupère la liste pour la vue Lobby du client
-    public getLobbiesList() {
+    public getLobbiesList() : Lobby[] {
         const tableauLobbies = [];
 
         for (const [id, partie] of this.parties.entries()) {
