@@ -8,6 +8,7 @@ import { io } from 'socket.io-client';
 import { CreditView } from './view/CreditView';
 import LobbyView from './view/LobbyView';
 import RejouerView from './view/RejouerView';
+import ClassementView from './view/ClassementView';
 
 
 const socket = io(window.location.hostname + ':8080');
@@ -22,6 +23,7 @@ const gameVue = new GameView(document.querySelector('#vueJeu')!, space, socket);
 const creditVue = new CreditView(document.querySelector('#Credit')!);
 const lobbyVue = new LobbyView(document.querySelector('#Lobby')!, socket, gameVue);
 const rejouerView = new RejouerView(document.querySelector('#Rejouer')!, socket, gameVue);
+const classementView = new ClassementView(document.querySelector('#classement')!);
 
 Router.routes = [
 	{ path: '/', view: AccueilVue },
@@ -29,7 +31,8 @@ Router.routes = [
 	{ path: '/game', view: gameVue },
 	{ path: '/credits', view: creditVue },
 	{ path: '/lobby', view: lobbyVue},
-	{ path : '/rejouer', view : rejouerView}
+	{ path : '/rejouer', view : rejouerView},
+	{ path : '/classement', view: classementView}
 ];
 Router.navigate('/');
 
