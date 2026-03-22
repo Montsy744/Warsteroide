@@ -5,7 +5,7 @@ export class Space {
 	canvas: HTMLCanvasElement;
 	ctx: CanvasRenderingContext2D;
 	canvasResizeObserver: ResizeObserver;
-
+	astreImages: Map<string, HTMLImageElement> = new Map();
 	stars: Array<Star> = [];
 	STAR_COUNT = 300;
 	astres: Array<Astre> = [];
@@ -33,7 +33,7 @@ export class Space {
 
 		this.canvasResizeObserver = new ResizeObserver(() => this.resampleCanvas());
 		this.canvasResizeObserver.observe(this.canvas);
-
+		this.preloadImages();
 		this.creatSpace();
 		this.animateSpace();
 	}
@@ -48,6 +48,14 @@ export class Space {
 			});
 		}
 		this.spawnAstres();
+	}
+
+	preloadImages() {
+		for (const path of this.IMG_OTHER_ASTRE) {
+			const img = new Image();
+			img.src = path;
+			this.astreImages.set(path, img);
+		}
 	}
 
 	getImg() {
@@ -128,10 +136,9 @@ export class Space {
 
 		this.astres.forEach(astre => {
 			astre.x -= astre.speed;
-			const img = new Image();
-			img.src = astre.img;
-			if (img.complete) {
-				this.ctx.drawImage(img, astre.x, astre.y);
+			const img = this.astreImages.get(astre.img);
+			if (img?.complete) {
+			this.ctx.drawImage(img, astre.x, astre.y);
 			}
 		});
 
