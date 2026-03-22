@@ -17,6 +17,8 @@ const SHOT_INTERVAL_MS = 500;
 
 export default class PartieServeur {
 	private roomId: string;
+	private nom: string;
+	private maxJoueur: number;
 	private joueurs: Map<string, Joueur> = new Map();
 	private inputs: Map<string, Record<string, boolean>> = new Map();
 	private tirs: TirState[] = [];
@@ -31,9 +33,11 @@ export default class PartieServeur {
 	private canvas_height: number = CANVAS_HEIGHT;
 	private difficulte: string;
 
-	constructor(io: IOServer, roomId: string, difficulte:string, canvas_width:number, canvas_height:number) {
+	constructor(io: IOServer, roomId: string, nom: string, maxJoueur: number, difficulte:string, canvas_width:number, canvas_height:number) {
 		this.io = io;
 		this.roomId = roomId;
+		this.nom = nom;
+		this.maxJoueur = maxJoueur;
 		this.difficulte = difficulte;
 		if(canvas_width) this.canvas_width = canvas_width;
 		if(canvas_height) this.canvas_height = canvas_height;
@@ -94,6 +98,14 @@ export default class PartieServeur {
 	public getDifficulte(): string {
 		if(this.difficulte) return this.difficulte;
 		return 'Moyen';
+	}
+
+	public getNom() {
+		return this.nom;
+	}
+
+	public getMaxNbJoueur() {
+		return this.maxJoueur;
 	}
 	private update() {
 		const now = Date.now();

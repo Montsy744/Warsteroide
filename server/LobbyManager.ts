@@ -12,9 +12,9 @@ export default class LobbyManager {
     }
 
     // Crée une nouvelle partie et la démarre
-    public créerPartie(difficulte:string, canvas_width:number, canvas_height:number): string {
+    public créerPartie(nom: string, maxJoueur:number, difficulte:string, canvas_width:number, canvas_height:number): string {
         const id = crypto.randomUUID();
-        const nouvellePartie = new PartieServeur(this.io, id, difficulte, canvas_width, canvas_height);
+        const nouvellePartie = new PartieServeur(this.io, id, nom, maxJoueur, difficulte, canvas_width, canvas_height);
         
         this.parties.set(id, nouvellePartie);
         nouvellePartie.start();
@@ -24,16 +24,16 @@ export default class LobbyManager {
     }
 
     // Récupère la liste pour la vue Lobby du client
-    public getLobbiesList() {
+    public getLobbiesList() : Lobby[] {
         const tableauLobbies = [];
 
         for (const [id, partie] of this.parties.entries()) {
             
             const donneesLobby: Lobby = {
                 id: id,
-                nom: "Escouade Livaï", // TODO
+                nom: partie.getNom(), // TODO
                 joueurs: partie.getNbJoueurs(),
-                maxJoueurs: 4,
+                maxJoueurs: partie.getMaxNbJoueur(),
                 difficulte: partie.getDifficulte()
             };
             tableauLobbies.push(donneesLobby);
