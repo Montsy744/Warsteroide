@@ -6,11 +6,11 @@
 		<title>Warsteroïds - La menace Dinosaure</title>
 		<link rel="stylesheet" href="/css/Accueil.css" />
 		<link rel="stylesheet" href="/css/ChoixJeu.css" />
-		<link rel="stylesheet" href="/css/ChoixDiff.css" />
 		<link rel="stylesheet" href="/css/Game.css" />
 		<link rel="stylesheet" href="/css/Credits.css" />
 		<link rel="stylesheet" href="/css/Lobby.css" />
 		<link rel="stylesheet" href="/css/Rejouer.css" />
+		<link rel="stylesheet" href="/css/Classement.css">
 
 		<link rel="stylesheet" href="/css/Style.css" />
 
@@ -154,9 +154,34 @@
 								<tbody id="lobby-list"></tbody>
 							</table>
 						</div>
-						<button class="btnBack futur" onclick="window.history.back()">
-							Retour
-						</button>
+						<div class="buttons">
+							<button class="btnBack futur">Retour</button>
+
+							<button class="btnTop10 futur">
+								Classement meilleurs Joueurs
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="view" id="classement">
+				<div id="contentClassement">
+					<div id="contentTabClassement">
+						<h2 class="futur titleClassement">Classement des meilleurs joueurs</h2>
+						<div class="tableWrapper">
+							<table class="classementTable futur">
+								<thead>
+									<tr class="titleTabe">
+										<th>nom</th>
+										<th>score</th>
+										<th>énnemis tués</th>
+									</tr>
+								</thead>
+								<tbody id="player-list"></tbody>
+							</table>
+						</div>
+						<button class="btnBack futur">Retour</button>
+
 					</div>
 				</div>
 			</div>
@@ -166,13 +191,6 @@
 					<button class="lanceGame futur">Jouer</button>
 					<div class="life"></div>
 					<div class="score"></div>
-				</div>
-			</div>
-			<div id="ChoixDiff" class="view">
-				<div id="contentChoixDiff">
-					<button class="btnStyleDiffF facile futur">Facile</button>
-					<button class="btnStyleDiffM moyen futur">Moyen</button>
-					<button class="btnStyleDiffD difficile futur">Difficile</button>
 				</div>
 			</div>
 			<div id="Rejouer" class="view">

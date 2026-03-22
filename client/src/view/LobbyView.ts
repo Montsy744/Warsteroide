@@ -23,6 +23,11 @@ export default class LobbyView extends View {
 			Router.navigate('/choixJeu');
 		});
 
+		this.element.querySelector('.btnTop10')?.addEventListener('click', e => {
+			e.preventDefault();
+			Router.navigate('/classement');
+		});
+
 		// Écouter la mise à jour des salons
 		this.socket.on('listLobbies', (lobbies: Lobby[]) => {
 			this.renderLobbies(lobbies);
