@@ -184,7 +184,14 @@
 	transition: all 0.2s;
 }
 
-.btnBack {
+.buttons {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.btnBack,
+.btnTop10 {
 	font-family: 'Orbitron', monospace;
 	font-size: 0.65rem;
 	font-weight: 700;
@@ -202,6 +209,7 @@
 }
 
 .btnBack:hover,
+.btnTop10:hover,
 .btnCreat:hover,
 .btnStyleDiff:hover {
 	color: #ffc909;
