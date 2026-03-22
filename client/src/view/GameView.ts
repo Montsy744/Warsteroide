@@ -174,7 +174,7 @@ export default class GameView extends View {
 
 	lancerJeu() {
 		this.space.setSpeed(4);
-    	this.socket.emit('resetGame', { roomId: this.currentRoomId });
+    	//this.socket.emit('resetGame', { roomId: this.currentRoomId });
 		setTimeout(() => {
 			console.log('Lancement effectif de la boucle...');
 			this.partie.play();

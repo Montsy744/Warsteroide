@@ -83,8 +83,6 @@ export default class PartieServeur {
 	}
 
 	start() {
-		this.reset();
-		this.stop();
 		if (this.running) return;
 		this.running = true;
 		this.intervalId = setInterval(() => this.update(), TICK_MS);
@@ -214,6 +212,8 @@ export default class PartieServeur {
 
 		if (this.tick % 60 === 0) {
 			// Log toutes les 60 frames pour ne pas flood
+			console.log(gameState.players.length);
+			if(gameState.players.length > 1) console.log(gameState.players[1].nom);
 			console.log(gameState.players[0].nom);
 			console.log('Nombre de joueurs en vie:', gameState.players.length);
 			if (gameState.players.length > 0) {
@@ -243,14 +243,5 @@ export default class PartieServeur {
 		this.spawnManager.setEnnemis([]); 
 		this.spawnManager.setBonus([]);  
 		this.tick = 0;
-		this.joueurs.forEach((joueur, socketId) => {
-			joueur.vie = 3; 
-			joueur.score = 0;
-			joueur.pos_x = 200;
-			
-			joueur.pos_y = this.canvas_height / 2;
-			this.lastShots.set(socketId, 0);
-			this.inputs.set(socketId, {});
-		});
 	}
 }
