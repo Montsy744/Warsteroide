@@ -29,8 +29,8 @@ io.on('connection', socket => {
 		socket.emit('listLobbies', lobbyManager.getLobbiesList());
 	});
 
-	socket.on('createGame', ( {difficulte, canvas_width, canvas_height}) => {
-		const roomId = lobbyManager.créerPartie(difficulte, canvas_width, canvas_height);
+	socket.on('createGame', ( {nom, maxJoueur, difficulte, canvas_width, canvas_height}) => {
+		const roomId = lobbyManager.créerPartie(nom, maxJoueur, difficulte, canvas_width, canvas_height);
 		// On renvoie l'ID au créateur pour qu'il sache où aller
 		socket.emit('gameCreated', roomId);
 	});

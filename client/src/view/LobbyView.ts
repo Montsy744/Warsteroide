@@ -58,20 +58,34 @@ export default class LobbyView extends View {
 				(e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255, 0, 0, 0.7)';
 			});
 
-		this.element.querySelector('.btnBack')?.addEventListener('click', e => this.handleFormSubmit(e))
+		this.element.querySelector('.btnCreat')?.addEventListener('click', e => this.handleFormSubmit(e));
+
+		this.socket.on('gameCreated', (roomId: string) => {
+			console.log("Succès : Lobby créé sur le serveur avec l'ID :", roomId);
+					
+			// 1. On donne l'ID à la vue de jeu
+			this.gameView.setRoomId(roomId);
+					
+			// 2. On rejoint la room socket.io
+			this.socket.emit('joinRoom', roomId);
+					
+			// 3. On change de vue
+			Router.navigate('/game');
+		});
 	}
 
 	handleFormSubmit(e: Event) {
+		console.log("on click !!")
 		e.preventDefault();
-		const form = e.target as HTMLFormElement;
-		const data = new FormData(form);
 		
-		const nom = data.get('nom')?.toString().trim();
-		const nbJoueur = data.get('nbJoueur')?.toString().trim();
-		const diff = localStorage.getItem('difficulte');
+		const nom = (this.formCreatGame.querySelector('#nom') as HTMLInputElement)?.value.trim();
+		const nbJoueur = (this.formCreatGame.querySelector('[name="nbJoueur"]') as HTMLInputElement)?.value.trim();
+    	const diff = localStorage.getItem('difficulte');
 
 		if(this.verifAllChamp(nom, nbJoueur, diff)) {
 			this.socket.emit('createGame', {
+				nom: nom,
+				maxJoueur : Number(nbJoueur),
 				difficulte: diff,
 				canvas_width: window.innerWidth,
 				canvas_height: window.innerHeight
@@ -81,6 +95,7 @@ export default class LobbyView extends View {
 	}
 
 	verifAllChamp(nom:string | undefined, nbJoueur: string | undefined, diff: string | null): boolean {
+		console.log("on veriff !!")
 		if(!nom || !nbJoueur || !diff) {
 			alert('Veuillez remplir tous les champs et séléctionez votre difficulté');
 			return false;
@@ -102,6 +117,7 @@ export default class LobbyView extends View {
 
 	show() {
 		super.show();
+		localStorage.removeItem('difficulte');
 		this.socket.emit('getLobbies'); // Demander la liste à l'affichage
 	}
 
