@@ -42,6 +42,15 @@ export default class LobbyManager {
         return tableauLobbies;
     }
 
+    public supprimerPartie(id: string): void {
+        const partie = this.parties.get(id);
+        if (partie) {
+            partie.stop(); 
+            this.parties.delete(id);
+            console.log(`Lobby supprimé : ${id}`);
+        }
+    }
+
     public getPartie(id: string): PartieServeur | undefined {
         return this.parties.get(id);
     }

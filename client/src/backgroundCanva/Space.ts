@@ -4,6 +4,7 @@ import type Star from './Stars';
 export class Space {
 	canvas: HTMLCanvasElement;
 	ctx: CanvasRenderingContext2D;
+	canvasResizeObserver: ResizeObserver;
 
 	stars: Array<Star> = [];
 	STAR_COUNT = 300;
@@ -29,6 +30,9 @@ export class Space {
 
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight - 100;
+
+		this.canvasResizeObserver = new ResizeObserver(() => this.resampleCanvas());
+		this.canvasResizeObserver.observe(this.canvas);
 
 		this.creatSpace();
 		this.animateSpace();
@@ -71,10 +75,13 @@ export class Space {
 
 		for (let i = 0; i < this.MAX_OTHER_ASTRE; i++) {
 			img = this.getImg();
-
+			const randx = Math.random();
+			const randy = Math.random();
 			this.astres.push({
 				x: Math.random() * this.canvas.width,
 				y: Math.random() * this.canvas.height,
+				randx: randx,
+				randy: randy,
 				size: Math.random(),
 				speed: Math.random() * 0.2,
 				img: img,
@@ -86,9 +93,13 @@ export class Space {
 		let img = '';
 		for (let i = this.astres.length; i < this.MAX_OTHER_ASTRE; i++) {
 			img = this.getImg();
+			const randx = Math.random();
+			const randy = Math.random();
 			this.astres.push({
 				x: window.innerWidth,
 				y: Math.random() * this.canvas.height,
+				randx: randx,
+				randy: randy,
 				size: Math.random(),
 				speed: Math.random() * 2,
 				img: img,
@@ -142,5 +153,34 @@ export class Space {
 		this.stars.forEach(star => {
 			star.speed = star.speed * speed;
 		});
+	}
+
+	respawnStars(){
+		this.stars = [];
+		for (let i = 0; i < this.STAR_COUNT; i++) {
+			this.stars.push({
+				x: Math.random() * this.canvas.width,
+				y: Math.random() * this.canvas.height,
+				size: Math.random() * 2,
+				speed: Math.random() * 0.5,
+			});
+		}
+	}
+
+	resizeAstres(){
+		this.astres.forEach(astre => {
+			astre.x = astre.randx * this.canvas.width;
+			astre.y = astre.randy * this.canvas.height;
+		})
+	}
+
+	resampleCanvas() {
+		if(this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) return;
+		this.canvas.width = this.canvas.clientWidth;
+		this.canvas.height = this.canvas.clientHeight;
+
+		this.respawnStars();
+		this.resizeAstres();
+
 	}
 }
