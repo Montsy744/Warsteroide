@@ -57,6 +57,8 @@ export default class LobbyView extends View {
 				resetDifficulte();
 				(e.currentTarget as HTMLElement).style.backgroundColor = 'rgba(255, 0, 0, 0.7)';
 			});
+
+		this.element.querySelector('.btnBack')?.addEventListener('click', e => this.handleFormSubmit(e))
 	}
 
 	handleFormSubmit(e: Event) {
@@ -68,20 +70,34 @@ export default class LobbyView extends View {
 		const nbJoueur = data.get('nbJoueur')?.toString().trim();
 		const diff = localStorage.getItem('difficulte');
 
-		this.verifAllChamp(nom, nbJoueur, diff);
+		if(this.verifAllChamp(nom, nbJoueur, diff)) {
+			this.socket.emit('createGame', {
+				difficulte: diff,
+				canvas_width: window.innerWidth,
+				canvas_height: window.innerHeight
+			});
+		}
+		
 	}
 
-	verifAllChamp(nom:string | undefined, nbJoueur: string | undefined, diff: string | null) {
+	verifAllChamp(nom:string | undefined, nbJoueur: string | undefined, diff: string | null): boolean {
 		if(!nom || !nbJoueur || !diff) {
-			alert('Veuillez remplir tous les champs');
-			return;
+			alert('Veuillez remplir tous les champs et séléctionez votre difficulté');
+			return false;
 		}
+		if(nom.length > 20) {
+			alert('Le nom de server doit contenir au maximum 20 caractères');
+			return false;
+		}
+
 		const regexNb = new RegExp('^\\d+$');
 
 		if (!regexNb.test(nbJoueur)) {
 			alert('Le nombre de joueurs doit contenir uniquement des chiffres');
-			return;
+			return false;
 		}
+
+		return true;
 	}
 
 	show() {
