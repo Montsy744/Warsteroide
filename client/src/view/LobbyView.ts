@@ -134,7 +134,7 @@ export default class LobbyView extends View {
 			const row = document.createElement('tr');
 			row.innerHTML = `
                 <td>${lobby.nom}</td>
-                <td>${lobby.joueurs}/${lobby.max}</td>
+                <td>${lobby.joueurs}/${lobby.maxJoueurs}</td>
                 <td><span class="badge">${lobby.difficulte}</span></td>
                 <td><button class="join-btn" data-id="${lobby.id}">Rejoindre</button></td>
             `;
