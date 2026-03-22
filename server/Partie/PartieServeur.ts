@@ -32,8 +32,8 @@ export default class PartieServeur {
 	private canvas_width: number = CANVAS_WIDTH;
 	private canvas_height: number = CANVAS_HEIGHT;
 	private difficulte: string;
-	private acceleration : number = 0.2;
-	private vitesse_max : number = 6;
+	private acceleration : number = 0.15;
+	private vitesse_max : number = 7;
 	private vitesse_min : number = 1;
 
 	constructor(io: IOServer, roomId: string, nom: string, maxJoueur: number, difficulte:string, canvas_width:number, canvas_height:number) {
@@ -239,6 +239,7 @@ export default class PartieServeur {
 			// Log toutes les 60 frames pour ne pas flood
 			console.log("Pseudo : " + (gameState.players.length>0 ? gameState.players[0].nom : ""));
 			console.log('Nombre de joueurs en vie:', gameState.players.length);
+			console.log('Vitesse joueur 1:', this.joueurs.get(gameState.players[0].id)?.vitesse ?? "N/A");
 			// console.log('Nombre de bonus actifs :',this.spawnManager.getBonus().length);
 		}
 		this.io.to(this.roomId).emit('gameState', gameState);
