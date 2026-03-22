@@ -51,20 +51,25 @@ export default class AccueilView extends View {
 			return;
 		}
 
-		let image_path = '';
+		let image_path = ''; // obsolète ?
+		let image = '';
 
 		switch (perso) {
 			case 'perso1': // Tinoratops
 				image_path = '/assets/perso1.png';
+				image = 'perso1';
 				break;
 			case 'perso2': // Evaraptor
 				image_path = '/assets/perso2.png';
+				image = 'perso2';
 				break;
 			case 'perso3': // Hugosaure
 				image_path = '/assets/perso3.png';
+				image = 'perso3';
 				break;
 			case 'perso4': // Neofritschus
 				image_path = '/assets/perso4.png';
+				image = 'perso4';
 				break;
 		}
 
@@ -72,7 +77,7 @@ export default class AccueilView extends View {
 			'basePlayer',
 			{
 				nom: pseudo,
-				img: image_path,
+				img: image,
 				vie: 5,
 				vitesse : 5
 			}

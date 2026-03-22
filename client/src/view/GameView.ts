@@ -181,16 +181,6 @@ export default class GameView extends View {
 		}, 50);
 
 		const diff = localStorage.getItem('difficulte') || 'facile';
-		const nom = localStorage.getItem('pseudo') || 'Anonyme';
-		const img = localStorage.getItem('imagePerso') || 'perso1';
-
-		this.socket.emit('newPlayer', {
-			nom,
-			img,
-			vie: 3,
-			vitesse: 5,
-			roomId: this.currentRoomId,
-		});
 
 		this.socket.emit('startGame', {
 			difficulte: diff,
@@ -198,12 +188,14 @@ export default class GameView extends View {
 		});
 	}
 
-  dessinerExplosion(impact: Impact) {
-    const img = this.ExplosionImg.get(impact.step);
-    if(img?.complete) {
-      this.ctx.drawImage(img, impact.x - img.width/2, impact.y - img.height/2);
-    }
-  }
+	dessinerExplosion(impact: Impact) {
+		const img = this.ExplosionImg.get(impact.step);
+		if(img?.complete) {
+			const scaleX = img.width * 0.3;
+			const scaleY = img.height * 0.3;
+			this.ctx.drawImage(img, impact.x - scaleX/2, impact.y - scaleY/2, scaleX, scaleY);
+		}
+	}
   
   dessinerBonus(bonus: BonusState) {
     const img = this.bonusImages.get(bonus.type);

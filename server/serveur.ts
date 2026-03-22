@@ -5,7 +5,6 @@ import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
-import type { Lobby } from '../common/Lobby.ts';
 
 dotenv.config();
 const PORT = process.env.PORT || '8080';
@@ -24,16 +23,32 @@ const lobbyManager = new LobbyManager(io);
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
+	socket.on('getBestJoueur', () => {
+		socket.emit('listBestJoueur', getBestJoueur());
+	});
+
 	// --- LOGIQUE DES LOBBY ---
 	socket.on('getLobbies', () => {
+		console.log(`--- Appel getLobbies ---`);
 		socket.emit('listLobbies', lobbyManager.getLobbiesList());
 	});
 
-	socket.on('createGame', ( {nom, maxJoueur, difficulte, canvas_width, canvas_height}) => {
-		const roomId = lobbyManager.créerPartie(nom, maxJoueur, difficulte, canvas_width, canvas_height);
-		// On renvoie l'ID au créateur pour qu'il sache où aller
-		socket.emit('gameCreated', roomId);
-	});
+	socket.on(
+		'createGame',
+		({ nom, maxJoueur, difficulte, canvas_width, canvas_height }) => {
+			console.log(`--- Appel createGame ---`);
+
+			const roomId = lobbyManager.créerPartie(
+				nom,
+				maxJoueur,
+				difficulte,
+				canvas_width,
+				canvas_height
+			);
+			// On renvoie l'ID au créateur pour qu'il sache où aller
+			socket.emit('gameCreated', roomId);
+		}
+	);
 
 	socket.on('joinRoom', roomId => {
 		const partie = lobbyManager.getPartie(roomId);
@@ -50,6 +65,8 @@ io.on('connection', socket => {
 
 	// // --- LOGIQUE EN JEU ---
 	socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {
+		console.log(`--- Appel newPlayer ---`);
+
 		const partie = lobbyManager.getPartie(roomId);
         if (partie) {
             const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
@@ -60,6 +77,8 @@ io.on('connection', socket => {
 	socket.on(
 		'basePlayer',
 		(a: { nom: string; img: string; vie: number; vitesse: number }) => {
+			console.log(`--- Appel basePlayer ---`);
+
 			joueurs.push(new Joueur(socket.id, a.nom, a.img, a.vie, a.vitesse));
 		}
 	);
@@ -95,6 +114,8 @@ io.on('connection', socket => {
 	});
 
 	socket.on('leaveGame', ({ roomId }) => {
+		console.log(`--- Appel leaveGame ---`);
+
 		const partie = lobbyManager.getPartie(roomId); 
 		if (partie) {
 			partie.removeJoueur(socket.id);
@@ -102,10 +123,15 @@ io.on('connection', socket => {
 	});
 
 	socket.on('resetGame', ({ roomId }) => {
+		console.log(`--- Appel resetGame ---`);
 		const partie = lobbyManager.getPartie(roomId);
 		if (partie) partie.reset();
 	});
 });
+
+const getBestJoueur = () => {
+	return [...joueurs].sort((a, b) => b.score - a.score).slice(0, 10);
+};
 
 httpServer.listen(PORT, () => {
 	console.log(`Serveur démarré sur http://localhost:${PORT}/`);
