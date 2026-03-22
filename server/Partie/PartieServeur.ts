@@ -113,6 +113,8 @@ export default class PartieServeur {
 
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
+			if (joueur.vie <= 0) return;
+			
 			const touches = this.inputs.get(socketId) ?? {};
 			if (touches['z'] || touches['arrowup']) joueur.pos_y -= joueur.vitesse;
 			if (touches['s'] || touches['arrowdown']) joueur.pos_y += joueur.vitesse;
@@ -245,7 +247,7 @@ export default class PartieServeur {
 			joueur.score = 0;
 			joueur.pos_x = 200;
 			
-			joueur.pos_y = CANVAS_HEIGHT / 2;
+			joueur.pos_y = this.canvas_height / 2;
 			this.lastShots.set(socketId, 0);
 			this.inputs.set(socketId, {});
 		});
