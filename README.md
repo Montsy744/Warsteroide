@@ -119,8 +119,12 @@ cd jsae
 # installer les dépendances
 npm install
 
+# Ouvrez deux terminaux
 # démarrer le serveur de développement
-npm client:start
+npm run server
+
+# démarrer la vue client
+npm run client:start
 ```
 
 Le serveur écoute sur `http://localhost:8000`. Ouvrez cette adresse dans votre navigateur pour jouer.
