@@ -32,6 +32,9 @@ export default class PartieServeur {
 	private canvas_width: number = CANVAS_WIDTH;
 	private canvas_height: number = CANVAS_HEIGHT;
 	private difficulte: string;
+	private acceleration : number = 0.2;
+	private vitesse_max : number = 6;
+	private vitesse_min : number = 1;
 
 	constructor(io: IOServer, roomId: string, nom: string, maxJoueur: number, difficulte:string, canvas_width:number, canvas_height:number) {
 		this.io = io;
@@ -114,10 +117,32 @@ export default class PartieServeur {
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
 			const touches = this.inputs.get(socketId) ?? {};
-			if (touches['z'] || touches['arrowup']) joueur.pos_y -= joueur.vitesse;
-			if (touches['s'] || touches['arrowdown']) joueur.pos_y += joueur.vitesse;
-			if (touches['q'] || touches['arrowleft']) joueur.pos_x -= joueur.vitesse;
-			if (touches['d'] || touches['arrowright']) joueur.pos_x += joueur.vitesse;
+			let mouvement = false;
+			if (touches['z'] || touches['arrowup']) {
+				joueur.pos_y -= joueur.vitesse;
+				mouvement = true;
+			}
+			if (touches['s'] || touches['arrowdown']) {
+				joueur.pos_y += joueur.vitesse;
+				mouvement = true;
+			}
+			if (touches['q'] || touches['arrowleft']) {
+				joueur.pos_x -= joueur.vitesse;
+				mouvement = true;
+			}
+			if (touches['d'] || touches['arrowright']) {
+				joueur.pos_x += joueur.vitesse;
+				mouvement = true;
+			}
+
+			if (mouvement) {
+				joueur.vitesse = Math.min(joueur.vitesse + this.acceleration, this.vitesse_max);
+			}else{
+				joueur.vitesse *= 0.9;
+				if (joueur.vitesse < this.vitesse_min) {
+					joueur.vitesse = this.vitesse_min;
+				}
+			}
 
 			joueur.pos_x = Math.max(32, Math.min(this.canvas_width - 32, joueur.pos_x));
 			joueur.pos_y = Math.max(32, Math.min(this.canvas_height - 32, joueur.pos_y));
