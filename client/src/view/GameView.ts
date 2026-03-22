@@ -120,6 +120,17 @@ export default class GameView extends View {
 		window.addEventListener('keyup', e => {
 			this.touches[e.key.toLowerCase()] = false;
 		});
+		let mouse = { x: 0, y: 0 , down: false};
+		window.addEventListener('mousemove', e => {
+			mouse.x = e.clientX;
+			mouse.y = e.clientY;
+		});
+		window.addEventListener('mousedown', e => {
+			mouse.down = true;
+		});
+		window.addEventListener('mouseup', e => {
+			mouse.down = false;
+		});
 
 		// Envoi des inputs au serveur à ~60fps
 		setInterval(() => {
