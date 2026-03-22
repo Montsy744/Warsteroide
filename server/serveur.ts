@@ -5,7 +5,6 @@ import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
-import type { Lobby } from '../common/Lobby.ts';
 
 dotenv.config();
 const PORT = process.env.PORT || '8080';
@@ -24,16 +23,29 @@ const lobbyManager = new LobbyManager(io);
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
+	socket.on('getBestJoueur', () => {
+		socket.emit('listBestJoueur', getBestJoueur());
+	});
+
 	// --- LOGIQUE DES LOBBY ---
 	socket.on('getLobbies', () => {
 		socket.emit('listLobbies', lobbyManager.getLobbiesList());
 	});
 
-	socket.on('createGame', ( {nom, maxJoueur, difficulte, canvas_width, canvas_height}) => {
-		const roomId = lobbyManager.créerPartie(nom, maxJoueur, difficulte, canvas_width, canvas_height);
-		// On renvoie l'ID au créateur pour qu'il sache où aller
-		socket.emit('gameCreated', roomId);
-	});
+	socket.on(
+		'createGame',
+		({ nom, maxJoueur, difficulte, canvas_width, canvas_height }) => {
+			const roomId = lobbyManager.créerPartie(
+				nom,
+				maxJoueur,
+				difficulte,
+				canvas_width,
+				canvas_height
+			);
+			// On renvoie l'ID au créateur pour qu'il sache où aller
+			socket.emit('gameCreated', roomId);
+		}
+	);
 
 	socket.on('joinRoom', roomId => {
 		const partie = lobbyManager.getPartie(roomId);
@@ -97,13 +109,17 @@ io.on('connection', socket => {
 	});
 
 	socket.on('leaveGame', ({ roomId }) => {
-    // On récupère l'instance de la partie correspondante au roomId
-    const partie = lobbyManager.getPartie(roomId); 
-    if (partie) {
-        partie.removeJoueur(socket.id);
-    }
+		// On récupère l'instance de la partie correspondante au roomId
+		const partie = lobbyManager.getPartie(roomId);
+		if (partie) {
+			partie.removeJoueur(socket.id);
+		}
+	});
 });
-});
+
+const getBestJoueur = () => {
+	return [...joueurs].sort((a, b) => b.score - a.score).slice(0, 10);
+};
 
 httpServer.listen(PORT, () => {
 	console.log(`Serveur démarré sur http://localhost:${PORT}/`);
