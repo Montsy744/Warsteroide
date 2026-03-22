@@ -17,6 +17,11 @@ export default class Partie {
     console.log("random : " + this.gameState);
   }
 
+  resetState() {
+    this.gameState = null;
+    this.isRunning = false;
+  }
+
   play() {
     console.log("Démarrage de la boucle play()");
     if (this.isRunning) {
@@ -47,6 +52,7 @@ export default class Partie {
         
 
         if (this.gameState) {
+          console.log(this.gameState.players);
         const localPlayer = this.gameState.players.find(p => p.id === this.view.mySocketId);
         const toutLeMondeEstMort = this.gameState.players.every(p => p.vie <= 0);
         

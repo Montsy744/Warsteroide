@@ -216,7 +216,7 @@ export default class GameView extends View {
 
   reset() {
     this.partie.stop(); 
-	this.partie = new Partie(this);
+	this.partie.resetState();
     this.space.setSpeed(0);
 
     if (this.mySocketId && this.currentRoomId) {
