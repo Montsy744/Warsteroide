@@ -109,6 +109,13 @@
     text-align: justify;
 }
 
+.btnLancerMission {
+    grid-column: 3 ;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 #footChoixMission {
     margin: 20px;
     height: 50vh;
