@@ -84,7 +84,7 @@ export default class PartieServeur {
 
 	start() {
 		this.reset();
-		this.stop;
+		this.stop();
 		if (this.running) return;
 		this.running = true;
 		this.intervalId = setInterval(() => this.update(), TICK_MS);
