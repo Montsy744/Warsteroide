@@ -13,10 +13,7 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.rejouer')?.addEventListener('click', e => {
                 e.preventDefault();
-
-                localStorage.removeItem('scoreFinal');
-                localStorage.removeItem('tempsSurvecu');
-                localStorage.removeItem('ennemisTues');
+                this.clearAllStats();
                 this.gameView.reset();
 
                 Router.navigate('/choixJeu');
@@ -25,11 +22,23 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.accueil')?.addEventListener('click', e => {
                 e.preventDefault();
+                this.clearAllStats();
                 this.gameView.reset();
                 Router.navigate('/');
             });
 
         
+    }
+
+    private clearAllStats() {
+        const stats = [
+            'scoreLocal', 
+            'scoreFinal', 
+            'tempsSurvecuLocal', 
+            'tempsTotal', 
+            'ennemisTues'
+        ];
+        stats.forEach(key => localStorage.removeItem(key));
     }
 
     updateStats(scoreL: number, scoreT: number, tempsL:number, tempsT:number, ennemisTues: number) {

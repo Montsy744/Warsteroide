@@ -20,10 +20,24 @@ export default class AccueilView extends View {
 
 	show() {
 		super.show();
+		this.nettoyerDonneesPartie();
 	}
 
 	hide() {
 		super.hide();
+	}
+
+	private nettoyerDonneesPartie() {
+		const clesASupprimer = [
+			'scoreLocal', 
+			'scoreFinal', 
+			'tempsSurvecuLocal', 
+			'tempsTotal', 
+			'ennemisTues'
+		];
+		
+		clesASupprimer.forEach(cle => localStorage.removeItem(cle));
+		console.log("Données de la partie précédente nettoyées.");
 	}
 
 	handleSubmit(e: Event, socket: Socket) {

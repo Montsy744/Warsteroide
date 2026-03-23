@@ -54,14 +54,6 @@ export default class Partie {
           console.log(this.gameState.players);
         const localPlayer = this.gameState.players.find(p => p.id === this.view.mySocketId);
         
-        // Logique de survie individuelle (pour le score)
-        if (localPlayer && localPlayer.vie <= 0) {
-          const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
-          if(!localStorage.getItem('tempsSurvecuLocal')){
-            localStorage.setItem('tempsSurvecuLocal', tempsSurvecu.toString());
-          }
-        }
-
 
         // Dessiner les ennemis
         for (const ennemi of this.gameState.ennemis) {
