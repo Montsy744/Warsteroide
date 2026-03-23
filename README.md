@@ -36,9 +36,7 @@ d'arcade rétro.
 
 La page d'accueil permet au joueur : 
 - de **choisir un pseudo** 
-- de **sélectionner une difficulté** 
-- de **rejoindre une partie existante** 
-- ou **de démarrer une nouvelle partie**
+- de **sélectionner un personnage**
 
 ---
 ## Gameplay
@@ -65,7 +63,10 @@ Les ennemis apparaissent progressivement et deviennent plus difficiles:
 ### Bonus
 
 Différents bonus peuvent apparaître : 
-- ❤️ vie supplémentaire
+- vie supplémentaire
+- Invinssibilité provisoire
+- boost de +300 au score
+- tir double
 
 ---
 
@@ -86,10 +87,10 @@ Un bouton permet de **recommencer une partie**.
 
 Un classement affiche les **10 meilleurs scores**.
 
-  Pseudo    Score   Date
+  Pseudo    Score   énnemis tuer
   --------- ------- ------------
-  Player1   1200    2026-03-10
-  Player2   950     2026-03-09
+  Player1   1200    50
+  Player2   950     42
 
 
 ---
@@ -249,7 +250,7 @@ Objectif :
 
 Calcul du score :
 
-    Score = ennemis détruits × gains de chaque énemie + temps de survie
+    Score = ennemis détruits × gains de chaque énemie
 
 ---
 
