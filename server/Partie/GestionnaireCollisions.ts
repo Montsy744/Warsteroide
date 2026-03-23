@@ -56,6 +56,7 @@ export default class GestionnaireCollisions {
 
 		joueurs.forEach(joueur => {
 			if (joueur.is_invincible) return;
+			if (joueur.vie <= 0) return;
 			ennemis = ennemis.filter(ennemi => {
 				const collision =
 					joueur.pos_x - JOUEUR_SIZE / 2 < ennemi.pos_x + ENNEMI_SIZE &&
