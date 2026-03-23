@@ -88,12 +88,13 @@ export default class GameView extends View {
 			this.mySocketId = this.socket.id || '';
 		});
 
-		this.socket.on('gameOver', (data: { scoreTotal: number, tempsTotal: number }) => {
+		this.socket.on('gameOver', (data: { scoreTotal: number, tempsTotal: number, ennemisTuesTotal:number }) => {
 			console.log("Reçu GameOver du serveur", data);
 
 			// On stocke les stats globales envoyées par le serveur
 			localStorage.setItem('scoreTotal', data.scoreTotal.toString());
 			localStorage.setItem('tempsTotal', data.tempsTotal.toString());
+			localStorage.setItem('ennemisTuesTotal', data.ennemisTuesTotal.toString());
 
 			this.partie.stop();
 			Router.navigate('/rejouer');

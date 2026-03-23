@@ -232,11 +232,13 @@ export default class PartieServeur {
 		console.log(`Fin de partie pour la room ${this.roomId}`);
 		
 		const scoreTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.score, 0);
+		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.ennemisTues, 0);
 		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
 
 		this.io.to(this.roomId).emit('gameOver', {
 			scoreTotal: scoreTotal,
-			tempsTotal: tempsSurvecu
+			tempsTotal: tempsSurvecu,
+			ennemisTuesTotal: ennemisTuesTotal
 		});
 
 		this.stop();
