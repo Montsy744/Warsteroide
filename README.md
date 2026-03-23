@@ -271,6 +271,16 @@ Flux simplifié :
 
 # Difficultés rencontrées
 
+Le développement de **Warsteroïds** a présenté plusieurs défis techniques et organisationnels, typiques d'un premier projet multijoueur en temps réel :
+
+1. **Migration client-serveur**  
+   La plus grosse difficulté a été de passer d'un jeu solo jouable coder sans architecture client-server à un jeu multijoueurs qui demandait une architecture client-server. Le problème étant de divisé le code éxistant entre ce qui allait dans /client, celui allant dans /server et dans /common.
+
+2. **Adaptation responsive et tailles d'écran différentes**  
+   Le canvas n'était pas responsive au départ: sur petit écran, le jeu devenait injouable (éléments trop petits ou hors champ).
+
+Malgré ces obstacles, ces difficultés nous ont énormément appris sur le développement temps réel et l'importance d'une architecture client-serveur solide dès le début.
+
 ---
 
 # Améliorations possibles

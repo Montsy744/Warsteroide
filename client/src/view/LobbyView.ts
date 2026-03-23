@@ -149,7 +149,6 @@ export default class LobbyView extends View {
 				if(lobby.joueurs < lobby.maxJoueurs) {
 					this.joinLobby(lobby.id);
 				}
-				
 			});
 
 			this.tableBody.appendChild(row);
