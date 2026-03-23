@@ -32,22 +32,45 @@ export default class RejouerView extends View {
         
     }
 
-    updateStats(scorej: number, temps: number, ennemisTues: number) {
-        const scoreHTML = this.element.querySelector('#final-score');
-        const timeHtml = this.element.querySelector('#final-time');
-        const ennemisTuesHtml = this.element.querySelector('#final-enemies');
+    updateStats(scoreL: number, scoreT: number, tempsL:number, tempsT:number, ennemisTues: number) {
+        // Récupération QuerySelector
+        const scoreLocalHTML = this.element.querySelector('#final-score');
+        const scoreTotalHTML = this.element.querySelector('#total-score');
 
-        if (ennemisTuesHtml) ennemisTuesHtml.textContent = ennemisTues.toString();
-        if (scoreHTML) scoreHTML.textContent = scorej.toString();
-        if (timeHtml) timeHtml.textContent = temps.toString();
+        const timeLocalHTML = this.element.querySelector('#final-time');
+        const timeTotalHTML = this.element.querySelector('#total-time');
+
+        const ennemisTuesLocalHTML = this.element.querySelector('#final-enemies');
+        
+        // Attribution des valeurs
+        if (scoreLocalHTML) scoreLocalHTML.textContent = scoreL.toString();
+        if (scoreTotalHTML) scoreTotalHTML.textContent = scoreT.toString();
+
+        if (timeLocalHTML) timeLocalHTML.textContent = tempsL.toString();
+        if (timeTotalHTML) timeTotalHTML.textContent = tempsT.toString();
+
+        if (ennemisTuesLocalHTML) ennemisTuesLocalHTML.textContent = ennemisTues.toString();
+        
+        
     }
 
     show(){
         super.show();
+        const scoreLocal = localStorage.getItem('scoreLocal') || "0";
+        const scoreTotal = localStorage.getItem('scoreFinal') || "0";
+
+        const tempsLocal = localStorage.getItem('tempsSurvecuLocal') || "0";
+        const tempsTotal = localStorage.getItem('tempsTotal') || "0";
+
         const ennemisTues = localStorage.getItem('ennemisTues') || "0";
-        const temps = localStorage.getItem('tempsSurvecu') || "0";
-        const score = localStorage.getItem('scoreFinal') || "0";
-        this.updateStats(parseInt(score), parseInt(temps), parseInt(ennemisTues));
+        
+        
+        
+        this.updateStats(parseInt(scoreLocal),
+                        parseInt(scoreTotal),
+                        parseInt(tempsLocal),
+                        parseInt(tempsTotal),
+                        parseInt(ennemisTues));
     }
     hide(){
         super.hide();

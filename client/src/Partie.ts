@@ -1,6 +1,5 @@
 import type GameView from './view/GameView';
 import type { GameState } from '../../common/GameState';
-import Router from './Router/Router';
 
 export default class Partie {
   view: GameView;
@@ -54,26 +53,15 @@ export default class Partie {
         if (this.gameState) {
           console.log(this.gameState.players);
         const localPlayer = this.gameState.players.find(p => p.id === this.view.mySocketId);
-        const toutLeMondeEstMort = this.gameState.players.every(p => p.vie <= 0);
         
         // Logique de survie individuelle (pour le score)
         if (localPlayer && localPlayer.vie <= 0) {
           const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
-          if(!localStorage.getItem('tempsSurvecu')){
-            localStorage.setItem('tempsSurvecu', tempsSurvecu.toString());
+          if(!localStorage.getItem('tempsSurvecuLocal')){
+            localStorage.setItem('tempsSurvecuLocal', tempsSurvecu.toString());
           }
         }
 
-        // Fin de partie uniquement quand TOUT LE MONDE EST MORT
-        if (toutLeMondeEstMort && this.gameState.players.length > 0) {
-            if (localPlayer) {
-                localStorage.setItem('scoreFinal', localPlayer.score.toString());
-            }
-            
-            this.stop(); 
-            Router.navigate('/rejouer');
-            return; 
-        }
 
         // Dessiner les ennemis
         for (const ennemi of this.gameState.ennemis) {
