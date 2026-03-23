@@ -146,7 +146,10 @@ export default class LobbyView extends View {
             `;
 
 			row.querySelector('.join-btn')?.addEventListener('click', () => {
-				this.joinLobby(lobby.id);
+				if(lobby.joueurs < lobby.maxJoueurs) {
+					this.joinLobby(lobby.id);
+				}
+				
 			});
 
 			this.tableBody.appendChild(row);
