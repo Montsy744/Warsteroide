@@ -27,6 +27,32 @@ io.on('connection', socket => {
 		socket.emit('listBestJoueur', getBestJoueur());
 	});
 
+	socket.on('getScoreLocal', () => {
+		console.log(`--- Appel getScoreLocal ---`);
+		const joueur = joueurs.find(j => j.id === socket.id);
+
+		if (joueur) {
+			socket.emit('scoreLocal', {
+				score: joueur.score,
+				ennemisTues: joueur.ennemisTues,
+			});
+		} else {
+			console.log(`--- Erreur appel getScoreLocal (pas de joueur) ---`);
+		}
+	});
+
+	socket.on('clearLocalStats', () => {
+		console.log(`--- Appel clearLocalStats ---`);
+		const joueur = joueurs.find(j => j.id === socket.id);
+
+		if(joueur) {
+			joueur.score = 0;
+			joueur.ennemisTues = 0;
+		} else {
+			console.log(`--- Erreur appel clearLocalStats (pas de joueur) ---`);
+		}
+	});
+
 	// --- LOGIQUE DES LOBBY ---
 	socket.on('getLobbies', () => {
 		console.log(`--- Appel getLobbies ---`);

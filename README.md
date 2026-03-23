@@ -36,9 +36,7 @@ d'arcade rétro.
 
 La page d'accueil permet au joueur : 
 - de **choisir un pseudo** 
-- de **sélectionner une difficulté** 
-- de **rejoindre une partie existante** 
-- ou **de démarrer une nouvelle partie**
+- de **sélectionner un personnage**
 
 ---
 ## Gameplay
@@ -65,7 +63,10 @@ Les ennemis apparaissent progressivement et deviennent plus difficiles:
 ### Bonus
 
 Différents bonus peuvent apparaître : 
-- ❤️ vie supplémentaire
+- vie supplémentaire
+- Invinssibilité provisoire
+- boost de +300 au score
+- tir double
 
 ---
 
@@ -86,10 +87,10 @@ Un bouton permet de **recommencer une partie**.
 
 Un classement affiche les **10 meilleurs scores**.
 
-  Pseudo    Score   Date
+  Pseudo    Score   énnemis tuer
   --------- ------- ------------
-  Player1   1200    2026-03-10
-  Player2   950     2026-03-09
+  Player1   1200    50
+  Player2   950     42
 
 
 ---
@@ -249,7 +250,7 @@ Objectif :
 
 Calcul du score :
 
-    Score = ennemis détruits × gains de chaque énemie + temps de survie
+    Score = ennemis détruits × gains de chaque énemie
 
 ---
 
@@ -270,6 +271,16 @@ Flux simplifié :
 ---
 
 # Difficultés rencontrées
+
+Le développement de **Warsteroïds** a présenté plusieurs défis techniques et organisationnels, typiques d'un premier projet multijoueur en temps réel :
+
+1. **Migration client-serveur**  
+   La plus grosse difficulté a été de passer d'un jeu solo jouable coder sans architecture client-server à un jeu multijoueurs qui demandait une architecture client-server. Le problème étant de divisé le code éxistant entre ce qui allait dans /client, celui allant dans /server et dans /common.
+
+2. **Adaptation responsive et tailles d'écran différentes**  
+   Le canvas n'était pas responsive au départ: sur petit écran, le jeu devenait injouable (éléments trop petits ou hors champ).
+
+Malgré ces obstacles, ces difficultés nous ont énormément appris sur le développement temps réel et l'importance d'une architecture client-serveur solide dès le début.
 
 ---
 

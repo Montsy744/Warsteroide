@@ -20,10 +20,25 @@ export default class AccueilView extends View {
 
 	show() {
 		super.show();
+		this.nettoyerDonneesPartie();
 	}
 
 	hide() {
 		super.hide();
+	}
+
+	private nettoyerDonneesPartie() {
+		const clesASupprimer = [
+			'scoreLocal', 
+			'scoreFinal',
+			'scoreTotal',
+			'tempsSurvecuLocal', 
+			'tempsTotal', 
+			'ennemisTues'
+		];
+		
+		clesASupprimer.forEach(cle => localStorage.removeItem(cle));
+		console.log("Données de la partie précédente nettoyées.");
 	}
 
 	handleSubmit(e: Event, socket: Socket) {
@@ -51,24 +66,19 @@ export default class AccueilView extends View {
 			return;
 		}
 
-		let image_path = ''; // obsolète ?
 		let image = '';
 
 		switch (perso) {
 			case 'perso1': // Tinoratops
-				image_path = '/assets/perso1.png';
 				image = 'perso1';
 				break;
 			case 'perso2': // Evaraptor
-				image_path = '/assets/perso2.png';
 				image = 'perso2';
 				break;
 			case 'perso3': // Hugosaure
-				image_path = '/assets/perso3.png';
 				image = 'perso3';
 				break;
 			case 'perso4': // Neofritschus
-				image_path = '/assets/perso4.png';
 				image = 'perso4';
 				break;
 		}
