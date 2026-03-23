@@ -7,6 +7,7 @@ import View from './View';
 import { Socket } from 'socket.io-client';
 import type Impact from '../../../common/entite/Impact.ts';
 import { imgExploTab } from '../../constant/index.ts'
+import Router from '../Router/Router.ts';
 
 export default class GameView extends View {
 	partie: Partie;
@@ -72,14 +73,31 @@ export default class GameView extends View {
 			this.partie.applyState(state);
 			const moi = state.players.find(p => p.id === this.mySocketId);
 			if (moi) {
-				localStorage.setItem('scoreFinal', moi.score.toString());
+				localStorage.setItem('ScoreLocal', moi.score.toString());
 				localStorage.setItem('ennemisTues', moi.ennemisTues.toString());
+
+				if (moi.vie <= 0 && !localStorage.getItem('tempsSurvecuLocal')) {
+					const tempsVivant = Math.floor(state.tick / 60);
+					localStorage.setItem('tempsSurvecuLocal', tempsVivant.toString());
+				}
 			}
 		});
 
 		this.socket.on('connect', () => {
 			// a la connection a la socket en enregistre l'id uniq pour retrouver le joueur local (pour le multi)
 			this.mySocketId = this.socket.id || '';
+		});
+
+		this.socket.on('gameOver', (data: { scoreTotal: number, tempsTotal: number, ennemisTuesTotal:number }) => {
+			console.log("Reçu GameOver du serveur", data);
+
+			// On stocke les stats globales envoyées par le serveur
+			localStorage.setItem('scoreTotal', data.scoreTotal.toString());
+			localStorage.setItem('tempsTotal', data.tempsTotal.toString());
+			localStorage.setItem('ennemisTuesTotal', data.ennemisTuesTotal.toString());
+
+			this.partie.stop();
+			Router.navigate('/rejouer');
 		});
 
 		window.addEventListener('keydown', e => {
@@ -206,7 +224,7 @@ export default class GameView extends View {
 
   reset() {
     this.partie.stop(); 
-	this.partie = new Partie(this);
+	this.partie.resetState();
     this.space.setSpeed(0);
 
     if (this.mySocketId && this.currentRoomId) {

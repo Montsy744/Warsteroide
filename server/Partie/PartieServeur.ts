@@ -86,9 +86,8 @@ export default class PartieServeur {
 	}
 
 	start() {
-		this.reset();
-		this.stop();
 		if (this.running) return;
+		this.reset();
 		this.running = true;
 		this.intervalId = setInterval(() => this.update(), TICK_MS);
 		console.log('Boucle de jeu démarrée');
@@ -114,8 +113,18 @@ export default class PartieServeur {
 		const now = Date.now();
 		this.tick++;
 
+		// S'il y a une partie en cours et que tous les joueurs sont morts
+		const joueursEnVie = Array.from(this.joueurs.values()).filter(j => j.vie > 0);
+		if (this.joueurs.size > 0 && joueursEnVie.length === 0 && this.running) {
+			console.log("Joueurs : "+this.joueurs.size+" , En Vie : "+joueursEnVie.length+" , Running : "+this.running);
+			this.terminerPartie();
+			return; 
+		}
+
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
+			if (joueur.vie <= 0) return;
+			
 			const touches = this.inputs.get(socketId) ?? {};
 			let mouvement = false;
 			if (touches['z'] || touches['arrowup']) {
@@ -245,6 +254,22 @@ export default class PartieServeur {
 		this.io.to(this.roomId).emit('gameState', gameState);
 	}
 
+	private terminerPartie() {
+		console.log(`Fin de partie pour la room ${this.roomId}`);
+		
+		const scoreTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.score, 0);
+		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.ennemisTues, 0);
+		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
+
+		this.io.to(this.roomId).emit('gameOver', {
+			scoreTotal: scoreTotal,
+			tempsTotal: tempsSurvecu,
+			ennemisTuesTotal: ennemisTuesTotal
+		});
+
+		this.stop();
+	}
+
 	public reset() {
 		console.log(`--- RESET de la partie ${this.roomId} ---`);
 		if (this.intervalId) {
@@ -262,7 +287,7 @@ export default class PartieServeur {
 			joueur.score = 0;
 			joueur.pos_x = 200;
 			
-			joueur.pos_y = CANVAS_HEIGHT / 2;
+			joueur.pos_y = this.canvas_height / 2;
 			this.lastShots.set(socketId, 0);
 			this.inputs.set(socketId, {});
 		});

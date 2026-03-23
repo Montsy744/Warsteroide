@@ -13,10 +13,7 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.rejouer')?.addEventListener('click', e => {
                 e.preventDefault();
-
-                localStorage.removeItem('scoreFinal');
-                localStorage.removeItem('tempsSurvecu');
-                localStorage.removeItem('ennemisTues');
+                this.clearLocalStats();
                 this.gameView.reset();
 
                 Router.navigate('/choixJeu');
@@ -25,6 +22,7 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.accueil')?.addEventListener('click', e => {
                 e.preventDefault();
+                this.clearLocalStats();
                 this.gameView.reset();
                 Router.navigate('/');
             });
@@ -32,24 +30,64 @@ export default class RejouerView extends View {
         
     }
 
-    updateStats(scorej: number, temps: number, ennemisTues: number) {
-        const scoreHTML = this.element.querySelector('#final-score');
-        const timeHtml = this.element.querySelector('#final-time');
-        const ennemisTuesHtml = this.element.querySelector('#final-enemies');
+    private clearLocalStats() {
+        const stats = [
+            'scoreTotal', 
+            'tempsSurvecuLocal', 
+            'tempsTotal'
+        ];
+        stats.forEach(key => localStorage.removeItem(key));
 
-        if (ennemisTuesHtml) ennemisTuesHtml.textContent = ennemisTues.toString();
-        if (scoreHTML) scoreHTML.textContent = scorej.toString();
-        if (timeHtml) timeHtml.textContent = temps.toString();
+        this.socket.emit('clearLocalStats');
+    }
+
+    updateStats(scoreL: number, scoreT: number, tempsL: number, tempsT: number, ennemisTues: number, ennemisTuesTotal: number) {
+        // Récupération QuerySelector
+        const scoreLocalHTML = this.element.querySelector('#final-score');
+        const scoreTotalHTML = this.element.querySelector('#total-score');
+
+        const timeLocalHTML = this.element.querySelector('#final-time');
+        const timeTotalHTML = this.element.querySelector('#total-time');
+
+        const ennemisTuesLocalHTML = this.element.querySelector('#final-enemies');
+        const ennemisTuesTotalHTML = this.element.querySelector('#total-enemies');
+        
+        // Attribution des valeurs
+        if (scoreLocalHTML) scoreLocalHTML.textContent = scoreL.toString() + ` (${Math.round(scoreL/scoreT * 100)}%)`;
+        if (scoreTotalHTML) scoreTotalHTML.textContent = scoreT.toString();
+
+        if (timeLocalHTML) timeLocalHTML.textContent = tempsL.toString()  + `s (${Math.round(tempsL/tempsT * 100)}%)`;
+        if (timeTotalHTML) timeTotalHTML.textContent = tempsT.toString();
+
+        if (ennemisTuesLocalHTML) ennemisTuesLocalHTML.textContent = ennemisTues.toString() + ` (${Math.round(ennemisTues/ennemisTuesTotal * 100)}%)`;
+        if (ennemisTuesTotalHTML) ennemisTuesTotalHTML.textContent = ennemisTuesTotal.toString();
+        
+        
     }
 
     show(){
         super.show();
-        const ennemisTues = localStorage.getItem('ennemisTues') || "0";
-        const temps = localStorage.getItem('tempsSurvecu') || "0";
-        const score = localStorage.getItem('scoreFinal') || "0";
-        this.updateStats(parseInt(score), parseInt(temps), parseInt(ennemisTues));
+
+        this.socket.on('scoreLocal', (data: { score: number, ennemisTues: number }) => {
+            const scoreTotal = localStorage.getItem('scoreTotal') || "0";
+            const tempsLocal = localStorage.getItem('tempsSurvecuLocal') || "0";
+            const tempsTotal = localStorage.getItem('tempsTotal') || "0";
+            const ennemisTuesTotal = localStorage.getItem('ennemisTuesTotal') ||"0";
+
+            this.updateStats(
+                data.score,
+                parseInt(scoreTotal),
+                parseInt(tempsLocal),
+                parseInt(tempsTotal),
+                data.ennemisTues,
+                parseInt(ennemisTuesTotal)
+            );
+        });
+
+        this.socket.emit('getScoreLocal');
     }
     hide(){
         super.hide();
+        this.socket.off('scoreLocal');
     }
 }

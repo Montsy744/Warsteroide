@@ -1,6 +1,5 @@
 import type GameView from './view/GameView';
 import type { GameState } from '../../common/GameState';
-import Router from './Router/Router';
 
 export default class Partie {
   view: GameView;
@@ -17,11 +16,19 @@ export default class Partie {
     this.gameState.players.length>0 ? console.log(this.gameState.players[0].nom) : console.log("Aucun joueur");
   }
 
+  resetState() {
+    this.gameState = null;
+    this.isRunning = false;
+  }
+
   play() {
     console.log("Démarrage de la boucle play()");
     if (this.isRunning) {
       return;
     }
+
+    localStorage.removeItem('tempsSurvecu');
+    localStorage.removeItem('scoreFinal');
 
     this.gameState = null;
     this.isRunning = true;
@@ -44,16 +51,10 @@ export default class Partie {
         
 
         if (this.gameState) {
-        const local = this.gameState.players.find(
-          p => p.id === this.view.mySocketId
-        );
-        if (local && local.vie <= 0) {
-          const tempsSurvecu = Math.floor(this.gameState!.tick / 60);
-          localStorage.setItem('tempsSurvecu', tempsSurvecu.toString());
-          this.stop();
-          Router.navigate('/rejouer');
-          return;
-        }
+          console.log(this.gameState.players);
+        const localPlayer = this.gameState.players.find(p => p.id === this.view.mySocketId);
+        
+
         // Dessiner les ennemis
         for (const ennemi of this.gameState.ennemis) {
           const img = this.view.getEnnemiImage(ennemi.type);
@@ -71,7 +72,7 @@ export default class Partie {
 
         // Dessiner tous les joueurs
         for (const player of this.gameState.players) {
-          this.view.dessinerJoueur(player);
+          if (player.vie > 0) this.view.dessinerJoueur(player);
         }
         
          // Dessiner les bonus
@@ -84,8 +85,8 @@ export default class Partie {
           this.view.dessinerExplosion(impact);
         }
 
-        if (local) {
-          this.view.updateUI(local);
+        if (localPlayer) {
+          this.view.updateUI(localPlayer);
         }
       }
 
