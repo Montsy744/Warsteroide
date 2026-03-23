@@ -29,12 +29,15 @@ io.on('connection', socket => {
 
 	// --- LOGIQUE DES LOBBY ---
 	socket.on('getLobbies', () => {
+		console.log(`--- Appel getLobbies ---`);
 		socket.emit('listLobbies', lobbyManager.getLobbiesList());
 	});
 
 	socket.on(
 		'createGame',
 		({ nom, maxJoueur, difficulte, canvas_width, canvas_height }) => {
+			console.log(`--- Appel createGame ---`);
+
 			const roomId = lobbyManager.créerPartie(
 				nom,
 				maxJoueur,
@@ -62,6 +65,8 @@ io.on('connection', socket => {
 
 	// // --- LOGIQUE EN JEU ---
 	socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {
+		console.log(`--- Appel newPlayer ---`);
+
 		const partie = lobbyManager.getPartie(roomId);
         if (partie) {
             const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
@@ -72,6 +77,8 @@ io.on('connection', socket => {
 	socket.on(
 		'basePlayer',
 		(a: { nom: string; img: string; vie: number; vitesse: number }) => {
+			console.log(`--- Appel basePlayer ---`);
+
 			joueurs.push(new Joueur(socket.id, a.nom, a.img, a.vie, a.vitesse));
 		}
 	);
@@ -107,6 +114,8 @@ io.on('connection', socket => {
 	});
 
 	socket.on('leaveGame', ({ roomId }) => {
+		console.log(`--- Appel leaveGame ---`);
+
 		const partie = lobbyManager.getPartie(roomId); 
 		if (partie) {
 			partie.removeJoueur(socket.id);
@@ -114,6 +123,7 @@ io.on('connection', socket => {
 	});
 
 	socket.on('resetGame', ({ roomId }) => {
+		console.log(`--- Appel resetGame ---`);
 		const partie = lobbyManager.getPartie(roomId);
 		if (partie) partie.reset();
 	});

@@ -181,16 +181,6 @@ export default class GameView extends View {
 		}, 50);
 
 		const diff = localStorage.getItem('difficulte') || 'facile';
-		const nom = localStorage.getItem('pseudo') || 'Anonyme';
-		const img = localStorage.getItem('imagePerso') || 'perso1';
-
-		this.socket.emit('newPlayer', {
-			nom,
-			img,
-			vie: 3,
-			vitesse: 5,
-			roomId: this.currentRoomId,
-		});
 
 		this.socket.emit('startGame', {
 			difficulte: diff,
