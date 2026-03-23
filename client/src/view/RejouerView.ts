@@ -13,7 +13,7 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.rejouer')?.addEventListener('click', e => {
                 e.preventDefault();
-                this.clearAllStats();
+                this.clearLocalStats();
                 this.gameView.reset();
 
                 Router.navigate('/choixJeu');
@@ -22,7 +22,7 @@ export default class RejouerView extends View {
         this.element
             .querySelector('.accueil')?.addEventListener('click', e => {
                 e.preventDefault();
-                this.clearAllStats();
+                this.clearLocalStats();
                 this.gameView.reset();
                 Router.navigate('/');
             });
@@ -30,15 +30,15 @@ export default class RejouerView extends View {
         
     }
 
-    private clearAllStats() {
+    private clearLocalStats() {
         const stats = [
-            'scoreLocal', 
-            'scoreFinal', 
+            'scoreTotal', 
             'tempsSurvecuLocal', 
-            'tempsTotal', 
-            'ennemisTues'
+            'tempsTotal'
         ];
         stats.forEach(key => localStorage.removeItem(key));
+
+        this.socket.emit('clearLocalStats');
     }
 
     updateStats(scoreL: number, scoreT: number, tempsL:number, tempsT:number, ennemisTues: number) {
@@ -52,10 +52,10 @@ export default class RejouerView extends View {
         const ennemisTuesLocalHTML = this.element.querySelector('#final-enemies');
         
         // Attribution des valeurs
-        if (scoreLocalHTML) scoreLocalHTML.textContent = scoreL.toString();
+        if (scoreLocalHTML) scoreLocalHTML.textContent = scoreL.toString() + ` (${Math.round(scoreL/scoreT * 100)}%)`;
         if (scoreTotalHTML) scoreTotalHTML.textContent = scoreT.toString();
 
-        if (timeLocalHTML) timeLocalHTML.textContent = tempsL.toString();
+        if (timeLocalHTML) timeLocalHTML.textContent = tempsL.toString()  + ` (${Math.round(tempsL/tempsT * 100)}%)`;
         if (timeTotalHTML) timeTotalHTML.textContent = tempsT.toString();
 
         if (ennemisTuesLocalHTML) ennemisTuesLocalHTML.textContent = ennemisTues.toString();
@@ -65,23 +65,25 @@ export default class RejouerView extends View {
 
     show(){
         super.show();
-        const scoreLocal = localStorage.getItem('scoreLocal') || "0";
-        const scoreTotal = localStorage.getItem('scoreFinal') || "0";
 
-        const tempsLocal = localStorage.getItem('tempsSurvecuLocal') || "0";
-        const tempsTotal = localStorage.getItem('tempsTotal') || "0";
+        this.socket.on('scoreLocal', (data: { score: number, ennemisTues: number }) => {
+            const scoreTotal = localStorage.getItem('scoreTotal') || "0";
+            const tempsLocal = localStorage.getItem('tempsSurvecuLocal') || "0";
+            const tempsTotal = localStorage.getItem('tempsTotal') || "0";
 
-        const ennemisTues = localStorage.getItem('ennemisTues') || "0";
-        
-        
-        
-        this.updateStats(parseInt(scoreLocal),
-                        parseInt(scoreTotal),
-                        parseInt(tempsLocal),
-                        parseInt(tempsTotal),
-                        parseInt(ennemisTues));
+            this.updateStats(
+                data.score,
+                parseInt(scoreTotal),
+                parseInt(tempsLocal),
+                parseInt(tempsTotal),
+                data.ennemisTues
+            );
+        });
+
+        this.socket.emit('getScoreLocal');
     }
     hide(){
         super.hide();
+        this.socket.off('scoreLocal');
     }
 }
