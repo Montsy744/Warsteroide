@@ -83,6 +83,8 @@ export default class PartieServeur {
 	}
 
 	start() {
+		this.reset();
+		this.stop;
 		if (this.running) return;
 		this.running = true;
 		this.intervalId = setInterval(() => this.update(), TICK_MS);
@@ -231,5 +233,14 @@ export default class PartieServeur {
 		this.spawnManager.setEnnemis([]); 
 		this.spawnManager.setBonus([]);  
 		this.tick = 0;
+		this.joueurs.forEach((joueur, socketId) => {
+			joueur.vie = 3; 
+			joueur.score = 0;
+			joueur.pos_x = 200;
+			
+			joueur.pos_y = CANVAS_HEIGHT / 2;
+			this.lastShots.set(socketId, 0);
+			this.inputs.set(socketId, {});
+		});
 	}
 }
