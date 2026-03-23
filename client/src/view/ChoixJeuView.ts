@@ -16,6 +16,7 @@ export default class ChoixJeuView extends View {
             .querySelector('.history')?.addEventListener('click', e => {
                 e.preventDefault();
                 /*code pour lancer le mode history*/
+                Router.navigate('/choixMission');
             });
 	}
 

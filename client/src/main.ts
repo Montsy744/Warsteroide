@@ -9,6 +9,7 @@ import { CreditView } from './view/CreditView';
 import LobbyView from './view/LobbyView';
 import RejouerView from './view/RejouerView';
 import ClassementView from './view/ClassementView';
+import ChoixMission from './view/histoire/ChoixMission';
 
 
 const socket = io(window.location.hostname + ':8080');
@@ -24,6 +25,7 @@ const creditVue = new CreditView(document.querySelector('#Credit')!);
 const lobbyVue = new LobbyView(document.querySelector('#Lobby')!, socket, gameVue);
 const rejouerView = new RejouerView(document.querySelector('#Rejouer')!, socket, gameVue);
 const classementView = new ClassementView(document.querySelector('#classement')!, socket);
+const choixMission = new ChoixMission(document.querySelector('#choixMission')!)
 
 Router.routes = [
 	{ path: '/', view: AccueilVue },
@@ -32,7 +34,8 @@ Router.routes = [
 	{ path: '/credits', view: creditVue },
 	{ path: '/lobby', view: lobbyVue},
 	{ path : '/rejouer', view : rejouerView},
-	{ path : '/classement', view: classementView}
+	{ path : '/classement', view: classementView},
+	{path: '/choixMission', view: choixMission}
 ];
 Router.navigate('/');
 
