@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
+import { MISSIONS, type MissionConfig } from '../common/histoire/MissionConfig.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
 
 dotenv.config();
@@ -88,6 +89,12 @@ io.on('connection', socket => {
 			console.log(`Joueur ${socket.id} a rejoint le lobby ${roomId}`);
 		}
 	});
+
+	// --- Logique des missions ---
+
+	socket.on('creatMission', ({ number, canvas_width, canvas_height }) => {
+		const mission : MissionConfig = MISSIONS[number - 1];
+	})
 
 	// // --- LOGIQUE EN JEU ---
 	socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {

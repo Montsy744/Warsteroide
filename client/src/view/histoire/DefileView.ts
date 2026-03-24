@@ -2,11 +2,9 @@ import Router from '../../Router/Router';
 import View from '../View';
 
 export default class DefileView extends View {
-	nextView: string;
 
-	constructor(element: HTMLElement, path: string) {
+	constructor(element: HTMLElement) {
 		super(element);
-		this.nextView = path;
 	}
 	show(): void {
 		super.show();
@@ -15,7 +13,7 @@ export default class DefileView extends View {
 		) as HTMLElement;
 
 		scrollText.addEventListener('animationend', () => {
-			Router.navigate(this.nextView);
+			Router.navigate('/mission');
 		});
 	}
 	hide(): void {

@@ -1,0 +1,105 @@
+import type { Socket } from 'socket.io-client';
+import { BonusImageMap } from '../../../../common/entite/BonusType';
+import { EnnemiImageMap } from '../../../../common/entite/EnnemiType';
+import { imgExploTab } from '../../../constant';
+import Partie from '../../Partie';
+import View from '../View';
+import type { BonusState, PlayerState } from '../../../../common/GameState';
+import type Impact from '../../../../common/entite/Impact';
+
+export default class MissionView extends View {
+	mission: Partie;
+	canvas: HTMLCanvasElement;
+	ctx: CanvasRenderingContext2D;
+	socket: Socket;
+	mySocketId: string = '';
+
+	private ennemiImages: Map<string, HTMLImageElement> = new Map();
+	private bonusImages: Map<string, HTMLImageElement> = new Map();
+	private ExplosionImg: Map<number, HTMLImageElement> = new Map();
+	private joueurImages: Map<string, HTMLImageElement> = new Map();
+
+	constructor(element: HTMLElement, socket: Socket) {
+		super(element);
+		this.socket = socket;
+		this.mission = new Partie(this);
+		this.canvas = this.element.querySelector(
+			'#gameHistoire'
+		) as HTMLCanvasElement;
+		this.ctx = this.canvas.getContext('2d')!;
+		this.canvas.width = window.innerWidth;
+		this.canvas.height = window.innerHeight;
+
+		//Précharger bonus
+		for (const [type, path] of Object.entries(BonusImageMap)) {
+			const img = new Image();
+			img.src = path;
+			this.bonusImages.set(type, img);
+		}
+		// Précharger les images des ennemis
+		for (const [type, path] of Object.entries(EnnemiImageMap)) {
+			const img = new Image();
+			img.src = path;
+			this.ennemiImages.set(type, img);
+		}
+		// precharger les images d'explosion
+		let i = 0;
+		for (const path of imgExploTab) {
+			i++;
+			const img = new Image();
+			img.src = path;
+			this.ExplosionImg.set(i, img);
+		}
+	}
+
+	getEnnemiImage(type: string): HTMLImageElement | undefined {
+		return this.ennemiImages.get(type);
+	}
+
+	dessinerJoueur(player: PlayerState) {
+		const img = this.joueurImages.get(player.image_path);
+		if (img?.complete) {
+			this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
+		}
+		this.ctx.fillStyle = 'white';
+		this.ctx.textAlign = 'center';
+		this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
+	}
+
+	dessinerExplosion(impact: Impact) {
+		const img = this.ExplosionImg.get(impact.step);
+		if (img?.complete) {
+			const scaleX = img.width * 0.3;
+			const scaleY = img.height * 0.3;
+			this.ctx.drawImage(
+				img,
+				impact.x - scaleX / 2,
+				impact.y - scaleY / 2,
+				scaleX,
+				scaleY
+			);
+		}
+	}
+
+	dessinerBonus(bonus: BonusState) {
+		const img = this.bonusImages.get(bonus.type);
+		if (img?.complete) {
+			this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
+		}
+	}
+
+    updateUI(player: PlayerState) {
+		// Barre de vie
+		let html = '';
+		for (let i = 0; i < player.vie; i++)
+			html += `<img src='/assets/heart.png' alt="coeur">`;
+		for (let i = player.vie; i < player.vie_max; i++)
+			html += `<img src='/assets/heartVide.png' alt="coeur vide">`;
+		this.element.querySelector('.life')!.innerHTML = html;
+
+		// Score
+		this.element.querySelector('.score')!.innerHTML =
+			`<h1 class="futur">${player.score}</h1>`;
+	}
+
+}

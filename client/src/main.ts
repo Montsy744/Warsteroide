@@ -11,6 +11,7 @@ import RejouerView from './view/RejouerView';
 import ClassementView from './view/ClassementView';
 import ChoixMission from './view/histoire/ChoixMission';
 import DefileView from './view/histoire/DefileView';
+import MissionView from './view/histoire/MissionView';
 
 const socket = io(window.location.hostname + ':8080');
 
@@ -37,21 +38,13 @@ const classementView = new ClassementView(
 	socket
 );
 const choixMission = new ChoixMission(document.querySelector('#choixMission')!);
-const defileMission1 = new DefileView(
-	document.querySelector('#mission1')!,
-	'/mission1'
-);
-const defileMission2 = new DefileView(
-	document.querySelector('#mission2')!,
-	'/mission2'
-);
-const defileMission3 = new DefileView(
-	document.querySelector('#mission3')!,
-	'/mission3'
-);
-const defileMission4 = new DefileView(
-	document.querySelector('#mission4')!,
-	'/mission4'
+const defileMission1 = new DefileView(document.querySelector('#mission1')!);
+const defileMission2 = new DefileView(document.querySelector('#mission2')!);
+const defileMission3 = new DefileView(document.querySelector('#mission3')!);
+const defileMission4 = new DefileView(document.querySelector('#mission4')!);
+const missionGame = new MissionView(
+	document.querySelector('#vueJeuHistoire')!,
+	socket
 );
 
 Router.routes = [
@@ -67,9 +60,6 @@ Router.routes = [
 	{ path: '/mission2Defil', view: defileMission2 },
 	{ path: '/mission3Defil', view: defileMission3 },
 	{ path: '/mission4Defil', view: defileMission4 },
-	{ path: '/mission1', view: mission1 },
-	{ path: '/mission2', view: mission2 },
-	{ path: '/mission3', view: mission3 },
-	{ path: '/mission4', view: mission4 },
+	{ path: '/mission', view: missionGame },
 ];
-Router.navigate('/');
+Router.navigate('/choixMission');
