@@ -37,7 +37,10 @@ const classementView = new ClassementView(
 	document.querySelector('#classement')!,
 	socket
 );
-const choixMission = new ChoixMission(document.querySelector('#choixMission')!);
+const choixMission = new ChoixMission(
+	document.querySelector('#choixMission')!,
+	socket
+);
 const defileMission1 = new DefileView(document.querySelector('#mission1')!);
 const defileMission2 = new DefileView(document.querySelector('#mission2')!);
 const defileMission3 = new DefileView(document.querySelector('#mission3')!);

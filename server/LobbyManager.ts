@@ -26,7 +26,7 @@ export default class LobbyManager {
     }
 
     // Crée une nouvelle mission et la démarre
-    public créerMission(config: MissionConfig, canvas_width:number, canvas_height:number): string {
+    public créerMission(config: MissionConfig, canvas_width: number, canvas_height: number): string {
         const id = crypto.randomUUID();
         const nouvelleMission = new MissionServeur(this.io, id, config, canvas_width, canvas_height);
         

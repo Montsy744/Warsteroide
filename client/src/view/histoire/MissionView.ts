@@ -13,6 +13,7 @@ export default class MissionView extends View {
 	ctx: CanvasRenderingContext2D;
 	socket: Socket;
 	mySocketId: string = '';
+    currentRoomId: string = '';
 
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
 	private bonusImages: Map<string, HTMLImageElement> = new Map();
@@ -50,6 +51,10 @@ export default class MissionView extends View {
 			img.src = path;
 			this.ExplosionImg.set(i, img);
 		}
+	}
+
+    setRoomId(id: string) {
+		this.currentRoomId = id;
 	}
 
 	getEnnemiImage(type: string): HTMLImageElement | undefined {

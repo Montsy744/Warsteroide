@@ -94,6 +94,13 @@ io.on('connection', socket => {
 
 	socket.on('creatMission', ({ number, canvas_width, canvas_height }) => {
 		const mission : MissionConfig = MISSIONS[number - 1];
+		const roomId = lobbyManager.créerMission(
+			mission,
+			canvas_width,
+			canvas_height
+		);
+
+		socket.emit('missionCreate', roomId);
 	})
 
 	// // --- LOGIQUE EN JEU ---

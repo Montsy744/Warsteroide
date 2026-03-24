@@ -1,15 +1,21 @@
 import { missionInfo } from '../../../constant';
 import Router from '../../Router/Router';
 import View from '../View';
+import type { Socket } from 'socket.io-client';
+import type MissionView from './MissionView';
 
 export default class ChoixMission extends View {
 	missionInfo: { nb: number; path: string; title: string; text: string }[];
 	missionSelect: { nb: number; path: string; title: string; text: string };
 	titre: HTMLElement;
 	text: HTMLElement;
+	socket: Socket;
+	missionView: MissionView;
 
-	constructor(element: HTMLElement) {
+	constructor(element: HTMLElement, socket: Socket, missionView: MissionView) {
 		super(element);
+		this.socket = socket;
+		this.missionView = missionView;
 		this.missionInfo = missionInfo;
 		this.missionSelect = this.missionInfo[0];
 		this.titre = this.element.querySelector('#titreMission')!;
@@ -48,10 +54,27 @@ export default class ChoixMission extends View {
 			this.renderMission(this.missionSelect);
 		});
 
-        this.element.querySelector('#lancerMission')?.addEventListener('click', e => {
-            e.preventDefault();
-            Router.navigate(this.missionSelect.path);
-        })
+		this.element
+			.querySelector('#lancerMission')
+			?.addEventListener('click', e => {
+				e.preventDefault();
+				this.EmitMission(this.missionSelect.nb);
+			});
+
+		this.socket.on('missionCreate', (roomId: string) => {
+			console.log("Succès : Lobby créé sur le serveur avec l'ID :", roomId);
+			this.missionView.setRoomId(roomId);
+			this.socket.emit('joinRoom', roomId);
+			Router.navigate(this.missionSelect.path);
+		});
+	}
+
+	EmitMission(missionSelect: number) {
+		this.socket.emit('creatMission', {
+			number: missionSelect,
+			canvas_width: window.innerWidth,
+			canvas_height: window.innerHeight,
+		});
 	}
 
 	renderMission(missionSelect: { nb: number; title: string; text: string }) {
