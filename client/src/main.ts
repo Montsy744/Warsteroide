@@ -37,10 +37,7 @@ const classementView = new ClassementView(
 	document.querySelector('#classement')!,
 	socket
 );
-const choixMission = new ChoixMission(
-	document.querySelector('#choixMission')!,
-	socket
-);
+
 const defileMission1 = new DefileView(document.querySelector('#mission1')!);
 const defileMission2 = new DefileView(document.querySelector('#mission2')!);
 const defileMission3 = new DefileView(document.querySelector('#mission3')!);
@@ -48,6 +45,11 @@ const defileMission4 = new DefileView(document.querySelector('#mission4')!);
 const missionGame = new MissionView(
 	document.querySelector('#vueJeuHistoire')!,
 	socket
+);
+const choixMission = new ChoixMission(
+	document.querySelector('#choixMission')!,
+	socket,
+	missionGame
 );
 
 Router.routes = [
@@ -65,4 +67,4 @@ Router.routes = [
 	{ path: '/mission4Defil', view: defileMission4 },
 	{ path: '/mission', view: missionGame },
 ];
-Router.navigate('/choixMission');
+Router.navigate('/');

@@ -65,7 +65,7 @@ export default class LobbyManager {
         }
     }
 
-    public getPartie(id: string): PartieServeur | undefined {
+    public getPartie(id: string): PartieServeur | MissionServeur | undefined {
         return this.parties.get(id);
     }
 }

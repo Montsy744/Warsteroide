@@ -1,12 +1,14 @@
-import type { MissionConfig } from '../../common/histoire/MissionConfig';
-import PartieServeur from '../Partie/PartieServeur';
-import { Server as IOServer } from 'socket.io';
+import type { MissionConfig } from '../../common/histoire/MissionConfig.ts';
 
-enum MissionPhase {
-	WAVE = 'WAVE',
-	BOSS = 'BOSS',
-	VICTORY = 'VICTORY',
+import { Server as IOServer } from 'socket.io';
+import PartieServeur from '../Partie/PartieServeur.ts';
+
+const MissionPhase = {
+	WAVE : 'WAVE',
+	BOSS : 'BOSS',
+	VICTORY : 'VICTORY',
 }
+type MissionPhase = typeof MissionPhase[keyof typeof MissionPhase];
 
 export default class MissionServeur extends PartieServeur {
 	private config: MissionConfig;

@@ -16,6 +16,7 @@ const joueurs: Joueur[] = [];
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
+	res.end();
 });
 
 const io = new IOServer(httpServer, { cors: { origin: true } });

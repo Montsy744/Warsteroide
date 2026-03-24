@@ -58,7 +58,11 @@ export default class ChoixMission extends View {
 			.querySelector('#lancerMission')
 			?.addEventListener('click', e => {
 				e.preventDefault();
-				this.EmitMission(this.missionSelect.nb);
+				this.socket.emit('creatMission', {
+					number: this.missionSelect.nb,
+					canvas_width: window.innerWidth,
+					canvas_height: window.innerHeight,
+				});
 			});
 
 		this.socket.on('missionCreate', (roomId: string) => {
@@ -69,13 +73,7 @@ export default class ChoixMission extends View {
 		});
 	}
 
-	EmitMission(missionSelect: number) {
-		this.socket.emit('creatMission', {
-			number: missionSelect,
-			canvas_width: window.innerWidth,
-			canvas_height: window.innerHeight,
-		});
-	}
+
 
 	renderMission(missionSelect: { nb: number; title: string; text: string }) {
 		this.titre.innerHTML = `${missionSelect.title}`;

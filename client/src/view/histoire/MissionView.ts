@@ -4,7 +4,11 @@ import { EnnemiImageMap } from '../../../../common/entite/EnnemiType';
 import { imgExploTab } from '../../../constant';
 import Partie from '../../Partie';
 import View from '../View';
-import type { BonusState, PlayerState } from '../../../../common/GameState';
+import type {
+	BonusState,
+	GameState,
+	PlayerState,
+} from '../../../../common/GameState';
 import type Impact from '../../../../common/entite/Impact';
 
 export default class MissionView extends View {
@@ -13,7 +17,8 @@ export default class MissionView extends View {
 	ctx: CanvasRenderingContext2D;
 	socket: Socket;
 	mySocketId: string = '';
-    currentRoomId: string = '';
+	currentRoomId: string = '';
+	touches: Record<string, boolean> = {};
 
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
 	private bonusImages: Map<string, HTMLImageElement> = new Map();
@@ -51,9 +56,42 @@ export default class MissionView extends View {
 			img.src = path;
 			this.ExplosionImg.set(i, img);
 		}
+
+		this.socket.on('gameState', (state: GameState) => {
+			this.mission.applyState(state);
+			const moi = state.players.find(p => p.id === this.mySocketId);
+			if (moi) {
+				localStorage.setItem('ScoreLocal', moi.score.toString());
+				localStorage.setItem('ennemisTues', moi.ennemisTues.toString());
+
+				if (moi.vie <= 0 && !localStorage.getItem('tempsSurvecuLocal')) {
+					const tempsVivant = Math.floor(state.tick / 60);
+					localStorage.setItem('tempsSurvecuLocal', tempsVivant.toString());
+				}
+			}
+		});
+
+		window.addEventListener('keydown', e => {
+			this.touches[e.key.toLowerCase()] = true;
+		});
+		window.addEventListener('keyup', e => {
+			this.touches[e.key.toLowerCase()] = false;
+		});
+
+		// Envoi des inputs au serveur à ~60fps
+		setInterval(() => {
+			if (this.mySocketId && this.currentRoomId) {
+				this.socket.emit('input', {
+					roomId: this.currentRoomId,
+					touches: this.touches,
+				});
+			}
+		}, 1000 / 60);
+
+		this.lancerJeu();
 	}
 
-    setRoomId(id: string) {
+	setRoomId(id: string) {
 		this.currentRoomId = id;
 	}
 
@@ -93,7 +131,7 @@ export default class MissionView extends View {
 		}
 	}
 
-    updateUI(player: PlayerState) {
+	updateUI(player: PlayerState) {
 		// Barre de vie
 		let html = '';
 		for (let i = 0; i < player.vie; i++)
@@ -107,4 +145,14 @@ export default class MissionView extends View {
 			`<h1 class="futur">${player.score}</h1>`;
 	}
 
+	lancerJeu() {
+		this.socket.emit('resetGame', { roomId: this.currentRoomId });
+		setTimeout(() => {
+			console.log('Lancement effectif de la boucle...');
+			this.mission.play();
+		}, 50);
+		this.socket.emit('startGame', {
+			roomId: this.currentRoomId,
+		});
+	}
 }

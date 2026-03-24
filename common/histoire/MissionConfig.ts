@@ -1,4 +1,4 @@
-import { EnnemiType } from '../entite/EnnemiType';
+import { EnnemiType } from '../entite/EnnemiType.ts';
 
 export interface EnnemiVagueConfig {
 	type: EnnemiType;
