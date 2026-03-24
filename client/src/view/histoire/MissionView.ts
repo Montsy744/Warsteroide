@@ -60,6 +60,14 @@ export default class MissionView extends View {
 			this.mySocketId = this.socket.id || '';
 		});
 
+		//Précharger les images des joueurs
+		for (let i = 1; i <= 5; i++) {
+			const img = new Image();
+			const imgPath = `/assets/perso${i}.png`;
+			img.src = imgPath;
+			this.joueurImages.set(`perso${i}`, img);
+		}
+
 		this.socket.on('gameState', (state: GameState) => {
 			this.mission.applyState(state);
 			const moi = state.players.find(p => p.id === this.mySocketId);
