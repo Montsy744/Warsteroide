@@ -16,25 +16,25 @@ const TICK_MS = 1000 / 60;
 const SHOT_INTERVAL_MS = 500;
 
 export default class PartieServeur {
-	private roomId: string;
-	private nom: string;
-	private maxJoueur: number;
-	private joueurs: Map<string, Joueur> = new Map();
-	private inputs: Map<string, Record<string, boolean>> = new Map();
-	private tirs: TirState[] = [];
-	private spawnManager: SpawnManager;
-	private io: IOServer;
-	private tick: number = 0;
-	private lastShots: Map<string, number> = new Map();
-	private running: boolean = false;
-	private intervalId: NodeJS.Timeout | null = null;
-	private impacts: Impact[] = [];
-	private canvas_width: number = CANVAS_WIDTH;
-	private canvas_height: number = CANVAS_HEIGHT;
-	private difficulte: string;
-	private acceleration : number = 0.15;
-	private vitesse_max : number = 7;
-	private vitesse_min : number = 1;
+	protected roomId: string;
+	protected nom: string;
+	protected maxJoueur: number;
+	protected joueurs: Map<string, Joueur> = new Map();
+	protected inputs: Map<string, Record<string, boolean>> = new Map();
+	protected tirs: TirState[] = [];
+	protected spawnManager: SpawnManager;
+	protected io: IOServer;
+	protected tick: number = 0;
+	protected lastShots: Map<string, number> = new Map();
+	protected running: boolean = false;
+	protected intervalId: NodeJS.Timeout | null = null;
+	protected impacts: Impact[] = [];
+	protected canvas_width: number = CANVAS_WIDTH;
+	protected canvas_height: number = CANVAS_HEIGHT;
+	protected difficulte: string;
+	protected acceleration : number = 0.15;
+	protected vitesse_max : number = 7;
+	protected vitesse_min : number = 1;
 
 	constructor(io: IOServer, roomId: string, nom: string, maxJoueur: number, difficulte:string, canvas_width:number, canvas_height:number) {
 		this.io = io;
@@ -109,7 +109,7 @@ export default class PartieServeur {
 	public getMaxNbJoueur() {
 		return this.maxJoueur;
 	}
-	private update() {
+	protected update() {
 		const now = Date.now();
 		this.tick++;
 
