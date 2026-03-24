@@ -56,6 +56,9 @@ export default class MissionView extends View {
 			img.src = path;
 			this.ExplosionImg.set(i, img);
 		}
+        this.socket.on('connect', () => {
+			this.mySocketId = this.socket.id || '';
+		});
 
 		this.socket.on('gameState', (state: GameState) => {
 			this.mission.applyState(state);
