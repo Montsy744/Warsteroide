@@ -1,5 +1,6 @@
 // server/LobbyManager.ts
 import type { MissionConfig } from '../common/histoire/MissionConfig.ts';
+import type { MissionConfig } from '../common/histoire/MissionConfig.ts';
 import type { Lobby } from '../common/Lobby.ts';
 import MissionServeur from './Histoire/MissionServer.ts';
 import PartieServeur from './Partie/PartieServeur.ts';
@@ -19,6 +20,18 @@ export default class LobbyManager {
         const nouvellePartie = new PartieServeur(this.io, id, nom, maxJoueur, difficulte, canvas_width, canvas_height);
         
         this.parties.set(id, nouvellePartie);
+        
+        console.log(`Lobby créé : ${id}`);
+        return id;
+    }
+
+    // Crée une nouvelle mission et la démarre
+    public créerMission(config: MissionConfig, canvas_width:number, canvas_height:number): string {
+        const id = crypto.randomUUID();
+        const nouvelleMission = new MissionServeur(this.io, id, config, canvas_width, canvas_height);
+        
+        this.parties.set(id, nouvelleMission);
+        nouvelleMission.start();
         
         console.log(`Lobby créé : ${id}`);
         return id;

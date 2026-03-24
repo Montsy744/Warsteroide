@@ -63,7 +63,6 @@ export default class SpawnManager {
 	public spawnEnnemi(
 		type: EnnemiType
 	) {
-		const cfg = ENNEMI_CONFIGS[type];
 		const ennemi = new Ennemi(
 			type,
 			this.canvasWidth + 32, // spawn hors écran à droite
