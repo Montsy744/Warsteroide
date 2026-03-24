@@ -65,13 +65,13 @@ export default class MissionServeur extends PartieServeur {
 				this.lastSpawnByType.set(ec.type, now);
 			}
 		}
-		if (this.config.bossType) {
-			if (elapsed >= this.config.dureeVagueMs) {
+		if (elapsed >= this.config.dureeVagueMs) {
+			if (this.config.bossType) {
 				this.passerEnPhaseBoss(now);
+			} else {
+				this.remporterVictoire();
 			}
-		} else {
-            this.remporterVictoire();
-        }
+		}
 	}
 
 	private updateBoss(now: number) {
