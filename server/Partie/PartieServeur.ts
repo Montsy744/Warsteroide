@@ -204,7 +204,6 @@ export default class PartieServeur {
 					mouvement = true;
 				}
 			}
-
 			if (mouvement) {
 				joueur.vitesse = Math.min(
 					joueur.vitesse + this.acceleration,
