@@ -69,6 +69,7 @@ export default class PartieServeur {
 	removeJoueur(socketId: string) {
 		this.joueurs.delete(socketId);
 		this.inputs.delete(socketId);
+		this.inputssouris.delete(socketId);
 		this.lastShots.delete(socketId);
 		console.log(`Joueur retiré : ${socketId}`);
 
@@ -90,8 +91,9 @@ export default class PartieServeur {
 		}
 	}
 
-	setInput(socketId: string, touches: Record<string, boolean>) {
+	setInput(socketId: string, touches: Record<string, boolean>, souris: { x: number, y: number, down: boolean }) {
 		this.inputs.set(socketId, touches);
+		this.inputssouris.set(socketId, souris);
 	}
 
 	start() {
@@ -142,8 +144,9 @@ export default class PartieServeur {
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
 			if (joueur.vie <= 0) return;
-
+			const mouse = this.inputssouris.get(socketId) || { x: 0, y: 0, down: false };;
 			const touches = this.inputs.get(socketId) ?? {};
+
 			let mouvement = false;
 			if (touches['z'] || touches['arrowup']) {
 				joueur.pos_y -= joueur.vitesse;
@@ -162,6 +165,19 @@ export default class PartieServeur {
 				mouvement = true;
 			}
 
+			if (mouse.down) {
+				const dx = mouse.x - joueur.pos_x;
+				const dy = mouse.y - joueur.pos_y;
+				const distance = Math.sqrt(dx * dx + dy * dy);
+
+				if (distance > 5) {
+					const angle = Math.atan2(dy, dx);
+					joueur.pos_x += Math.cos(angle) * joueur.vitesse;
+					joueur.pos_y += Math.sin(angle) * joueur.vitesse;
+					mouvement = true;
+				}
+			}
+			
 			if (mouvement) {
 				joueur.vitesse = Math.min(
 					joueur.vitesse + this.acceleration,
