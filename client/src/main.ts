@@ -12,6 +12,7 @@ import ClassementView from './view/ClassementView';
 import ChoixMission from './view/histoire/ChoixMission';
 import DefileView from './view/histoire/DefileView';
 import MissionView from './view/histoire/MissionView';
+import MissionView from './view/histoire/MissionView';
 
 const socket = io(window.location.hostname + ':8080');
 
@@ -66,5 +67,6 @@ Router.routes = [
 	{ path: '/mission3Defil', view: defileMission3 },
 	{ path: '/mission4Defil', view: defileMission4 },
 	{ path: '/mission', view: missionGame },
+	{ path: '/mission', view: missionGame },
 ];
-Router.navigate('/');
+Router.navigate('/choixMission');
