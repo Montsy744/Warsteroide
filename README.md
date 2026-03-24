@@ -36,9 +36,7 @@ d'arcade rétro.
 
 La page d'accueil permet au joueur : 
 - de **choisir un pseudo** 
-- de **sélectionner une difficulté** 
-- de **rejoindre une partie existante** 
-- ou **de démarrer une nouvelle partie**
+- de **sélectionner un personnage**
 
 ---
 ## Gameplay
@@ -65,7 +63,10 @@ Les ennemis apparaissent progressivement et deviennent plus difficiles:
 ### Bonus
 
 Différents bonus peuvent apparaître : 
-- ❤️ vie supplémentaire
+- vie supplémentaire
+- Invinssibilité provisoire
+- boost de +300 au score
+- tir double
 
 ---
 
@@ -86,16 +87,125 @@ Un bouton permet de **recommencer une partie**.
 
 Un classement affiche les **10 meilleurs scores**.
 
-  Pseudo    Score   Date
+  Pseudo    Score   énnemis tuer
   --------- ------- ------------
-  Player1   1200    2026-03-10
-  Player2   950     2026-03-09
+  Player1   1200    50
+  Player2   950     42
 
 
 ---
 # Structure du projet
 
-
+```
+├── 📁 client
+│   ├── 📁 constant
+│   │   └── 📄 index.ts
+│   ├── 📁 public
+│   │   ├── 📁 assets
+│   │   │   ├── 📁 Effect
+│   │   │   │   └── 📁 explosion
+│   │   │   │       ├── 🖼️ Explosion_Two1.png
+│   │   │   │       ├── 🖼️ Explosion_Two10.png
+│   │   │   │       ├── 🖼️ Explosion_Two2.png
+│   │   │   │       ├── 🖼️ Explosion_Two3.png
+│   │   │   │       ├── 🖼️ Explosion_Two4.png
+│   │   │   │       ├── 🖼️ Explosion_Two5.png
+│   │   │   │       ├── 🖼️ Explosion_Two6.png
+│   │   │   │       ├── 🖼️ Explosion_Two7.png
+│   │   │   │       ├── 🖼️ Explosion_Two8.png
+│   │   │   │       └── 🖼️ Explosion_Two9.png
+│   │   │   ├── 📁 Ennemi
+│   │   │   │   ├── 🖼️ comete.png
+│   │   │   │   ├── 🖼️ meteor.png
+│   │   │   │   └── 🖼️ vaisseauAlien.png
+│   │   │   ├── 📁 bg
+│   │   │   │   ├── 🖼️ spr_cluster1.png
+│   │   │   │   ├── 🖼️ spr_cluster2.png
+│   │   │   │   ├── 🖼️ spr_overlay_sky_starsblue.png
+│   │   │   │   ├── 🖼️ spr_overlay_sky_starspurple.png
+│   │   │   │   ├── 🖼️ spr_overlay_sky_starsred.png
+│   │   │   │   ├── 🖼️ spr_planet_black.png
+│   │   │   │   ├── 🖼️ spr_planet_blue.png
+│   │   │   │   ├── 🖼️ spr_planet_pink.png
+│   │   │   │   ├── 🖼️ spr_star_green.png
+│   │   │   │   ├── 🖼️ spr_star_red.png
+│   │   │   │   └── 🖼️ spr_star_red2.png
+│   │   │   ├── 🖼️ 1-removebg-preview.png
+│   │   │   ├── 🖼️ 2-removebg-preview.png
+│   │   │   ├── 🖼️ 3-removebg-preview.png
+│   │   │   ├── 🖼️ bonusinvi.png
+│   │   │   ├── 🖼️ bonustir.png
+│   │   │   ├── 🖼️ bonusvie.png
+│   │   │   ├── 🖼️ bonusx3.png
+│   │   │   ├── 🖼️ go-removebg-preview.png
+│   │   │   ├── 🖼️ heart.png
+│   │   │   ├── 🖼️ heartVide.png
+│   │   │   ├── 🖼️ logoJeuxAvecFond.png
+│   │   │   ├── 🖼️ logoJeuxSansFond.png
+│   │   │   ├── 🖼️ perso1.png
+│   │   │   ├── 🖼️ perso2.png
+│   │   │   ├── 🖼️ perso3.png
+│   │   │   └── 🖼️ perso4.png
+│   │   ├── 📁 css
+│   │   │   ├── 🎨 Accueil.css
+│   │   │   ├── 🎨 ChoixJeu.css
+│   │   │   ├── 🎨 Classement.css
+│   │   │   ├── 🎨 Credits.css
+│   │   │   ├── 🎨 Game.css
+│   │   │   ├── 🎨 Lobby.css
+│   │   │   ├── 🎨 Rejouer.css
+│   │   │   └── 🎨 Style.css
+│   │   └── 📁 font
+│   │       ├── 📄 Roboto_Condensed-Bold.ttf
+│   │       └── 📄 Universa-DEMO.otf
+│   ├── 📁 src
+│   │   ├── 📁 Router
+│   │   │   ├── 📄 Route.ts
+│   │   │   └── 📄 Router.ts
+│   │   ├── 📁 backgroundCanva
+│   │   │   ├── 📄 Astre.ts
+│   │   │   ├── 📄 Space.ts
+│   │   │   ├── 📄 SpaceElement.ts
+│   │   │   └── 📄 Stars.ts
+│   │   ├── 📁 view
+│   │   │   ├── 📄 AcceuilView.ts
+│   │   │   ├── 📄 ChoixJeuView.ts
+│   │   │   ├── 📄 ClassementView.ts
+│   │   │   ├── 📄 CreditView.ts
+│   │   │   ├── 📄 GameView.ts
+│   │   │   ├── 📄 LobbyView.ts
+│   │   │   ├── 📄 RejouerView.ts
+│   │   │   └── 📄 View.ts
+│   │   ├── 📄 Partie.ts
+│   │   └── 📄 main.ts
+│   └── 🌐 index.html
+├── 📁 common
+│   ├── 📁 entite
+│   │   ├── 📄 Bonus.ts
+│   │   ├── 📄 BonusType.ts
+│   │   ├── 📄 Ennemi.ts
+│   │   ├── 📄 EnnemiType.ts
+│   │   ├── 📄 Entite.ts
+│   │   ├── 📄 Impact.ts
+│   │   └── 📄 Joueur.ts
+│   ├── 📄 GameState.ts
+│   └── 📄 Lobby.ts
+├── 📁 server
+│   ├── 📁 Partie
+│   │   ├── 📄 GestionnaireCollisions.ts
+│   │   ├── 📄 PartieServeur.ts
+│   │   └── 📄 SpawnManager.ts
+│   ├── 📄 LobbyManager.ts
+│   └── 📄 serveur.ts
+├── ⚙️ .env-example
+├── ⚙️ .env
+├── ⚙️ .gitignore
+├── ⚙️ .prettierrc
+├── 📝 README.md
+├── ⚙️ package-lock.json
+├── ⚙️ package.json
+└── ⚙️ tsconfig.json
+```
 ---
 # Stack technique
 
@@ -140,7 +250,7 @@ Objectif :
 
 Calcul du score :
 
-    Score = ennemis détruits × gains de chaque énemie + temps de survie
+    Score = ennemis détruits × gains de chaque énemie
 
 ---
 
@@ -161,6 +271,16 @@ Flux simplifié :
 ---
 
 # Difficultés rencontrées
+
+Le développement de **Warsteroïds** a présenté plusieurs défis techniques et organisationnels, typiques d'un premier projet multijoueur en temps réel :
+
+1. **Migration client-serveur**  
+   La plus grosse difficulté a été de passer d'un jeu solo jouable coder sans architecture client-server à un jeu multijoueurs qui demandait une architecture client-server. Le problème étant de divisé le code éxistant entre ce qui allait dans /client, celui allant dans /server et dans /common.
+
+2. **Adaptation responsive et tailles d'écran différentes**  
+   Le canvas n'était pas responsive au départ: sur petit écran, le jeu devenait injouable (éléments trop petits ou hors champ).
+
+Malgré ces obstacles, ces difficultés nous ont énormément appris sur le développement temps réel et l'importance d'une architecture client-serveur solide dès le début.
 
 ---
 
