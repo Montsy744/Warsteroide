@@ -30,6 +30,7 @@ export default class MissionServeur extends PartieServeur {
 	}
 
 	override start() {
+		this.spawnManager.setAutoRespawn(false);
 		this.phase = MissionPhase.WAVE;
 		this.phaseStartTime = Date.now();
 		this.config.ennemisVague.forEach(e => this.lastSpawnByType.set(e.type, 0));

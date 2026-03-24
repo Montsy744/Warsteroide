@@ -248,7 +248,7 @@ export default class PartieServeur {
 			// Log toutes les 60 frames pour ne pas flood
 			console.log("Pseudo : " + (gameState.players.length>0 ? gameState.players[0].nom : ""));
 			console.log('Nombre de joueurs en vie:', gameState.players.length);
-			console.log('Vitesse joueur 1:', this.joueurs.get(gameState.players[0].id)?.vitesse ?? "N/A");
+			//console.log('Vitesse joueur 1:', this.joueurs.get(gameState.players[0].id)?.vitesse ?? "N/A");
 			// console.log('Nombre de bonus actifs :',this.spawnManager.getBonus().length);
 		}
 		this.io.to(this.roomId).emit('gameState', gameState);

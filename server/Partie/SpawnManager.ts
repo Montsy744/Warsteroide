@@ -2,8 +2,9 @@
 
 import Bonus from '../../common/entite/Bonus.ts';
 import Ennemi from '../../common/entite/Ennemi.ts';
-import { ENNEMI_CONFIGS, EnnemiType } from '../../common/entite/EnnemiType.ts';
+import { EnnemiType } from '../../common/entite/EnnemiType.ts';
 import { BonusType, BONUS_CONFIGS } from '../../common/entite/BonusType.ts';
+
 
 export default class SpawnManager {
 	private ennemis: Ennemi[] = [];
@@ -19,13 +20,20 @@ export default class SpawnManager {
 	private bonus: Bonus[] = [];
 	private last_bonus_spawn: number = 0;
 	private bonus_spawn_interval: number = 30000;
+	private autoRespawn: boolean = true;
 
 	constructor(canvasWidth: number, canvasHeight: number) {
 		this.canvasWidth = canvasWidth;
 		this.canvasHeight = canvasHeight;
-		this.ennemis_possible = Object.values(EnnemiType).map(
-			type => new Ennemi(type, 0, 0)
-		);
+		this.ennemis_possible = [
+			new Ennemi(EnnemiType.METEOR, 0, 0),
+			new Ennemi(EnnemiType.COMETE, 0, 0),
+			new Ennemi(EnnemiType.ALIEN, 0, 0)
+		]
+	}
+
+	public setAutoRespawn(value: boolean) {
+		this.autoRespawn = value;
 	}
 
 	private getRandomEnnemi(): Ennemi {
@@ -51,13 +59,11 @@ export default class SpawnManager {
 		this.ennemis.push(nouvel);
 	}
 
-	public spawnEnnemi(
-		type: EnnemiType
-	) {
+	public spawnEnnemi(type: EnnemiType) {
 		const ennemi = new Ennemi(
 			type,
 			this.canvasWidth + 32, // spawn hors écran à droite
-			Math.random() * (this.canvasHeight - 64) + 32,
+			Math.random() * (this.canvasHeight - 64) + 32
 		);
 		this.ennemis.push(ennemi);
 	}
@@ -117,8 +123,10 @@ export default class SpawnManager {
 			}
 			return true;
 		});
-		for (let i = 0; i < nbDetruit; i++) this.respawn();
-		this.ennemis_spawned = this.ennemis.length;
+		if (this.autoRespawn) {
+			for (let i = 0; i < nbDetruit; i++) this.respawn();
+			this.ennemis_spawned = this.ennemis.length;
+		}
 
 		// Spawn bonus
 		if (timestamp - this.last_bonus_spawn >= this.bonus_spawn_interval) {
