@@ -137,10 +137,10 @@ io.on('connection', socket => {
 		}
 	});
 
-	socket.on('input', ({ roomId, touches }) => {
+	socket.on('input', ({ roomId, touches, mouse }) => {
 		const partie = lobbyManager.getPartie(roomId);
 		if (partie) {
-			partie.setInput(socket.id, touches);
+			partie.setInput(socket.id, touches, mouse);
 		}
 	});
 
