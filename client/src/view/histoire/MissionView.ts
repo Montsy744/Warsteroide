@@ -10,6 +10,7 @@ import type {
 	PlayerState,
 } from '../../../../common/GameState';
 import type Impact from '../../../../common/entite/Impact';
+import Router from '../../Router/Router';
 
 export default class MissionView extends View {
 	mission: Partie;
@@ -56,7 +57,7 @@ export default class MissionView extends View {
 			img.src = path;
 			this.ExplosionImg.set(i, img);
 		}
-        this.socket.on('connect', () => {
+		this.socket.on('connect', () => {
 			this.mySocketId = this.socket.id || '';
 		});
 
@@ -81,6 +82,28 @@ export default class MissionView extends View {
 				}
 			}
 		});
+
+		this.socket.on(
+			'gameOver',
+			(data: {
+				scoreTotal: number;
+				tempsTotal: number;
+				ennemisTuesTotal: number;
+			}) => {
+				console.log('Reçu GameOver du serveur', data);
+
+				// On stocke les stats globales envoyées par le serveur
+				localStorage.setItem('scoreTotal', data.scoreTotal.toString());
+				localStorage.setItem('tempsTotal', data.tempsTotal.toString());
+				localStorage.setItem(
+					'ennemisTuesTotal',
+					data.ennemisTuesTotal.toString()
+				);
+
+				this.mission.stop();
+				Router.navigate('/rejouer');
+			}
+		);
 
 		window.addEventListener('keydown', e => {
 			this.touches[e.key.toLowerCase()] = true;

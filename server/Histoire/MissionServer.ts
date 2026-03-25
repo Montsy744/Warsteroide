@@ -112,17 +112,15 @@ export default class MissionServeur extends PartieServeur {
 		console.log(`[Mission ${this.config.id}] Victoire !`);
 		this.phase = MissionPhase.VICTORY;
 
-		const scoreTotal = Array.from(this.joueurs.values()).reduce(
-			(sum, j) => sum + j.score,
-			0
-		);
+		const scoreTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.score, 0);
+		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.ennemisTues, 0);
+		const tempsSurvecu = Math.floor(this.tick / 60);
 
-		this.io.to(this.roomId).emit('missionVictoire', {
-			missionId: this.config.id,
-			scoreTotal,
-			tempsSurvecu: Math.floor(this.tick / 60),
+		this.io.to(this.roomId).emit('gameOver', {
+			scoreTotal: scoreTotal,
+			tempsTotal: tempsSurvecu,
+			ennemisTuesTotal: ennemisTuesTotal
 		});
-
 		this.stop();
 	}
 
