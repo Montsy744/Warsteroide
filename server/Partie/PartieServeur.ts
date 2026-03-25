@@ -27,17 +27,12 @@ export default class PartieServeur {
 =======
 	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
 	protected tirs: TirState[] = [];
-	protected spawnManager: SpawnManager;
->>>>>>> bc36082 (ajout de MissionServer.ts)
+	spawnManager: SpawnManager;
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
 	protected running: boolean = false;
-<<<<<<< HEAD
 	intervalId: NodeJS.Timeout | null = null;
-=======
-	protected intervalId: NodeJS.Timeout | null = null;
->>>>>>> bc36082 (ajout de MissionServer.ts)
 	protected impacts: Impact[] = [];
 	private tickMort: Map<string, number> = new Map();
 	protected canvas_width: number = CANVAS_WIDTH;
