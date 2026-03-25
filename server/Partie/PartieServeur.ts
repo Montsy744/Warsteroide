@@ -349,12 +349,18 @@ export default class PartieServeur {
 			(sum, j) => sum + j.ennemisTues,
 			0
 		);
-		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
+		const tempsTotal = Math.floor(this.tick / 60);
+
+		// Temps survécu individuel : tick de mort ou tick final si encore en vie
+		this.joueurs.forEach((joueur, socketId) => {
+			const mort = this.tickMort.get(socketId) ?? this.tick;
+			joueur.tempsSurvecu = Math.floor(mort / 60);
+		});
 
 		this.io.to(this.roomId).emit('gameOver', {
-			scoreTotal: scoreTotal,
-			tempsTotal: tempsSurvecu,
-			ennemisTuesTotal: ennemisTuesTotal,
+			scoreTotal,
+			tempsTotal,
+			ennemisTuesTotal,
 		});
 
 		this.stop();
