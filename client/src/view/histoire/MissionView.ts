@@ -179,6 +179,10 @@ export default class MissionView extends View {
 			`<h1 class="futur">${player.score}</h1>`;
 	}
 
+	dessinerEnnemi(img : HTMLImageElement, x: number, y: number) {
+		this.ctx.drawImage(img, x, y, 70, 70);
+	}
+
 	lancerJeu() {
 		this.socket.emit('resetGame', { roomId: this.currentRoomId });
 		setTimeout(() => {

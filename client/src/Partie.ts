@@ -71,7 +71,7 @@ export default class Partie {
 				for (const ennemi of this.gameState.ennemis) {
 					const img = this.view.getEnnemiImage(ennemi.type);
 					if (img?.complete) {
-						this.view.ctx.drawImage(img, ennemi.pos_x, ennemi.pos_y, 50, 50);
+						this.view.dessinerEnnemi(img, ennemi.pos_x, ennemi.pos_y);
 					}
 				}
 

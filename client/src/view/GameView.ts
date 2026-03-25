@@ -190,6 +190,10 @@ export default class GameView extends View {
 		this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
 	}
 
+	dessinerEnnemi(img : HTMLImageElement, x: number, y: number) {
+		this.ctx.drawImage(img, x, y, 50, 50);
+	}
+
 	updateUI(player: PlayerState) {
 		// Barre de vie
 		let html = '';
