@@ -17,7 +17,6 @@ export default class LobbyManager {
         const nouvellePartie = new PartieServeur(this.io, id, nom, maxJoueur, difficulte, canvas_width, canvas_height);
         
         this.parties.set(id, nouvellePartie);
-        nouvellePartie.start();
         
         console.log(`Lobby créé : ${id}`);
         return id;
