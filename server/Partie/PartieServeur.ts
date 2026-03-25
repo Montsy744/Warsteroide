@@ -30,6 +30,7 @@ export default class PartieServeur {
 	protected running: boolean = false;
 	intervalId: NodeJS.Timeout | null = null;
 	protected impacts: Impact[] = [];
+	private tickMort: Map<string, number> = new Map();
 	protected canvas_width: number = CANVAS_WIDTH;
 	protected canvas_height: number = CANVAS_HEIGHT;
 	protected difficulte: string;
@@ -58,11 +59,15 @@ export default class PartieServeur {
 	}
 
 	addJoueur(socketId: string, joueur: Joueur) {
+		joueur.vie = joueur.vie_max;
+		joueur.score = 0;
+		joueur.ennemisTues = 0;
 		joueur.pos_x = 200;
 		joueur.pos_y = this.canvas_height / 2;
 		this.joueurs.set(socketId, joueur);
 		this.inputs.set(socketId, {});
 		this.lastShots.set(socketId, 0);
+		this.tickMort.delete(socketId);
 		console.log(`Joueur ajouté : ${joueur.nom} (${socketId})`);
 	}
 
@@ -71,6 +76,7 @@ export default class PartieServeur {
 		this.inputs.delete(socketId);
 		this.inputssouris.delete(socketId);
 		this.lastShots.delete(socketId);
+		this.tickMort.delete(socketId);
 		console.log(`Joueur retiré : ${socketId}`);
 
 		if (this.joueurs.size === 0) {
@@ -120,6 +126,11 @@ export default class PartieServeur {
 	public getMaxNbJoueur() {
 		return this.maxJoueur;
 	}
+
+	public isRunning(): boolean {
+		return this.running;
+	}
+
 	protected update() {
 		const now = Date.now();
 		this.tick++;
@@ -243,6 +254,12 @@ export default class PartieServeur {
 				this.joueurs,
 				this.spawnManager.getEnnemis()
 			);
+		// Enregistrer le tick de mort pour les joueurs qui viennent de mourir
+		joueursMisAJour.forEach((joueur, socketId) => {
+			if (joueur.vie <= 0 && !this.tickMort.has(socketId)) {
+				this.tickMort.set(socketId, this.tick);
+			}
+		});
 		this.joueurs = joueursMisAJour;
 		this.spawnManager.setEnnemis(ennemisApresContact);
 
@@ -340,6 +357,7 @@ export default class PartieServeur {
 		this.spawnManager.setEnnemis([]);
 		this.spawnManager.setBonus([]);
 		this.tick = 0;
+		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
 			joueur.vie = 3;
 			joueur.score = 0;

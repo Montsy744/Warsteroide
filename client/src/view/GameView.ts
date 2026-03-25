@@ -80,11 +80,6 @@ export default class GameView extends View {
 			if (moi) {
 				localStorage.setItem('ScoreLocal', moi.score.toString());
 				localStorage.setItem('ennemisTues', moi.ennemisTues.toString());
-
-				if (moi.vie <= 0 && !localStorage.getItem('tempsSurvecuLocal')) {
-					const tempsVivant = Math.floor(state.tick / 60);
-					localStorage.setItem('tempsSurvecuLocal', tempsVivant.toString());
-				}
 			}
 		});
 
@@ -153,6 +148,11 @@ export default class GameView extends View {
 			e.preventDefault();
 			btnLancerPartie.style.display = 'none';
 			this.decompte();
+		});
+
+		this.socket.on('gameAlreadyRunning', () => {
+			btnLancerPartie.style.display = 'none';
+			this.partie.play();
 		});
 	}
 
