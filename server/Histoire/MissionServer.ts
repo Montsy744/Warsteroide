@@ -4,6 +4,7 @@ import { Server as IOServer } from 'socket.io';
 import PartieServeur from '../Partie/PartieServeur.ts';
 import BossManager from './BossManager.ts';
 
+
 export const MissionPhase = {
 	WAVE: 'WAVE',
 	BOSS: 'BOSS',
@@ -177,5 +178,9 @@ export default class MissionServeur extends PartieServeur {
 
 	public getMissionId(): number {
 		return this.config.id;
+	}
+
+	public override getBossState() {
+		return { boss: this.bossManager.getBoss(), bossTirs: this.bossManager.getBossTirs()}
 	}
 }
