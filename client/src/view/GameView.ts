@@ -19,6 +19,7 @@ export default class GameView extends View {
 	touches: Record<string, boolean> = {};
 	currentRoomId: string = '';
 	canvasResizeObserver: ResizeObserver;
+	mouse = { x: 0, y: 0, down: false };
 
 	// Cache des images ennemis & joueurs
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
@@ -107,12 +108,25 @@ export default class GameView extends View {
 			this.touches[e.key.toLowerCase()] = false;
 		});
 
+		window.addEventListener('mousemove', e => {
+			const rect = this.canvas.getBoundingClientRect();
+			this.mouse.x = e.clientX - rect.left;
+			this.mouse.y = e.clientY - rect.top;
+		});
+		window.addEventListener('mousedown', e => {
+			this.mouse.down = true;
+		});
+		window.addEventListener('mouseup', e => {
+			this.mouse.down = false;
+		});
+
 		// Envoi des inputs au serveur à ~60fps
 		setInterval(() => {
 			if (this.mySocketId && this.currentRoomId) {
 				this.socket.emit('input', {
 					roomId: this.currentRoomId,
 					touches: this.touches,
+					mouse: this.mouse
 				});
 			}
 		}, 1000 / 60);
