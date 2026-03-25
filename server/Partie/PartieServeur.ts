@@ -22,12 +22,12 @@ export default class PartieServeur {
 	protected joueurs: Map<string, Joueur> = new Map();
 	protected inputs: Map<string, Record<string, boolean>> = new Map();
 	protected tirs: TirState[] = [];
-	protected spawnManager: SpawnManager;
+	spawnManager: SpawnManager;
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
 	protected running: boolean = false;
-	protected intervalId: NodeJS.Timeout | null = null;
+	intervalId: NodeJS.Timeout | null = null;
 	protected impacts: Impact[] = [];
 	protected canvas_width: number = CANVAS_WIDTH;
 	protected canvas_height: number = CANVAS_HEIGHT;

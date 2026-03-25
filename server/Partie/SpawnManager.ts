@@ -20,7 +20,7 @@ export default class SpawnManager {
 	private bonus: Bonus[] = [];
 	private last_bonus_spawn: number = 0;
 	private bonus_spawn_interval: number = 30000;
-	private autoRespawn: boolean = true;
+	autoRespawn: boolean = true;
 
 	constructor(canvasWidth: number, canvasHeight: number) {
 		this.canvasWidth = canvasWidth;

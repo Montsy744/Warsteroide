@@ -3,7 +3,7 @@ import type { MissionConfig } from '../../common/histoire/MissionConfig.ts';
 import { Server as IOServer } from 'socket.io';
 import PartieServeur from '../Partie/PartieServeur.ts';
 
-const MissionPhase = {
+export const MissionPhase = {
 	WAVE : 'WAVE',
 	BOSS : 'BOSS',
 	VICTORY : 'VICTORY',
