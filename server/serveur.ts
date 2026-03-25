@@ -35,6 +35,7 @@ io.on('connection', socket => {
 			socket.emit('scoreLocal', {
 				score: joueur.score,
 				ennemisTues: joueur.ennemisTues,
+				tempsSurvecu: joueur.tempsSurvecu,
 			});
 		} else {
 			console.log(`--- Erreur appel getScoreLocal (pas de joueur) ---`);
@@ -48,6 +49,7 @@ io.on('connection', socket => {
 		if(joueur) {
 			joueur.score = 0;
 			joueur.ennemisTues = 0;
+			joueur.tempsSurvecu = 0;
 		} else {
 			console.log(`--- Erreur appel clearLocalStats (pas de joueur) ---`);
 		}
@@ -86,6 +88,10 @@ io.on('connection', socket => {
 
 			socket.join(roomId);
 			console.log(`Joueur ${socket.id} a rejoint le lobby ${roomId}`);
+
+			if (partie.isRunning()) {
+				socket.emit('gameAlreadyRunning');
+			}
 		}
 	});
 
@@ -146,12 +152,13 @@ io.on('connection', socket => {
 		if (partie) {
 			partie.removeJoueur(socket.id);
 		}
+		socket.leave(roomId);
 	});
 
 	socket.on('resetGame', ({ roomId }) => {
 		console.log(`--- Appel resetGame ---`);
 		const partie = lobbyManager.getPartie(roomId);
-		if (partie) partie.reset();
+		if (partie && !partie.isRunning()) partie.reset();
 	});
 });
 
