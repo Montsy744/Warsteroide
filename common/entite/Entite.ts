@@ -30,4 +30,11 @@ export default class Entite {
     isDead(){
         return this.vie <= 0;
     }
+
+    setVieMax(montant : number){
+        this.vie_max = montant;
+        if(this.vie > this.vie_max) {
+            this.vie = this.vie_max;
+        }
+    }
 }
