@@ -22,28 +22,28 @@ export const BONUS_CONFIGS: Record<BonusType, BonusConfig> = {
         image_path: '/assets/bonusvie.png',
         vitesse: 1,
         valeur: 1,
-        poids: 10,
+        poids: 3,
     },
     [BonusType.INVINCIBILITE]: {
         nom: 'Invincibilité',
         image_path: '/assets/bonusinvi.png',
         vitesse: 1,
         valeur: 5000,
-        poids: 3,
+        poids: 2,
     },
     [BonusType.SCORE]: {
         nom: 'Score',
         image_path: '/assets/bonusx3.png',
         vitesse: 1,
         valeur: 3,
-        poids: 7,
+        poids: 1,
     },
     [BonusType.TIR_DOUBLE]: {
         nom: 'Tir Double',
         image_path: '/assets/bonustir.png',
         vitesse: 1,
         valeur: 5000,
-        poids: 2,
+        poids: 4,
     },
 };
 
