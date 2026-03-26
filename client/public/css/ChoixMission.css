@@ -126,7 +126,7 @@
 
 .mission {
     display: flex;
-    justify-content: baseline;
+    justify-content: center;
     align-items: baseline;
     border-radius: 10px;
     border: 1px solid rgba(255, 201, 9, 0.55);
@@ -143,18 +143,22 @@
     box-shadow: 0 10px 10px rgba(255, 201, 9, 0.55);
 }
 
-#mission1 {
+#mission1Btn {
     background: url();
+    background-size: cover;
 }
 
-#mission2 {
-    background: url();
+#mission2Btn {
+    background: url('/assets/mission/mission2.png');
+    background-size: cover;
 }
 
-#mission3 {
+#mission3Btn {
     background: url();
+    background-size: cover;
 }
 
-#mission4 {
+#mission4Btn{
     background: url();
+    background-size: cover;
 }
