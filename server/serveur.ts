@@ -8,6 +8,7 @@ import {
 	MISSIONS,
 	type MissionConfig,
 } from '../common/histoire/MissionConfig.ts';
+import Ennemi from '../common/entite/Ennemi.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
 
 dotenv.config();
@@ -102,21 +103,33 @@ io.on('connection', socket => {
 
 	// --- Logique des missions ---
 
-	socket.on('creatMission', ({ number, canvas_width, canvas_height }) => {
-		const mission: MissionConfig = MISSIONS[number - 1];
+	interface MissionCreat {
+		number: number;
+		canvas_width: number;
+		canvas_height: number;
+	}
+
+	socket.on('creatMission', (data: MissionCreat) => {
+		const mission: MissionConfig = MISSIONS[data.number - 1];
+		let boss: Ennemi | undefined;
+		if (mission.bossType) {
+			boss = new Ennemi(mission.bossType, data.canvas_width * 2/3, data.canvas_height * 0.08);
+		}
+
 		const roomId = lobbyManager.créerMission(
 			mission,
-			canvas_width,
-			canvas_height
+			data.canvas_width,
+			data.canvas_height,
+			boss
 		);
 
 		socket.emit('missionCreate', roomId);
 	});
 
-	socket.on('getNumberMission', ( id: number) => {
+	socket.on('getNumberMission', (id: number) => {
 		console.log('recevied message');
-		console.log('id : '+ id);
-		socket.emit('numberMissiongive', {id});
+		console.log('id : ' + id);
+		socket.emit('numberMissiongive', { id });
 	});
 
 	// // --- LOGIQUE EN JEU ---

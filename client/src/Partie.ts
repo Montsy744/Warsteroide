@@ -1,7 +1,6 @@
 import type GameView from './view/GameView';
 import type { BossTirState, GameState } from '../../common/GameState';
 import type MissionView from './view/histoire/MissionView';
-import { ENNEMI_CONFIGS } from '../../common/entite/EnnemiType';
 
 export default class Partie {
 	view: GameView | MissionView;

@@ -43,6 +43,7 @@ export default class PartieServeur {
 	protected acceleration: number = 0.15;
 	protected vitesse_max: number = 7;
 	protected vitesse_min: number = 1;
+	boss?: Ennemi;
 
 	constructor(
 		io: IOServer,
@@ -51,7 +52,8 @@ export default class PartieServeur {
 		maxJoueur: number,
 		difficulte: string,
 		canvas_width: number,
-		canvas_height: number
+		canvas_height: number,
+		boss?: Ennemi
 	) {
 		this.io = io;
 		this.roomId = roomId;
@@ -60,6 +62,7 @@ export default class PartieServeur {
 		this.difficulte = difficulte;
 		if (canvas_width) this.canvas_width = canvas_width;
 		if (canvas_height) this.canvas_height = canvas_height;
+		this.boss = boss;
 
 		this.spawnManager = new SpawnManager(this.canvas_width, this.canvas_height);
 	}
@@ -257,15 +260,31 @@ export default class PartieServeur {
 		this.spawnManager.tick(now);
 
 		// Collisions
-		const {
-			ennemis: ennemisApresHit,
-			tirs: tirsApresHit,
-			impact: impacts,
-		} = GestionnaireCollisions.toucheEnnemi(
-			this.tirs,
-			this.spawnManager.getEnnemis(),
-			this.joueurs
-		);
+		let ennemisApresHit: Ennemi[];
+		let tirsApresHit: TirState[];
+		let impacts: Impact[];
+	
+		if (this.boss) {
+			const result = GestionnaireCollisions.toucheEnnemi(
+				this.tirs,
+				this.spawnManager.getEnnemis(),
+				this.joueurs,
+				this.boss
+			);
+			ennemisApresHit = result.ennemis;
+			tirsApresHit = result.tirs;
+			impacts = result.impact;
+		} else {
+			const result = GestionnaireCollisions.toucheEnnemi(
+				this.tirs,
+				this.spawnManager.getEnnemis(),
+				this.joueurs
+			);
+			ennemisApresHit = result.ennemis;
+			tirsApresHit = result.tirs;
+			impacts = result.impact;
+		}
+
 		this.tirs = tirsApresHit;
 		this.spawnManager.setEnnemis(ennemisApresHit);
 		// Mise à jour des impacts existants et ajout des nouveaux

@@ -2,7 +2,7 @@
 
 import Bonus from '../../common/entite/Bonus.ts';
 import Ennemi from '../../common/entite/Ennemi.ts';
-import { ENNEMI_CONFIGS, EnnemiType } from '../../common/entite/EnnemiType.ts';
+import { EnnemiType } from '../../common/entite/EnnemiType.ts';
 import { BonusType, BONUS_CONFIGS } from '../../common/entite/BonusType.ts';
 
 export default class SpawnManager {

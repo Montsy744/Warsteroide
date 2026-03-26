@@ -3,6 +3,7 @@ import type { Lobby } from '../common/Lobby.ts';
 import MissionServeur from './Histoire/MissionServer.ts';
 import PartieServeur from './Partie/PartieServeur.ts';
 import { Server as IOServer } from 'socket.io';
+import type Ennemi from '../common/entite/Ennemi.ts';
 
 export default class LobbyManager {
 	private parties: Map<string, PartieServeur> = new Map();
@@ -21,7 +22,7 @@ export default class LobbyManager {
 		canvas_height: number
 	): string {
 		const id = crypto.randomUUID();
-		const nouvellePartie = new PartieServeur(
+		const nouvellePartie: PartieServeur = new PartieServeur(
 			this.io,
 			id,
 			nom,
@@ -30,7 +31,6 @@ export default class LobbyManager {
 			canvas_width,
 			canvas_height
 		);
-
 		this.parties.set(id, nouvellePartie);
 
 		console.log(`Lobby créé : ${id}`);
@@ -41,16 +41,29 @@ export default class LobbyManager {
 	public créerMission(
 		config: MissionConfig,
 		canvas_width: number,
-		canvas_height: number
+		canvas_height: number,
+		boss?: Ennemi
 	): string {
 		const id = crypto.randomUUID();
-		const nouvelleMission = new MissionServeur(
-			this.io,
-			id,
-			config,
-			canvas_width,
-			canvas_height
-		);
+		let nouvelleMission: MissionServeur;
+		if (boss) {
+			nouvelleMission = new MissionServeur(
+				this.io,
+				id,
+				config,
+				canvas_width,
+				canvas_height,
+				boss
+			);
+		} else {
+			nouvelleMission = new MissionServeur(
+				this.io,
+				id,
+				config,
+				canvas_width,
+				canvas_height
+			);
+		}
 
 		this.parties.set(id, nouvelleMission);
 		nouvelleMission.start();
@@ -71,12 +84,15 @@ export default class LobbyManager {
 				maxJoueurs: partie.getMaxNbJoueur(),
 				difficulte: partie.getDifficulte(),
 			};
-            if(donneesLobby.joueurs < donneesLobby.maxJoueurs && donneesLobby.joueurs != 0){
-    			tableauLobbies.push(donneesLobby);
-            } else if (donneesLobby.joueurs == 0) { // Clear des parties à 0 joueurs
-                this.supprimerPartie(donneesLobby.id);
-            }
-            
+			if (
+				donneesLobby.joueurs < donneesLobby.maxJoueurs &&
+				donneesLobby.joueurs != 0
+			) {
+				tableauLobbies.push(donneesLobby);
+			} else if (donneesLobby.joueurs == 0) {
+				// Clear des parties à 0 joueurs
+				this.supprimerPartie(donneesLobby.id);
+			}
 		}
 
 		return tableauLobbies;

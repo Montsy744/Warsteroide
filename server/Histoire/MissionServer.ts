@@ -3,6 +3,8 @@ import type { MissionConfig } from '../../common/histoire/MissionConfig.ts';
 import { Server as IOServer } from 'socket.io';
 import PartieServeur from '../Partie/PartieServeur.ts';
 import BossManager from './BossManager.ts';
+import type Ennemi from '../../common/entite/Ennemi.ts';
+import Router from '../../client/src/Router/Router.ts';
 
 
 export const MissionPhase = {
@@ -26,9 +28,10 @@ export default class MissionServeur extends PartieServeur {
 		roomId: string,
 		config: MissionConfig,
 		canvas_width: number,
-		canvas_height: number
+		canvas_height: number,
+		boss?: Ennemi
 	) {
-		super(io, roomId, config.nom, 1, 'Histoire', canvas_width, canvas_height);
+		super(io, roomId, config.nom, 1, 'Histoire', canvas_width, canvas_height, boss);
 		this.config = config;
 		this.bossManager = new BossManager(canvas_width, canvas_height);
 	}

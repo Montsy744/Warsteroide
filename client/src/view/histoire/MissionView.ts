@@ -211,7 +211,7 @@ export default class MissionView extends View {
 	dessinerBoss(boss: Ennemi ) {
 		const img = new Image()
 		img.src = ENNEMI_CONFIGS[boss.type].image_path;
-		this.ctx.drawImage(img, boss.pos_x, boss.pos_y);
+		this.ctx.drawImage(img, boss.pos_x, boss.pos_y, 600, 600);
 	}
 
 	lancerJeu() {

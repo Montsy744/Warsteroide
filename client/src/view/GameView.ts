@@ -1,4 +1,4 @@
-import { ENNEMI_CONFIGS, EnnemiImageMap, EnnemiType } from '../../../common/entite/EnnemiType';
+import { ENNEMI_CONFIGS, EnnemiImageMap } from '../../../common/entite/EnnemiType';
 import { BonusImageMap } from '../../../common/entite/BonusType.ts';
 import type {
 	BonusState,
@@ -24,7 +24,6 @@ export default class GameView extends View {
 	touches: Record<string, boolean> = {};
 	currentRoomId: string = '';
 	canvasResizeObserver: ResizeObserver;
-	mouse = { x: 0, y: 0, down: false };
 	mouse = { x: 0, y: 0, down: false };
 
 	// Cache des images ennemis & joueurs
