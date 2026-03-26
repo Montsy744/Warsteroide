@@ -53,6 +53,9 @@ export default class PartieServeur {
 	}
 
 	addJoueur(socketId: string, joueur: Joueur) {
+		if(this.difficulte === 'difficile'){ joueur.setVieMax(2)}
+		else if(this.difficulte === 'moyen'){ joueur.setVieMax(3)}
+		else {joueur.setVieMax(5)}
 		joueur.vie = joueur.vie_max;
 		joueur.score = 0;
 		joueur.ennemisTues = 0;
@@ -191,7 +194,7 @@ export default class PartieServeur {
 			if (now - lastShot >= SHOT_INTERVAL_MS) {
 				const ecartTir = 20;
 				const offsettir = -((joueur.nbTir - 1 ) * ecartTir) /2
-				for(let i =0; i< joueur.nbTir-1; i++)
+				for(let i =0; i< joueur.nbTir; i++)
 					this.tirs.push({
 						id: crypto.randomUUID(),
 						pos_x: joueur.pos_x,
@@ -329,7 +332,7 @@ export default class PartieServeur {
 		this.tick = 0;
 		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
-			joueur.vie = 3; 
+			joueur.vie = joueur.vie_max; 
 			joueur.score = 0;
 			joueur.pos_x = 200;
 			
