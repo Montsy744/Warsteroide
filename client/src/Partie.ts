@@ -1,6 +1,7 @@
 import type GameView from './view/GameView';
 import type { GameState } from '../../common/GameState';
 import type MissionView from './view/histoire/MissionView';
+import { ENNEMI_CONFIGS } from '../../common/entite/EnnemiType';
 
 export default class Partie {
 	view: GameView | MissionView;
@@ -95,6 +96,12 @@ export default class Partie {
 				//dessiner les explosions
 				for (const impact of this.gameState.impact) {
 					this.view.dessinerExplosion(impact);
+				}
+
+				//dessiner le boss
+				const boss = this.gameState.boss;
+				if(boss) {
+					this.view.dessinerBoss(boss);
 				}
 
 				if (localPlayer) {

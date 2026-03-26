@@ -14,6 +14,8 @@ import { Server as IOServer } from 'socket.io';
 import type { BonusType } from '../../common/entite/BonusType.ts';
 import type Impact from '../../common/entite/Impact.ts';
 import type MissionServeur from '../Histoire/MissionServer.ts';
+import type { EnnemiType } from '../../common/entite/EnnemiType.ts';
+import type Ennemi from '../../common/entite/Ennemi.ts';
 
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
@@ -384,14 +386,7 @@ export default class PartieServeur {
 	}
 
 	protected getBossState(): {
-		boss: {
-			id: string;
-			type: string;
-			pos_x: number;
-			pos_y: number;
-			vie: number;
-			vie_max: number;
-		} | null;
+		boss: Ennemi | null;
 		bossTirs: BossTirState[];
 	} {
 		return { boss: null, bossTirs: [] };
