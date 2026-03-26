@@ -27,6 +27,9 @@ export default class Bonus extends Entite {
                     joueur.is_invincible = false;
                 }, this.valeur);
                 break;
+            case BonusType.TIR_DOUBLE:
+                joueur.nbTir += 1;
+                break;
         }
     }
 }
