@@ -13,8 +13,6 @@ import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
 import type { BonusType } from '../../common/entite/BonusType.ts';
 import type Impact from '../../common/entite/Impact.ts';
-import type MissionServeur from '../Histoire/MissionServer.ts';
-import type { EnnemiType } from '../../common/entite/EnnemiType.ts';
 import type Ennemi from '../../common/entite/Ennemi.ts';
 
 const CANVAS_WIDTH = 1280;
@@ -28,11 +26,10 @@ export default class PartieServeur {
 	protected maxJoueur: number;
 	protected joueurs: Map<string, Joueur> = new Map();
 	protected inputs: Map<string, Record<string, boolean>> = new Map();
-	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
-	protected tirs: TirState[] = [];
-	spawnManager: SpawnManager;
 	private inputssouris: Map<string, { x: number; y: number; down: boolean }> =
 		new Map();
+	protected tirs: TirState[] = [];
+	spawnManager: SpawnManager;
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
@@ -68,9 +65,13 @@ export default class PartieServeur {
 	}
 
 	addJoueur(socketId: string, joueur: Joueur) {
-		if(this.difficulte === 'difficile'){ joueur.setVieMax(2)}
-		else if(this.difficulte === 'moyen'){ joueur.setVieMax(3)}
-		else {joueur.setVieMax(5)}
+		if (this.difficulte === 'difficile') {
+			joueur.setVieMax(2);
+		} else if (this.difficulte === 'moyen') {
+			joueur.setVieMax(3);
+		} else {
+			joueur.setVieMax(5);
+		}
 		joueur.vie = joueur.vie_max;
 		joueur.score = 0;
 		joueur.ennemisTues = 0;
@@ -208,7 +209,7 @@ export default class PartieServeur {
 					mouvement = true;
 				}
 			}
-			
+
 			if (mouvement) {
 				joueur.vitesse = Math.min(
 					joueur.vitesse + this.acceleration,
@@ -234,12 +235,12 @@ export default class PartieServeur {
 			const lastShot = this.lastShots.get(socketId) ?? 0;
 			if (now - lastShot >= SHOT_INTERVAL_MS) {
 				const ecartTir = 20;
-				const offsettir = -((joueur.nbTir - 1 ) * ecartTir) /2
-				for(let i =0; i< joueur.nbTir; i++)
+				const offsettir = -((joueur.nbTir - 1) * ecartTir) / 2;
+				for (let i = 0; i < joueur.nbTir; i++)
 					this.tirs.push({
 						id: crypto.randomUUID(),
 						pos_x: joueur.pos_x,
-						pos_y: joueur.pos_y + offsettir + (i*ecartTir),
+						pos_y: joueur.pos_y + offsettir + i * ecartTir,
 						owner_id: socketId,
 					});
 				this.lastShots.set(socketId, now);
@@ -388,7 +389,7 @@ export default class PartieServeur {
 		this.tick = 0;
 		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
-			joueur.vie = joueur.vie_max; 
+			joueur.vie = joueur.vie_max;
 			joueur.score = 0;
 			joueur.pos_x = 200;
 
