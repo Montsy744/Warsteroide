@@ -1,4 +1,5 @@
-import SpaceElement from "./SpaceElement"
+import SpaceElement from "./SpaceElement.ts";
+
 
 export default class Astre extends SpaceElement {
     img : string;

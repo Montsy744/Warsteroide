@@ -19,7 +19,6 @@ export default class LobbyManager {
         const nouvellePartie = new PartieServeur(this.io, id, nom, maxJoueur, difficulte, canvas_width, canvas_height);
         
         this.parties.set(id, nouvellePartie);
-        nouvellePartie.start();
         
         console.log(`Lobby créé : ${id}`);
         return id;
@@ -50,7 +49,12 @@ export default class LobbyManager {
                 maxJoueurs: partie.getMaxNbJoueur(),
                 difficulte: partie.getDifficulte()
             };
-            tableauLobbies.push(donneesLobby);
+            if(donneesLobby.joueurs < donneesLobby.maxJoueurs && donneesLobby.joueurs != 0){
+                tableauLobbies.push(donneesLobby);
+            } else if (donneesLobby.joueurs == 0) { // Clear des parties à 0 joueurs
+                this.supprimerPartie(donneesLobby.id);
+            }
+            
         }
 
         return tableauLobbies;

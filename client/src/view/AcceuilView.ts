@@ -3,7 +3,7 @@ import Router from '../Router/Router';
 import View from './View';
 
 export default class AccueilView extends View {
-	constructor(element: HTMLElement, socket: Socket) { 
+	constructor(element: HTMLElement, socket: Socket) {
 		super(element);
 
 		this.element
@@ -14,7 +14,7 @@ export default class AccueilView extends View {
 			.querySelector('.containerBtn button')
 			?.addEventListener('click', e => {
 				e.preventDefault();
-				Router.navigate('/credits')
+				Router.navigate('/credits');
 			});
 	}
 
@@ -29,16 +29,16 @@ export default class AccueilView extends View {
 
 	private nettoyerDonneesPartie() {
 		const clesASupprimer = [
-			'scoreLocal', 
+			'scoreLocal',
 			'scoreFinal',
 			'scoreTotal',
-			'tempsSurvecuLocal', 
-			'tempsTotal', 
-			'ennemisTues'
+			'tempsSurvecuLocal',
+			'tempsTotal',
+			'ennemisTues',
 		];
-		
+
 		clesASupprimer.forEach(cle => localStorage.removeItem(cle));
-		console.log("Données de la partie précédente nettoyées.");
+		console.log('Données de la partie précédente nettoyées.');
 	}
 
 	handleSubmit(e: Event, socket: Socket) {
@@ -81,17 +81,17 @@ export default class AccueilView extends View {
 			case 'perso4': // Neofritschus
 				image = 'perso4';
 				break;
+			case 'perso5': // Lilirex
+				image = 'perso5';
+				break;
 		}
 
-		socket.emit(
-			'basePlayer',
-			{
-				nom: pseudo,
-				img: image,
-				vie: 5,
-				vitesse : 5
-			}
-		);
+		socket.emit('basePlayer', {
+			nom: pseudo,
+			img: image,
+			vie: 5,
+			vitesse: 5,
+		});
 		Router.navigate('/choixJeu');
 	}
 }

@@ -58,6 +58,7 @@ export default class ChoixMission extends View {
 			.querySelector('#lancerMission')
 			?.addEventListener('click', e => {
 				e.preventDefault();
+
 				this.socket.emit('creatMission', {
 					number: this.missionSelect.nb,
 					canvas_width: window.innerWidth,
@@ -69,11 +70,10 @@ export default class ChoixMission extends View {
 			console.log("Succès : Lobby créé sur le serveur avec l'ID :", roomId);
 			this.missionView.setRoomId(roomId);
 			this.socket.emit('joinRoom', roomId);
+			this.socket.emit('getNumberMission', this.missionSelect.nb);
 			Router.navigate(this.missionSelect.path);
 		});
 	}
-
-
 
 	renderMission(missionSelect: { nb: number; title: string; text: string }) {
 		this.titre.innerHTML = `${missionSelect.title}`;

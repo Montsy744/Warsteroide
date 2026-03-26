@@ -11,6 +11,7 @@ import type {
 } from '../../../../common/GameState';
 import type Impact from '../../../../common/entite/Impact';
 import Router from '../../Router/Router';
+import Earth from '../../backgroundCanva/earth/Earth';
 
 export default class MissionView extends View {
 	mission: Partie;
@@ -20,13 +21,19 @@ export default class MissionView extends View {
 	mySocketId: string = '';
 	currentRoomId: string = '';
 	touches: Record<string, boolean> = {};
+	idMission: number = 1;
+	bgCanva: HTMLCanvasElement;
 
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
 	private bonusImages: Map<string, HTMLImageElement> = new Map();
 	private ExplosionImg: Map<number, HTMLImageElement> = new Map();
 	private joueurImages: Map<string, HTMLImageElement> = new Map();
 
-	constructor(element: HTMLElement, socket: Socket) {
+	constructor(
+		element: HTMLElement,
+		socket: Socket,
+		bgcanva: HTMLCanvasElement
+	) {
 		super(element);
 		this.socket = socket;
 		this.mission = new Partie(this);
@@ -36,6 +43,7 @@ export default class MissionView extends View {
 		this.ctx = this.canvas.getContext('2d')!;
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight;
+		this.bgCanva = bgcanva;
 
 		//Précharger bonus
 		for (const [type, path] of Object.entries(BonusImageMap)) {
@@ -122,11 +130,27 @@ export default class MissionView extends View {
 			}
 		}, 1000 / 60);
 
-		this.lancerJeu();
+		type receivedId = {
+			id: number;
+		}
+		this.socket.on('numberMissiongive', (received: receivedId) => {
+			this.idMission = received.id;
+			console.log(received.id + 'ca c le chiffre' );
+			this.setBgCanva();
+		});
+		
+	}
+
+	setBgCanva() {
+		if (this.idMission === 1) {
+			console.log('c bon');
+			new Earth(this.bgCanva);
+		}
 	}
 
 	setRoomId(id: string) {
 		this.currentRoomId = id;
+		this.lancerJeu();
 	}
 
 	getEnnemiImage(type: string): HTMLImageElement | undefined {
@@ -179,7 +203,7 @@ export default class MissionView extends View {
 			`<h1 class="futur">${player.score}</h1>`;
 	}
 
-	dessinerEnnemi(img : HTMLImageElement, x: number, y: number) {
+	dessinerEnnemi(img: HTMLImageElement, x: number, y: number) {
 		this.ctx.drawImage(img, x, y, 70, 70);
 	}
 
@@ -192,5 +216,26 @@ export default class MissionView extends View {
 		this.socket.emit('startGame', {
 			roomId: this.currentRoomId,
 		});
+	}
+
+	reset() {
+		this.mission.stop();
+		this.mission.resetState();
+
+		if (this.mySocketId && this.currentRoomId) {
+			this.socket.emit('leaveGame', {
+				roomId: this.currentRoomId,
+			});
+		}
+
+		// this.currentRoomId = '';
+		this.touches = {};
+		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+		this.element.querySelector('.life')!.innerHTML = '';
+		this.element.querySelector('.score')!.innerHTML =
+			'<h1 class="futur">0</h1>';
+
+		const btn = this.element.querySelector('.lanceGame') as HTMLElement;
+		if (btn) btn.style.display = 'block';
 	}
 }

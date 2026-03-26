@@ -1,4 +1,4 @@
-import { Space } from './backgroundCanva/Space';
+import { Space } from './backgroundCanva/space/Space';
 import AccueilView from './view/AcceuilView';
 import ChoixJeuView from './view/ChoixJeuView';
 
@@ -44,7 +44,8 @@ const defileMission3 = new DefileView(document.querySelector('#mission3')!);
 const defileMission4 = new DefileView(document.querySelector('#mission4')!);
 const missionGame = new MissionView(
 	document.querySelector('#vueJeuHistoire')!,
-	socket
+	socket,
+	canvas
 );
 const choixMission = new ChoixMission(
 	document.querySelector('#choixMission')!,
@@ -65,6 +66,6 @@ Router.routes = [
 	{ path: '/mission2Defil', view: defileMission2 },
 	{ path: '/mission3Defil', view: defileMission3 },
 	{ path: '/mission4Defil', view: defileMission4 },
-	{ path: '/mission', view: missionGame },
+	{ path: '/mission', view: missionGame }
 ];
 Router.navigate('/');

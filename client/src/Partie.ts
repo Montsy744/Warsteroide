@@ -59,10 +59,8 @@ export default class Partie {
 				this.view.canvas.width,
 				this.view.canvas.height
 			);
-			console.log('Frame dessinée - Tick actuel :', this.gameState?.tick);
 
 			if (this.gameState) {
-				console.log(this.gameState.players);
 				const localPlayer = this.gameState.players.find(
 					p => p.id === this.view.mySocketId
 				);

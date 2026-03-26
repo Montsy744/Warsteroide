@@ -4,7 +4,10 @@ import dotenv from 'dotenv';
 import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
-import { MISSIONS, type MissionConfig } from '../common/histoire/MissionConfig.ts';
+import {
+	MISSIONS,
+	type MissionConfig,
+} from '../common/histoire/MissionConfig.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
 
 dotenv.config();
@@ -37,6 +40,7 @@ io.on('connection', socket => {
 			socket.emit('scoreLocal', {
 				score: joueur.score,
 				ennemisTues: joueur.ennemisTues,
+				tempsSurvecu: joueur.tempsSurvecu,
 			});
 		} else {
 			console.log(`--- Erreur appel getScoreLocal (pas de joueur) ---`);
@@ -47,9 +51,10 @@ io.on('connection', socket => {
 		console.log(`--- Appel clearLocalStats ---`);
 		const joueur = joueurs.find(j => j.id === socket.id);
 
-		if(joueur) {
+		if (joueur) {
 			joueur.score = 0;
 			joueur.ennemisTues = 0;
+			joueur.tempsSurvecu = 0;
 		} else {
 			console.log(`--- Erreur appel clearLocalStats (pas de joueur) ---`);
 		}
@@ -88,13 +93,17 @@ io.on('connection', socket => {
 
 			socket.join(roomId);
 			console.log(`Joueur ${socket.id} a rejoint le lobby ${roomId}`);
+
+			if (partie.isRunning()) {
+				socket.emit('gameAlreadyRunning');
+			}
 		}
 	});
 
 	// --- Logique des missions ---
 
 	socket.on('creatMission', ({ number, canvas_width, canvas_height }) => {
-		const mission : MissionConfig = MISSIONS[number - 1];
+		const mission: MissionConfig = MISSIONS[number - 1];
 		const roomId = lobbyManager.créerMission(
 			mission,
 			canvas_width,
@@ -102,17 +111,23 @@ io.on('connection', socket => {
 		);
 
 		socket.emit('missionCreate', roomId);
-	})
+	});
+
+	socket.on('getNumberMission', ( id: number) => {
+		console.log('recevied message');
+		console.log('id : '+ id);
+		socket.emit('numberMissiongive', {id});
+	});
 
 	// // --- LOGIQUE EN JEU ---
-	socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {
+	socket.on('newPlayer', ({ nom, img, vie, vitesse, roomId }) => {
 		console.log(`--- Appel newPlayer ---`);
 
 		const partie = lobbyManager.getPartie(roomId);
-        if (partie) {
-            const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
-            partie.addJoueur(socket.id, joueur);
-        }
+		if (partie) {
+			const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
+			partie.addJoueur(socket.id, joueur);
+		}
 	});
 
 	socket.on(
@@ -137,10 +152,10 @@ io.on('connection', socket => {
 		}
 	});
 
-	socket.on('input', ({ roomId, touches }) => {
+	socket.on('input', ({ roomId, touches, mouse }) => {
 		const partie = lobbyManager.getPartie(roomId);
 		if (partie) {
-			partie.setInput(socket.id, touches);
+			partie.setInput(socket.id, touches, mouse);
 		}
 	});
 
@@ -157,16 +172,17 @@ io.on('connection', socket => {
 	socket.on('leaveGame', ({ roomId }) => {
 		console.log(`--- Appel leaveGame ---`);
 
-		const partie = lobbyManager.getPartie(roomId); 
+		const partie = lobbyManager.getPartie(roomId);
 		if (partie) {
 			partie.removeJoueur(socket.id);
 		}
+		socket.leave(roomId);
 	});
 
 	socket.on('resetGame', ({ roomId }) => {
 		console.log(`--- Appel resetGame ---`);
 		const partie = lobbyManager.getPartie(roomId);
-		if (partie) partie.reset();
+		if (partie && !partie.isRunning()) partie.reset();
 	});
 });
 

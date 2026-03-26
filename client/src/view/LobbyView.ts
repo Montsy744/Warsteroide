@@ -3,14 +3,15 @@ import View from './View';
 import Router from '../Router/Router';
 import type GameView from './GameView';
 import type { Lobby } from '../../../common/Lobby';
+import type MissionView from './histoire/MissionView';
 
 export default class LobbyView extends View {
 	private socket: Socket;
 	private tableBody: HTMLElement;
 	private formCreatGame: HTMLElement;
-	private gameView: GameView;
+	private gameView: GameView | MissionView;
 
-	constructor(element: HTMLElement, socket: Socket, gameView: GameView) {
+	constructor(element: HTMLElement, socket: Socket, gameView: GameView | MissionView) {
 		super(element);
 		this.socket = socket;
 		this.gameView = gameView;
