@@ -38,12 +38,16 @@ export default class Earth {
 	}
 
 	dessineEarth() {
+        console.log("jsp je test ca commence a me gave")
 		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 		const img = this.images.find(
-			img => img.src === '/assets/bg/histoire/montagne.png'
+			img => img.src.includes('http://localhost:8000/assets/bg/histoire/montagne.png')
 		);
+
 		if (img) {
 			this.ctx.drawImage(img, 0, 0, this.canvas.width, this.canvas.height);
-		}
+		} else {
+            console.log('pas trouvé')
+        }
 	}
 }

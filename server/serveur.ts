@@ -115,7 +115,8 @@ io.on('connection', socket => {
 
 	socket.on('getNumberMission', ( id: number) => {
 		console.log('recevied message');
-		socket.emit('numberMissiongive', id);
+		console.log('id : '+ id);
+		socket.emit('numberMissiongive', {id});
 	});
 
 	// // --- LOGIQUE EN JEU ---

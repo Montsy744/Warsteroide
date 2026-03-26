@@ -70,9 +70,7 @@ export default class ChoixMission extends View {
 			console.log("Succès : Lobby créé sur le serveur avec l'ID :", roomId);
 			this.missionView.setRoomId(roomId);
 			this.socket.emit('joinRoom', roomId);
-			this.socket.emit('getNumberMission', {
-				id: this.missionSelect.nb,
-			});
+			this.socket.emit('getNumberMission', this.missionSelect.nb);
 			Router.navigate(this.missionSelect.path);
 		});
 	}

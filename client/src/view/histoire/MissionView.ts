@@ -130,9 +130,12 @@ export default class MissionView extends View {
 			}
 		}, 1000 / 60);
 
-		this.socket.on('numberMissiongive', (id: number) => {
-			this.idMission = id;
-			console.log('sebsins');
+		type receivedId = {
+			id: number;
+		}
+		this.socket.on('numberMissiongive', (received: receivedId) => {
+			this.idMission = received.id;
+			console.log(received.id + 'ca c le chiffre' );
 			this.setBgCanva();
 		});
 		
