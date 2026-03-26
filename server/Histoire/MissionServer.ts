@@ -132,7 +132,7 @@ export default class MissionServeur extends PartieServeur {
 		this.phaseStartTime = now;
 
 		// Vider tous les ennemis de vague — plus de nouveaux spawns
-		this.spawnManager.setEnnemis([]);
+		this.spawnManager.setAutoRespawn(false);
 
 		if (this.config.bossType) {
 			this.spawnManager.spawnEnnemi(this.config.bossType);
