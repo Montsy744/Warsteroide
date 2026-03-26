@@ -1,6 +1,6 @@
 import type { Socket } from 'socket.io-client';
 import { BonusImageMap } from '../../../../common/entite/BonusType';
-import { EnnemiImageMap } from '../../../../common/entite/EnnemiType';
+import { ENNEMI_CONFIGS, EnnemiImageMap} from '../../../../common/entite/EnnemiType';
 import { imgExploTab } from '../../../constant';
 import Partie from '../../Partie';
 import View from '../View';
@@ -12,6 +12,7 @@ import type {
 import type Impact from '../../../../common/entite/Impact';
 import Router from '../../Router/Router';
 import Earth from '../../backgroundCanva/earth/Earth';
+import type Ennemi from '../../../../common/entite/Ennemi';
 
 export default class MissionView extends View {
 	mission: Partie;
@@ -205,6 +206,12 @@ export default class MissionView extends View {
 
 	dessinerEnnemi(img: HTMLImageElement, x: number, y: number) {
 		this.ctx.drawImage(img, x, y, 70, 70);
+	}
+
+	dessinerBoss(boss: Ennemi ) {
+		const img = new Image()
+		img.src = ENNEMI_CONFIGS[boss.type].image_path;
+		this.ctx.drawImage(img, boss.pos_x, boss.pos_y);
 	}
 
 	lancerJeu() {

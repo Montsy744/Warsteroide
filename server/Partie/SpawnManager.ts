@@ -5,7 +5,6 @@ import Ennemi from '../../common/entite/Ennemi.ts';
 import { ENNEMI_CONFIGS, EnnemiType } from '../../common/entite/EnnemiType.ts';
 import { BonusType, BONUS_CONFIGS } from '../../common/entite/BonusType.ts';
 
-
 export default class SpawnManager {
 	private ennemis: Ennemi[] = [];
 	private ennemis_possible: Ennemi[];
@@ -28,8 +27,8 @@ export default class SpawnManager {
 		this.ennemis_possible = [
 			new Ennemi(EnnemiType.METEOR, 0, 0),
 			new Ennemi(EnnemiType.COMETE, 0, 0),
-			new Ennemi(EnnemiType.ALIEN, 0, 0)
-		]
+			new Ennemi(EnnemiType.ALIEN, 0, 0),
+		];
 	}
 
 	public setAutoRespawn(value: boolean) {
@@ -102,17 +101,19 @@ export default class SpawnManager {
 
 	tick(timestamp: number) {
 		// Spawn
-		if (this.ennemis_spawned < this.ENNEMI_COUNT) {
-			if (timestamp - this.last_spawn_time >= this.spawn_interval) {
-				this.respawn();
-				this.ennemis_spawned = this.ennemis.length;
-				this.last_spawn_time = timestamp;
+		if (this.autoRespawn) {
+			if (this.ennemis_spawned < this.ENNEMI_COUNT) {
+				if (timestamp - this.last_spawn_time >= this.spawn_interval) {
+					this.respawn();
+					this.ennemis_spawned = this.ennemis.length;
+					this.last_spawn_time = timestamp;
+				}
 			}
-		}
-		if (this.ENNEMI_COUNT < 30) {
-			if (timestamp - this.last_new_spawn >= this.new_spawn_interval) {
-				this.ENNEMI_COUNT += 1;
-				this.last_new_spawn = timestamp;
+			if (this.ENNEMI_COUNT < 30) {
+				if (timestamp - this.last_new_spawn >= this.new_spawn_interval) {
+					this.ENNEMI_COUNT += 1;
+					this.last_new_spawn = timestamp;
+				}
 			}
 		}
 

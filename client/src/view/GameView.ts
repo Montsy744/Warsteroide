@@ -1,4 +1,4 @@
-import { EnnemiImageMap } from '../../../common/entite/EnnemiType';
+import { ENNEMI_CONFIGS, EnnemiImageMap, EnnemiType } from '../../../common/entite/EnnemiType';
 import { BonusImageMap } from '../../../common/entite/BonusType.ts';
 import type {
 	BonusState,
@@ -12,6 +12,7 @@ import { Socket } from 'socket.io-client';
 import type Impact from '../../../common/entite/Impact.ts';
 import { imgExploTab } from '../../constant/index.ts';
 import Router from '../Router/Router.ts';
+import type Ennemi from '../../../common/entite/Ennemi.ts';
 
 export default class GameView extends View {
 	partie: Partie;
@@ -23,6 +24,7 @@ export default class GameView extends View {
 	touches: Record<string, boolean> = {};
 	currentRoomId: string = '';
 	canvasResizeObserver: ResizeObserver;
+	mouse = { x: 0, y: 0, down: false };
 	mouse = { x: 0, y: 0, down: false };
 
 	// Cache des images ennemis & joueurs
@@ -204,7 +206,7 @@ export default class GameView extends View {
 		this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
 	}
 
-	dessinerEnnemi(img : HTMLImageElement, x: number, y: number) {
+	dessinerEnnemi(img: HTMLImageElement, x: number, y: number) {
 		this.ctx.drawImage(img, x, y, 50, 50);
 	}
 
@@ -258,6 +260,12 @@ export default class GameView extends View {
 		if (img?.complete) {
 			this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
 		}
+	}
+
+	dessinerBoss(boss: Ennemi) {
+		const img = new Image();
+		img.src = ENNEMI_CONFIGS[boss.type].image_path;
+		this.ctx.drawImage(img, boss.pos_x, boss.pos_y, 150, 150);
 	}
 
 	reset() {

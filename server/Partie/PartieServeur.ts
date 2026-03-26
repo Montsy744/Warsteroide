@@ -3,12 +3,19 @@
 // Reçoit les inputs des clients, calcule l'état, l'émet à tous.
 
 import Joueur from '../../common/entite/Joueur.ts';
-import type { GameState, TirState } from '../../common/GameState.ts';
+import type {
+	BossTirState,
+	GameState,
+	TirState,
+} from '../../common/GameState.ts';
 import SpawnManager from './SpawnManager.ts';
 import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
 import type { BonusType } from '../../common/entite/BonusType.ts';
 import type Impact from '../../common/entite/Impact.ts';
+import type MissionServeur from '../Histoire/MissionServer.ts';
+import type { EnnemiType } from '../../common/entite/EnnemiType.ts';
+import type Ennemi from '../../common/entite/Ennemi.ts';
 
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
@@ -24,7 +31,8 @@ export default class PartieServeur {
 	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
 	protected tirs: TirState[] = [];
 	spawnManager: SpawnManager;
-	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
+	private inputssouris: Map<string, { x: number; y: number; down: boolean }> =
+		new Map();
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
@@ -32,22 +40,29 @@ export default class PartieServeur {
 	intervalId: NodeJS.Timeout | null = null;
 	protected impacts: Impact[] = [];
 	private tickMort: Map<string, number> = new Map();
-	private tickMort: Map<string, number> = new Map();
 	protected canvas_width: number = CANVAS_WIDTH;
 	protected canvas_height: number = CANVAS_HEIGHT;
 	protected difficulte: string;
-	protected acceleration : number = 0.15;
-	protected vitesse_max : number = 7;
-	protected vitesse_min : number = 1;
+	protected acceleration: number = 0.15;
+	protected vitesse_max: number = 7;
+	protected vitesse_min: number = 1;
 
-	constructor(io: IOServer, roomId: string, nom: string, maxJoueur: number, difficulte:string, canvas_width:number, canvas_height:number) {
+	constructor(
+		io: IOServer,
+		roomId: string,
+		nom: string,
+		maxJoueur: number,
+		difficulte: string,
+		canvas_width: number,
+		canvas_height: number
+	) {
 		this.io = io;
 		this.roomId = roomId;
 		this.nom = nom;
 		this.maxJoueur = maxJoueur;
 		this.difficulte = difficulte;
-		if(canvas_width) this.canvas_width = canvas_width;
-		if(canvas_height) this.canvas_height = canvas_height;
+		if (canvas_width) this.canvas_width = canvas_width;
+		if (canvas_height) this.canvas_height = canvas_height;
 
 		this.spawnManager = new SpawnManager(this.canvas_width, this.canvas_height);
 	}
@@ -94,7 +109,11 @@ export default class PartieServeur {
 		}
 	}
 
-	setInput(socketId: string, touches: Record<string, boolean>, souris: { x: number, y: number, down: boolean }) {
+	setInput(
+		socketId: string,
+		touches: Record<string, boolean>,
+		souris: { x: number; y: number; down: boolean }
+	) {
 		this.inputs.set(socketId, touches);
 		this.inputssouris.set(socketId, souris);
 	}
@@ -112,7 +131,7 @@ export default class PartieServeur {
 	}
 
 	public getDifficulte(): string {
-		if(this.difficulte) return this.difficulte;
+		if (this.difficulte) return this.difficulte;
 		return 'Moyen';
 	}
 
@@ -133,17 +152,30 @@ export default class PartieServeur {
 		this.tick++;
 
 		// S'il y a une partie en cours et que tous les joueurs sont morts
-		const joueursEnVie = Array.from(this.joueurs.values()).filter(j => j.vie > 0);
+		const joueursEnVie = Array.from(this.joueurs.values()).filter(
+			j => j.vie > 0
+		);
 		if (this.joueurs.size > 0 && joueursEnVie.length === 0 && this.running) {
-			console.log("Joueurs : "+this.joueurs.size+" , En Vie : "+joueursEnVie.length+" , Running : "+this.running);
+			console.log(
+				'Joueurs : ' +
+					this.joueurs.size +
+					' , En Vie : ' +
+					joueursEnVie.length +
+					' , Running : ' +
+					this.running
+			);
 			this.terminerPartie();
-			return; 
+			return;
 		}
 
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
 			if (joueur.vie <= 0) return;
-			const mouse = this.inputssouris.get(socketId) || { x: 0, y: 0, down: false };;
+			const mouse = this.inputssouris.get(socketId) || {
+				x: 0,
+				y: 0,
+				down: false,
+			};
 			const touches = this.inputs.get(socketId) ?? {};
 
 			let mouvement = false;
@@ -178,16 +210,25 @@ export default class PartieServeur {
 			}
 			
 			if (mouvement) {
-				joueur.vitesse = Math.min(joueur.vitesse + this.acceleration, this.vitesse_max);
-			}else{
+				joueur.vitesse = Math.min(
+					joueur.vitesse + this.acceleration,
+					this.vitesse_max
+				);
+			} else {
 				joueur.vitesse *= 0.9;
 				if (joueur.vitesse < this.vitesse_min) {
 					joueur.vitesse = this.vitesse_min;
 				}
 			}
 
-			joueur.pos_x = Math.max(32, Math.min(this.canvas_width - 32, joueur.pos_x));
-			joueur.pos_y = Math.max(32, Math.min(this.canvas_height - 32, joueur.pos_y));
+			joueur.pos_x = Math.max(
+				32,
+				Math.min(this.canvas_width - 32, joueur.pos_x)
+			);
+			joueur.pos_y = Math.max(
+				32,
+				Math.min(this.canvas_height - 32, joueur.pos_y)
+			);
 
 			// Tir automatique
 			const lastShot = this.lastShots.get(socketId) ?? 0;
@@ -284,11 +325,20 @@ export default class PartieServeur {
 			})),
 			tirs: this.tirs,
 			impact: this.impacts,
+			boss: null,
+			bossTirs: [],
 		};
+
+		const { boss, bossTirs } = this.getBossState();
+		gameState.boss = boss;
+		gameState.bossTirs = bossTirs;
 
 		if (this.tick % 60 === 0) {
 			// Log toutes les 60 frames pour ne pas flood
-			console.log("Pseudo : " + (gameState.players.length>0 ? gameState.players[0].nom : ""));
+			console.log(
+				'Pseudo : ' +
+					(gameState.players.length > 0 ? gameState.players[0].nom : '')
+			);
 			console.log('Nombre de joueurs en vie:', gameState.players.length);
 			//console.log('Vitesse joueur 1:', this.joueurs.get(gameState.players[0].id)?.vitesse ?? "N/A");
 			// console.log('Nombre de bonus actifs :',this.spawnManager.getBonus().length);
@@ -298,10 +348,16 @@ export default class PartieServeur {
 
 	private terminerPartie() {
 		console.log(`Fin de partie pour la room ${this.roomId}`);
-		
-		const scoreTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.score, 0);
-		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.ennemisTues, 0);
-		const tempsTotal = Math.floor(this.tick / 60);
+
+		const scoreTotal = Array.from(this.joueurs.values()).reduce(
+			(sum, j) => sum + j.score,
+			0
+		);
+		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce(
+			(sum, j) => sum + j.ennemisTues,
+			0
+		);
+		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
 
 		// Temps survécu individuel : tick de mort ou tick final si encore en vie
 		this.joueurs.forEach((joueur, socketId) => {
@@ -310,9 +366,9 @@ export default class PartieServeur {
 		});
 
 		this.io.to(this.roomId).emit('gameOver', {
-			scoreTotal,
-			tempsTotal,
-			ennemisTuesTotal,
+			scoreTotal: scoreTotal,
+			tempsTotal: tempsSurvecu,
+			ennemisTuesTotal: ennemisTuesTotal,
 		});
 
 		this.stop();
@@ -327,18 +383,25 @@ export default class PartieServeur {
 		this.running = false;
 		this.tirs = [];
 		this.impacts = [];
-		this.spawnManager.setEnnemis([]); 
-		this.spawnManager.setBonus([]);  
+		this.spawnManager.setEnnemis([]);
+		this.spawnManager.setBonus([]);
 		this.tick = 0;
 		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
 			joueur.vie = joueur.vie_max; 
 			joueur.score = 0;
 			joueur.pos_x = 200;
-			
+
 			joueur.pos_y = this.canvas_height / 2;
 			this.lastShots.set(socketId, 0);
 			this.inputs.set(socketId, {});
 		});
+	}
+
+	protected getBossState(): {
+		boss: Ennemi | null;
+		bossTirs: BossTirState[];
+	} {
+		return { boss: null, bossTirs: [] };
 	}
 }

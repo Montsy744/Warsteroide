@@ -84,7 +84,7 @@ export default class RejouerView extends View {
         });
 
         this.socket.emit('getScoreLocal');
-    }
+    } 
     hide(){
         super.hide();
         this.socket.off('scoreLocal');
