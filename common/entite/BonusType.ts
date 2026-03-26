@@ -35,7 +35,7 @@ export const BONUS_CONFIGS: Record<BonusType, BonusConfig> = {
         nom: 'Score',
         image_path: '/assets/bonusx3.png',
         vitesse: 1,
-        valeur: 400,
+        valeur: 3,
         poids: 7,
     },
     [BonusType.TIR_DOUBLE]: {
