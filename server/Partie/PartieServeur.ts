@@ -21,13 +21,9 @@ export default class PartieServeur {
 	protected maxJoueur: number;
 	protected joueurs: Map<string, Joueur> = new Map();
 	protected inputs: Map<string, Record<string, boolean>> = new Map();
-<<<<<<< HEAD
 	protected tirs: TirState[] = [];
 	spawnManager: SpawnManager;
-=======
 	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
-	protected tirs: TirState[] = [];
-	spawnManager: SpawnManager;
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
