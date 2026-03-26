@@ -99,7 +99,7 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 	},
 	// --- Boss ---
 	[EnnemiType.Sebastion]: {
-		image_path: '/assets/Boss/histoire/spr_butterfly_purple.png',
+		image_path: '/assets/Ennemi/histoire/spr_butterfly_purple.png',
 		vie_max: 250,
 		vitesse: 1,
 		score_on_kill: 2000,
@@ -107,7 +107,7 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 		isBoss: true,
 	},
 	[EnnemiType.Sully_Van]: {
-		image_path: '/assets/Boss/histoire/spr_caterpilar_02_green.png',
+		image_path: '/assets/Ennemi/histoire/spr_caterpilar_02_green.png',
 		vie_max: 400,
 		vitesse: 1,
 		score_on_kill: 3500,
@@ -115,7 +115,7 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 		isBoss: true,
 	},
 	[EnnemiType.FL0R1AN]: {
-		image_path: '/assets/Boss/histoire/spr_centipede_red.png',
+		image_path: '/assets/Ennemi/histoire/spr_centipede_red.png',
 		vie_max: 700,
 		vitesse: 1,
 		score_on_kill: 6000,
