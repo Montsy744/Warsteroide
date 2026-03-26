@@ -1,3 +1,4 @@
+import { Astres } from '../../../constant';
 import type Astre from './Astre';
 import type Star from './Stars';
 
@@ -10,19 +11,7 @@ export class Space {
 	STAR_COUNT = 300;
 	astres: Array<Astre> = [];
 	MAX_OTHER_ASTRE = 5;
-	IMG_OTHER_ASTRE = [
-		'/assets/bg/spr_cluster1.png',
-		'/assets/bg/spr_cluster2.png',
-		'/assets/bg/spr_overlay_sky_starsblue.png',
-		'/assets/bg/spr_overlay_sky_starspurple.png',
-		'/assets/bg/spr_overlay_sky_starsred.png',
-		'/assets/bg/spr_planet_black.png',
-		'/assets/bg/spr_planet_blue.png',
-		'/assets/bg/spr_planet_pink.png',
-		'/assets/bg/spr_star_green.png',
-		'/assets/bg/spr_star_red.png',
-		'/assets/bg/spr_star_red2.png',
-	];
+	IMG_OTHER_ASTRE = Astres
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas;

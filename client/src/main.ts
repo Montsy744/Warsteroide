@@ -1,4 +1,4 @@
-import { Space } from './backgroundCanva/Space';
+import { Space } from './backgroundCanva/space/Space';
 import AccueilView from './view/AcceuilView';
 import ChoixJeuView from './view/ChoixJeuView';
 
