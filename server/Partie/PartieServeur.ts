@@ -3,13 +3,19 @@
 // Reçoit les inputs des clients, calcule l'état, l'émet à tous.
 
 import Joueur from '../../common/entite/Joueur.ts';
-import type { BossTirState, GameState, TirState } from '../../common/GameState.ts';
+import type {
+	BossTirState,
+	GameState,
+	TirState,
+} from '../../common/GameState.ts';
 import SpawnManager from './SpawnManager.ts';
 import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
 import type { BonusType } from '../../common/entite/BonusType.ts';
 import type Impact from '../../common/entite/Impact.ts';
 import type MissionServeur from '../Histoire/MissionServer.ts';
+import type { EnnemiType } from '../../common/entite/EnnemiType.ts';
+import type Ennemi from '../../common/entite/Ennemi.ts';
 
 const CANVAS_WIDTH = 1280;
 const CANVAS_HEIGHT = 720;
@@ -25,14 +31,14 @@ export default class PartieServeur {
 	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
 	protected tirs: TirState[] = [];
 	spawnManager: SpawnManager;
-	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
+	private inputssouris: Map<string, { x: number; y: number; down: boolean }> =
+		new Map();
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
 	protected running: boolean = false;
 	intervalId: NodeJS.Timeout | null = null;
 	protected impacts: Impact[] = [];
-	private tickMort: Map<string, number> = new Map();
 	private tickMort: Map<string, number> = new Map();
 	protected canvas_width: number = CANVAS_WIDTH;
 	protected canvas_height: number = CANVAS_HEIGHT;
@@ -100,7 +106,11 @@ export default class PartieServeur {
 		}
 	}
 
-	setInput(socketId: string, touches: Record<string, boolean>, souris: { x: number, y: number, down: boolean }) {
+	setInput(
+		socketId: string,
+		touches: Record<string, boolean>,
+		souris: { x: number; y: number; down: boolean }
+	) {
 		this.inputs.set(socketId, touches);
 		this.inputssouris.set(socketId, souris);
 	}
@@ -158,7 +168,11 @@ export default class PartieServeur {
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
 			if (joueur.vie <= 0) return;
-			const mouse = this.inputssouris.get(socketId) || { x: 0, y: 0, down: false };;
+			const mouse = this.inputssouris.get(socketId) || {
+				x: 0,
+				y: 0,
+				down: false,
+			};
 			const touches = this.inputs.get(socketId) ?? {};
 
 			let mouvement = false;
@@ -342,6 +356,12 @@ export default class PartieServeur {
 		);
 		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
 
+		// Temps survécu individuel : tick de mort ou tick final si encore en vie
+		this.joueurs.forEach((joueur, socketId) => {
+			const mort = this.tickMort.get(socketId) ?? this.tick;
+			joueur.tempsSurvecu = Math.floor(mort / 60);
+		});
+
 		this.io.to(this.roomId).emit('gameOver', {
 			scoreTotal: scoreTotal,
 			tempsTotal: tempsSurvecu,
@@ -376,15 +396,8 @@ export default class PartieServeur {
 	}
 
 	protected getBossState(): {
-		boss: {
-			id: string;
-			type: string;
-			pos_x: number;
-			pos_y: number;
-			vie: number;
-			vie_max: number;
-		} | null;
-		bossTirs: BossTirState[]
+		boss: Ennemi | null;
+		bossTirs: BossTirState[];
 	} {
 		return { boss: null, bossTirs: [] };
 	}

@@ -1,6 +1,7 @@
 // common/GameState.ts
 
 import type { BonusType } from './entite/BonusType.ts';
+import type Ennemi from './entite/Ennemi.ts';
 import type { EnnemiType } from './entite/EnnemiType.ts';
 import type Impact from './entite/Impact.ts';
 
@@ -57,13 +58,6 @@ export interface GameState {
 	tirs: TirState[];
 	tick: number;
 	impact: Impact[];
-	boss?: {
-		id: string;
-		type: string;
-		pos_x: number;
-		pos_y: number;
-		vie: number;
-		vie_max: number;
-	} | null;
+	boss?: Ennemi | null;
 	bossTirs?: BossTirState[];
 }
