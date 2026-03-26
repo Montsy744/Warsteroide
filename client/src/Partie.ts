@@ -1,5 +1,5 @@
 import type GameView from './view/GameView';
-import type { GameState } from '../../common/GameState';
+import type { BossTirState, GameState } from '../../common/GameState';
 import type MissionView from './view/histoire/MissionView';
 import { ENNEMI_CONFIGS } from '../../common/entite/EnnemiType';
 
@@ -100,8 +100,18 @@ export default class Partie {
 
 				//dessiner le boss
 				const boss = this.gameState.boss;
-				if(boss) {
+				if (boss) {
 					this.view.dessinerBoss(boss);
+				}
+
+				//dessiner lest tirs du boss
+				const tirsBoss: BossTirState[] | undefined = this.gameState.bossTirs;
+				if (tirsBoss) {
+					for (const tir of tirsBoss) {
+						this.view.ctx.fillStyle = 'GREEN';
+						this.view.ctx.fillRect(tir.pos_x, tir.pos_y, 10, 10);
+						this.view.ctx.fillStyle = 'WHITE';
+					}
 				}
 
 				if (localPlayer) {

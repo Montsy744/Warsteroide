@@ -29,7 +29,7 @@ export const MISSIONS: MissionConfig[] = [
 	{
 		id: 2,
 		nom: "L'attaques des dinosaures",
-		dureeVagueMs: 150_000,
+		dureeVagueMs: 1_000,
 		ennemisVague: [
 			{ type: EnnemiType.METEOR, spawnRateMs: 1500, maxSimultanes: 4 },
 			{ type: EnnemiType.COMETE, spawnRateMs: 1500, maxSimultanes: 3 },
