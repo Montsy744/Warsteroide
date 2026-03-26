@@ -51,6 +51,9 @@ export default class PartieServeur {
 	}
 
 	addJoueur(socketId: string, joueur: Joueur) {
+		if(this.difficulte === 'difficile'){ joueur.setVieMax(2)}
+		else if(this.difficulte === 'moyen'){ joueur.setVieMax(3)}
+		else {joueur.setVieMax(5)}
 		joueur.vie = joueur.vie_max;
 		joueur.score = 0;
 		joueur.ennemisTues = 0;
@@ -327,7 +330,7 @@ export default class PartieServeur {
 		this.tick = 0;
 		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
-			joueur.vie = 3; 
+			joueur.vie = joueur.vie_max; 
 			joueur.score = 0;
 			joueur.pos_x = 200;
 			
