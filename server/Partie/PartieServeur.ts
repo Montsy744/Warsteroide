@@ -21,6 +21,7 @@ export default class PartieServeur {
 	private maxJoueur: number;
 	private joueurs: Map<string, Joueur> = new Map();
 	private inputs: Map<string, Record<string, boolean>> = new Map();
+	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
 	private tirs: TirState[] = [];
 	private spawnManager: SpawnManager;
 	private io: IOServer;
@@ -29,6 +30,7 @@ export default class PartieServeur {
 	private running: boolean = false;
 	private intervalId: NodeJS.Timeout | null = null;
 	private impacts: Impact[] = [];
+	private tickMort: Map<string, number> = new Map();
 	private canvas_width: number = CANVAS_WIDTH;
 	private canvas_height: number = CANVAS_HEIGHT;
 	private difficulte: string;
@@ -49,18 +51,24 @@ export default class PartieServeur {
 	}
 
 	addJoueur(socketId: string, joueur: Joueur) {
+		joueur.vie = joueur.vie_max;
+		joueur.score = 0;
+		joueur.ennemisTues = 0;
 		joueur.pos_x = 200;
 		joueur.pos_y = this.canvas_height / 2;
 		this.joueurs.set(socketId, joueur);
 		this.inputs.set(socketId, {});
 		this.lastShots.set(socketId, 0);
+		this.tickMort.delete(socketId);
 		console.log(`Joueur ajouté : ${joueur.nom} (${socketId})`);
 	}
 
 	removeJoueur(socketId: string) {
 		this.joueurs.delete(socketId);
 		this.inputs.delete(socketId);
+		this.inputssouris.delete(socketId);
 		this.lastShots.delete(socketId);
+		this.tickMort.delete(socketId);
 		console.log(`Joueur retiré : ${socketId}`);
 
 		if (this.joueurs.size === 0) {
@@ -81,8 +89,9 @@ export default class PartieServeur {
 		}
 	}
 
-	setInput(socketId: string, touches: Record<string, boolean>) {
+	setInput(socketId: string, touches: Record<string, boolean>, souris: { x: number, y: number, down: boolean }) {
 		this.inputs.set(socketId, touches);
+		this.inputssouris.set(socketId, souris);
 	}
 
 	start() {
@@ -109,6 +118,11 @@ export default class PartieServeur {
 	public getMaxNbJoueur() {
 		return this.maxJoueur;
 	}
+
+	public isRunning(): boolean {
+		return this.running;
+	}
+
 	private update() {
 		const now = Date.now();
 		this.tick++;
@@ -124,8 +138,9 @@ export default class PartieServeur {
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
 			if (joueur.vie <= 0) return;
-			
+			const mouse = this.inputssouris.get(socketId) || { x: 0, y: 0, down: false };;
 			const touches = this.inputs.get(socketId) ?? {};
+
 			let mouvement = false;
 			if (touches['z'] || touches['arrowup']) {
 				joueur.pos_y -= joueur.vitesse;
@@ -144,6 +159,19 @@ export default class PartieServeur {
 				mouvement = true;
 			}
 
+			if (mouse.down) {
+				const dx = mouse.x - joueur.pos_x;
+				const dy = mouse.y - joueur.pos_y;
+				const distance = Math.sqrt(dx * dx + dy * dy);
+
+				if (distance > 5) {
+					const angle = Math.atan2(dy, dx);
+					joueur.pos_x += Math.cos(angle) * joueur.vitesse;
+					joueur.pos_y += Math.sin(angle) * joueur.vitesse;
+					mouvement = true;
+				}
+			}
+			
 			if (mouvement) {
 				joueur.vitesse = Math.min(joueur.vitesse + this.acceleration, this.vitesse_max);
 			}else{
@@ -200,6 +228,12 @@ export default class PartieServeur {
 				this.joueurs,
 				this.spawnManager.getEnnemis()
 			);
+		// Enregistrer le tick de mort pour les joueurs qui viennent de mourir
+		joueursMisAJour.forEach((joueur, socketId) => {
+			if (joueur.vie <= 0 && !this.tickMort.has(socketId)) {
+				this.tickMort.set(socketId, this.tick);
+			}
+		});
 		this.joueurs = joueursMisAJour;
 		this.spawnManager.setEnnemis(ennemisApresContact);
 
@@ -259,12 +293,18 @@ export default class PartieServeur {
 		
 		const scoreTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.score, 0);
 		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.ennemisTues, 0);
-		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
+		const tempsTotal = Math.floor(this.tick / 60);
+
+		// Temps survécu individuel : tick de mort ou tick final si encore en vie
+		this.joueurs.forEach((joueur, socketId) => {
+			const mort = this.tickMort.get(socketId) ?? this.tick;
+			joueur.tempsSurvecu = Math.floor(mort / 60);
+		});
 
 		this.io.to(this.roomId).emit('gameOver', {
-			scoreTotal: scoreTotal,
-			tempsTotal: tempsSurvecu,
-			ennemisTuesTotal: ennemisTuesTotal
+			scoreTotal,
+			tempsTotal,
+			ennemisTuesTotal,
 		});
 
 		this.stop();
@@ -282,6 +322,7 @@ export default class PartieServeur {
 		this.spawnManager.setEnnemis([]); 
 		this.spawnManager.setBonus([]);  
 		this.tick = 0;
+		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
 			joueur.vie = 3; 
 			joueur.score = 0;

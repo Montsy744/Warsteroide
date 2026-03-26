@@ -33,7 +33,6 @@ export default class RejouerView extends View {
     private clearLocalStats() {
         const stats = [
             'scoreTotal', 
-            'tempsSurvecuLocal', 
             'tempsTotal'
         ];
         stats.forEach(key => localStorage.removeItem(key));
@@ -68,16 +67,15 @@ export default class RejouerView extends View {
     show(){
         super.show();
 
-        this.socket.on('scoreLocal', (data: { score: number, ennemisTues: number }) => {
+        this.socket.on('scoreLocal', (data: { score: number, ennemisTues: number, tempsSurvecu: number }) => {
             const scoreTotal = localStorage.getItem('scoreTotal') || "0";
-            const tempsLocal = localStorage.getItem('tempsSurvecuLocal') || "0";
             const tempsTotal = localStorage.getItem('tempsTotal') || "0";
             const ennemisTuesTotal = localStorage.getItem('ennemisTuesTotal') ||"0";
 
             this.updateStats(
                 data.score,
                 parseInt(scoreTotal),
-                parseInt(tempsLocal),
+                data.tempsSurvecu,
                 parseInt(tempsTotal),
                 data.ennemisTues,
                 parseInt(ennemisTuesTotal)
