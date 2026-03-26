@@ -3,7 +3,11 @@
 // Reçoit les inputs des clients, calcule l'état, l'émet à tous.
 
 import Joueur from '../../common/entite/Joueur.ts';
-import type { BossTirState, GameState, TirState } from '../../common/GameState.ts';
+import type {
+	BossTirState,
+	GameState,
+	TirState,
+} from '../../common/GameState.ts';
 import SpawnManager from './SpawnManager.ts';
 import GestionnaireCollisions from './GestionnaireCollisions.ts';
 import { Server as IOServer } from 'socket.io';
@@ -24,7 +28,8 @@ export default class PartieServeur {
 	protected inputs: Map<string, Record<string, boolean>> = new Map();
 	protected tirs: TirState[] = [];
 	spawnManager: SpawnManager;
-	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
+	private inputssouris: Map<string, { x: number; y: number; down: boolean }> =
+		new Map();
 	protected io: IOServer;
 	protected tick: number = 0;
 	protected lastShots: Map<string, number> = new Map();
@@ -98,7 +103,11 @@ export default class PartieServeur {
 		}
 	}
 
-	setInput(socketId: string, touches: Record<string, boolean>, souris: { x: number, y: number, down: boolean }) {
+	setInput(
+		socketId: string,
+		touches: Record<string, boolean>,
+		souris: { x: number; y: number; down: boolean }
+	) {
 		this.inputs.set(socketId, touches);
 		this.inputssouris.set(socketId, souris);
 	}
@@ -156,7 +165,11 @@ export default class PartieServeur {
 		// Déplacer les joueurs selon leurs inputs
 		this.joueurs.forEach((joueur, socketId) => {
 			if (joueur.vie <= 0) return;
-			const mouse = this.inputssouris.get(socketId) || { x: 0, y: 0, down: false };;
+			const mouse = this.inputssouris.get(socketId) || {
+				x: 0,
+				y: 0,
+				down: false,
+			};
 			const touches = this.inputs.get(socketId) ?? {};
 
 			let mouvement = false;
@@ -189,7 +202,7 @@ export default class PartieServeur {
 					mouvement = true;
 				}
 			}
-			
+
 			if (mouvement) {
 				joueur.vitesse = Math.min(
 					joueur.vitesse + this.acceleration,
@@ -327,11 +340,11 @@ export default class PartieServeur {
 	private terminerPartie() {
 		console.log(`Fin de partie pour la room ${this.roomId}`);
 
-		const scoreTotal = Array.from(this.joueurs.values()).reduce(
+		const scoreTotal : number = Array.from(this.joueurs.values()).reduce(
 			(sum, j) => sum + j.score,
 			0
 		);
-		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce(
+		const ennemisTuesTotal : number = Array.from(this.joueurs.values()).reduce(
 			(sum, j) => sum + j.ennemisTues,
 			0
 		);
@@ -379,7 +392,7 @@ export default class PartieServeur {
 			vie: number;
 			vie_max: number;
 		} | null;
-		bossTirs: BossTirState[]
+		bossTirs: BossTirState[];
 	} {
 		return { boss: null, bossTirs: [] };
 	}
