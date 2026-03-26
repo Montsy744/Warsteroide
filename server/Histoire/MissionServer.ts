@@ -4,11 +4,11 @@ import { Server as IOServer } from 'socket.io';
 import PartieServeur from '../Partie/PartieServeur.ts';
 
 export const MissionPhase = {
-	WAVE : 'WAVE',
-	BOSS : 'BOSS',
-	VICTORY : 'VICTORY',
-}
-type MissionPhase = typeof MissionPhase[keyof typeof MissionPhase];
+	WAVE: 'WAVE',
+	BOSS: 'BOSS',
+	VICTORY: 'VICTORY',
+};
+type MissionPhase = (typeof MissionPhase)[keyof typeof MissionPhase];
 
 export default class MissionServeur extends PartieServeur {
 	private config: MissionConfig;
@@ -112,14 +112,20 @@ export default class MissionServeur extends PartieServeur {
 		console.log(`[Mission ${this.config.id}] Victoire !`);
 		this.phase = MissionPhase.VICTORY;
 
-		const scoreTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.score, 0);
-		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce((sum, j) => sum + j.ennemisTues, 0);
+		const scoreTotal = Array.from(this.joueurs.values()).reduce(
+			(sum, j) => sum + j.score,
+			0
+		);
+		const ennemisTuesTotal = Array.from(this.joueurs.values()).reduce(
+			(sum, j) => sum + j.ennemisTues,
+			0
+		);
 		const tempsSurvecu = Math.floor(this.tick / 60);
 
 		this.io.to(this.roomId).emit('gameOver', {
 			scoreTotal: scoreTotal,
 			tempsTotal: tempsSurvecu,
-			ennemisTuesTotal: ennemisTuesTotal
+			ennemisTuesTotal: ennemisTuesTotal,
 		});
 		this.stop();
 	}

@@ -5,7 +5,7 @@ import type {
 	GameState,
 	PlayerState,
 } from '../../../common/GameState';
-import type { Space } from '../backgroundCanva/Space';
+import type { Space } from '../backgroundCanva/space/Space';
 import Partie from '../Partie';
 import View from './View';
 import { Socket } from 'socket.io-client';
