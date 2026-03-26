@@ -10,8 +10,9 @@ export default class GestionnaireCollisions {
 	static toucheEnnemi(
 		tirs: TirState[],
 		ennemis: Ennemi[],
-		joueurs: Map<string, Joueur>
-	): { ennemis: Ennemi[]; tirs: TirState[]; impact: Impact[] } {
+		joueurs: Map<string, Joueur>,
+		boss?: Ennemi
+	): { ennemis: Ennemi[]; tirs: TirState[]; impact: Impact[]; boss?: Ennemi } {
 		// un tir touche un ennemi
 		const tirsRestants: TirState[] = [...tirs]; // copie du tab tirs pour pas utiliser l'original
 		const impacts: Impact[] = [];
@@ -43,12 +44,34 @@ export default class GestionnaireCollisions {
 			return true;
 		});
 
-		return { ennemis, tirs: tirsRestants, impact: impacts };
+		if(boss) {
+			const tirIndex = tirsRestants.findIndex(
+				tir =>
+					tir.pos_x + 10 > boss.pos_x
+			);
+			if (tirIndex !== -1) {
+				boss.addVie(-1);
+				const tir = tirsRestants[tirIndex];
+				tirsRestants.splice(tirIndex, 1);
+
+				impacts.push(new Impact(tir.pos_x, tir.pos_y));
+
+				if (boss.vie == 0) {
+					const joueur = joueurs.get(tir.owner_id);
+					if (joueur) {
+						joueur.score += boss.score_on_kill;
+						joueur.ennemisTues = (joueur.ennemisTues || 0) + 1;
+					}
+				}
+			}
+		}
+		return { ennemis, tirs: tirsRestants, impact: impacts, boss };
 	}
 
 	static toucheJoueur(
 		joueurs: Map<string, Joueur>,
-		ennemis: Ennemi[]
+		ennemis: Ennemi[],
+		boss?: Ennemi
 	): { joueurs: Map<string, Joueur>; ennemis: Ennemi[] } {
 		//un ennemi touche un joueur
 		const JOUEUR_SIZE = 128;
@@ -69,6 +92,13 @@ export default class GestionnaireCollisions {
 				}
 				return true;
 			});
+			if(boss){
+				const collision = joueur.pos_x + JOUEUR_SIZE / 2 > boss.pos_x;
+				if (collision) {
+					joueur.addVie(-1);
+					return false;
+				}
+			}
 		});
 
 		return { joueurs, ennemis };
