@@ -100,7 +100,7 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 	// --- Boss ---
 	[EnnemiType.Sebastion]: {
 		image_path: '/assets/Ennemi/histoire/spr_butterfly_purple.png',
-		vie_max: 250,
+		vie_max: 10,
 		vitesse: 1,
 		score_on_kill: 2000,
 		poids: 0,
