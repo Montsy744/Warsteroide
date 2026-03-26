@@ -121,12 +121,11 @@ export default class MissionView extends View {
 				});
 			}
 		}, 1000 / 60);
-
-		this.lancerJeu();
 	}
 
 	setRoomId(id: string) {
 		this.currentRoomId = id;
+		this.lancerJeu();
 	}
 
 	getEnnemiImage(type: string): HTMLImageElement | undefined {
@@ -192,5 +191,26 @@ export default class MissionView extends View {
 		this.socket.emit('startGame', {
 			roomId: this.currentRoomId,
 		});
+	}
+
+	reset() {
+		this.mission.stop();
+		this.mission.resetState();
+
+		if (this.mySocketId && this.currentRoomId) {
+			this.socket.emit('leaveGame', {
+				roomId: this.currentRoomId,
+			});
+		}
+
+		// this.currentRoomId = '';
+		this.touches = {};
+		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+		this.element.querySelector('.life')!.innerHTML = '';
+		this.element.querySelector('.score')!.innerHTML =
+			'<h1 class="futur">0</h1>';
+
+		const btn = this.element.querySelector('.lanceGame') as HTMLElement;
+		if (btn) btn.style.display = 'block';
 	}
 }

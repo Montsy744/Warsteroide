@@ -65,7 +65,6 @@ Router.routes = [
 	{ path: '/mission2Defil', view: defileMission2 },
 	{ path: '/mission3Defil', view: defileMission3 },
 	{ path: '/mission4Defil', view: defileMission4 },
-	{ path: '/mission', view: missionGame },
-	{ path: '/mission', view: missionGame },
+	{ path: '/mission', view: missionGame }
 ];
 Router.navigate('/');
