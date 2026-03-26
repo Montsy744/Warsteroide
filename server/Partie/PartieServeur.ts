@@ -187,16 +187,12 @@ export default class PartieServeur {
 			// Tir automatique
 			const lastShot = this.lastShots.get(socketId) ?? 0;
 			if (now - lastShot >= SHOT_INTERVAL_MS) {
-				const ecartTir = 20;
-				const offsetDepart = -((joueur.nbTir - 1) * ecartTir) / 2;
-				for(let i = 0; i<joueur.nbTir*1; i++){
-					this.tirs.push({
-						id: crypto.randomUUID(),
-						pos_x: joueur.pos_x,
-						pos_y: joueur.pos_y + offsetDepart + (i*ecartTir),
-						owner_id: socketId,
-					});
-				}
+				this.tirs.push({
+					id: crypto.randomUUID(),
+					pos_x: joueur.pos_x,
+					pos_y: joueur.pos_y,
+					owner_id: socketId,
+				});
 				this.lastShots.set(socketId, now);
 			}
 		});
@@ -326,13 +322,12 @@ export default class PartieServeur {
 		this.spawnManager.setEnnemis([]); 
 		this.spawnManager.setBonus([]);  
 		this.tick = 0;
-		
 		this.tickMort.clear();
 		this.joueurs.forEach((joueur, socketId) => {
 			joueur.vie = 3; 
 			joueur.score = 0;
 			joueur.pos_x = 200;
-			joueur.nbTir = 1;
+			
 			joueur.pos_y = this.canvas_height / 2;
 			this.lastShots.set(socketId, 0);
 			this.inputs.set(socketId, {});
