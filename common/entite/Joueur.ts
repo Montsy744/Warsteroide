@@ -8,6 +8,7 @@ export default class Joueur extends Entite {
     is_invincible : boolean;
     ennemisTues : number = 0;
     tempsSurvecu : number = 0;
+    nbTir : number = 1;
 
     constructor(id: string, nom:string, image_path : string = "", vie_max : number, vitesse : number){
         super(nom, image_path, vie_max, vitesse);

@@ -187,12 +187,15 @@ export default class PartieServeur {
 			// Tir automatique
 			const lastShot = this.lastShots.get(socketId) ?? 0;
 			if (now - lastShot >= SHOT_INTERVAL_MS) {
-				this.tirs.push({
-					id: crypto.randomUUID(),
-					pos_x: joueur.pos_x,
-					pos_y: joueur.pos_y,
-					owner_id: socketId,
-				});
+				const ecartTir = 20;
+				const offsettir = -((joueur.nbTir - 1 ) * ecartTir) /2
+				for(let i =0; i< joueur.nbTir-1; i++)
+					this.tirs.push({
+						id: crypto.randomUUID(),
+						pos_x: joueur.pos_x,
+						pos_y: joueur.pos_y + offsettir + (i*ecartTir),
+						owner_id: socketId,
+					});
 				this.lastShots.set(socketId, now);
 			}
 		});

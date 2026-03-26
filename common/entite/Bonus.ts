@@ -19,13 +19,16 @@ export default class Bonus extends Entite {
                 joueur.vie = Math.min(joueur.vie + this.valeur, joueur.vie_max);
                 break;
             case BonusType.SCORE:
-                joueur.score += this.valeur;
+                joueur.score *= this.valeur;
                 break;
             case BonusType.INVINCIBILITE:
                 joueur.is_invincible = true;
                 setTimeout(() => {
                     joueur.is_invincible = false;
                 }, this.valeur);
+                break;
+            case BonusType.TIR_DOUBLE:
+                joueur.nbTir += 1;
                 break;
         }
     }
