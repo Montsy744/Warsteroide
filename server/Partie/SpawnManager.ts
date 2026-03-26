@@ -18,7 +18,7 @@ export default class SpawnManager {
 	private canvasHeight: number;
 	private bonus: Bonus[] = [];
 	private last_bonus_spawn: number = 0;
-	private bonus_spawn_interval: number = 30000;
+	private bonus_spawn_interval: number = 10000;
 
 	constructor(canvasWidth: number, canvasHeight: number) {
 		this.canvasWidth = canvasWidth;
