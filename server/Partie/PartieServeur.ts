@@ -21,6 +21,7 @@ export default class PartieServeur {
 	protected maxJoueur: number;
 	protected joueurs: Map<string, Joueur> = new Map();
 	protected inputs: Map<string, Record<string, boolean>> = new Map();
+	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
 	protected tirs: TirState[] = [];
 	spawnManager: SpawnManager;
 	private inputssouris: Map<string, { x: number, y: number, down: boolean } > = new Map();
@@ -30,6 +31,7 @@ export default class PartieServeur {
 	protected running: boolean = false;
 	intervalId: NodeJS.Timeout | null = null;
 	protected impacts: Impact[] = [];
+	private tickMort: Map<string, number> = new Map();
 	private tickMort: Map<string, number> = new Map();
 	protected canvas_width: number = CANVAS_WIDTH;
 	protected canvas_height: number = CANVAS_HEIGHT;
@@ -187,12 +189,15 @@ export default class PartieServeur {
 			// Tir automatique
 			const lastShot = this.lastShots.get(socketId) ?? 0;
 			if (now - lastShot >= SHOT_INTERVAL_MS) {
-				this.tirs.push({
-					id: crypto.randomUUID(),
-					pos_x: joueur.pos_x,
-					pos_y: joueur.pos_y,
-					owner_id: socketId,
-				});
+				const ecartTir = 20;
+				const offsettir = -((joueur.nbTir - 1 ) * ecartTir) /2
+				for(let i =0; i< joueur.nbTir-1; i++)
+					this.tirs.push({
+						id: crypto.randomUUID(),
+						pos_x: joueur.pos_x,
+						pos_y: joueur.pos_y + offsettir + (i*ecartTir),
+						owner_id: socketId,
+					});
 				this.lastShots.set(socketId, now);
 			}
 		});
