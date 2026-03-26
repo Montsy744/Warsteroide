@@ -2,7 +2,7 @@
 
 import Bonus from '../../common/entite/Bonus.ts';
 import Ennemi from '../../common/entite/Ennemi.ts';
-import { EnnemiType } from '../../common/entite/EnnemiType.ts';
+import { ENNEMI_CONFIGS, EnnemiType } from '../../common/entite/EnnemiType.ts';
 import { BonusType, BONUS_CONFIGS } from '../../common/entite/BonusType.ts';
 
 
@@ -59,11 +59,15 @@ export default class SpawnManager {
 		this.ennemis.push(nouvel);
 	}
 
-	public spawnEnnemi(type: EnnemiType) {
+
+	public spawnEnnemi(
+		type: EnnemiType
+	) {
+		const cfg = ENNEMI_CONFIGS[type];
 		const ennemi = new Ennemi(
 			type,
 			this.canvasWidth + 32, // spawn hors écran à droite
-			Math.random() * (this.canvasHeight - 64) + 32
+			Math.random() * (this.canvasHeight - 64) + 32,
 		);
 		this.ennemis.push(ennemi);
 	}
