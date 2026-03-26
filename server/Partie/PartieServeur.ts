@@ -351,16 +351,6 @@ export default class PartieServeur {
 		);
 		const tempsSurvecu = Math.floor(this.tick / 60); // secondes
 
-		const scoreTotal : number = Array.from(this.joueurs.values()).reduce(
-			(sum, j) => sum + j.score,
-			0
-		);
-		const ennemisTuesTotal : number = Array.from(this.joueurs.values()).reduce(
-			(sum, j) => sum + j.ennemisTues,
-			0
-		);
-		const tempsTotal = Math.floor(this.tick / 60);
-
 		// Temps survécu individuel : tick de mort ou tick final si encore en vie
 		this.joueurs.forEach((joueur, socketId) => {
 			const mort = this.tickMort.get(socketId) ?? this.tick;
