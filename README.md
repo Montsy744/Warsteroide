@@ -266,14 +266,9 @@ Calcul du score :
 Le jeu utilise **Socket.io** pour synchroniser les joueurs en temps
 réel.
 
-Flux simplifié :
+Diagrame de séquance des webSocket : 
 
-    Client → Server : connexion joueur
-    Server → Clients : liste des joueurs
-    Client → Server : déplacement
-    Server → Clients : mise à jour position
-    Client → Server : tir
-    Server → Clients : apparition projectile
+[](./public/readme/asset/diagramSequence.svg)
 
 ---
 
