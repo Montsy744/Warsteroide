@@ -25,6 +25,7 @@ d'arcade rétro.
 -   [Gameplay](#gameplay)
 -   [Diagrammes client / serveur](#communication-client--serveur)
 -   [Difficultés rencontrées](#difficultés-rencontrées)
+-   [Améliorations apportées](#améliorations-apportées)
 -   [Améliorations possibles](#améliorations-possibles)
 -   [Équipe](#équipe)
 
@@ -130,6 +131,11 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   │   ├── 🖼️ spr_star_green.png
 │   │   │   │   ├── 🖼️ spr_star_red.png
 │   │   │   │   └── 🖼️ spr_star_red2.png
+│   │   │   ├── 📁 logo
+│   │   │   │   ├── 🖼️ mission1.png
+│   │   │   │   ├── 🖼️ mission2.png
+│   │   │   │   ├── 🖼️ mission3.png
+│   │   │   │   └── 🖼️ mission4.png
 │   │   │   ├── 🖼️ 1-removebg-preview.png
 │   │   │   ├── 🖼️ 2-removebg-preview.png
 │   │   │   ├── 🖼️ 3-removebg-preview.png
@@ -140,12 +146,12 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   ├── 🖼️ go-removebg-preview.png
 │   │   │   ├── 🖼️ heart.png
 │   │   │   ├── 🖼️ heartVide.png
-│   │   │   ├── 🖼️ logoJeuxAvecFond.png
 │   │   │   ├── 🖼️ logoJeuxSansFond.png
 │   │   │   ├── 🖼️ perso1.png
 │   │   │   ├── 🖼️ perso2.png
 │   │   │   ├── 🖼️ perso3.png
-│   │   │   └── 🖼️ perso4.png
+│   │   │   ├── 🖼️ perso4.png
+│   │   │   └── 🖼️ perso5.png
 │   │   ├── 📁 css
 │   │   │   ├── 🎨 Accueil.css
 │   │   │   ├── 🎨 ChoixJeu.css
@@ -161,6 +167,7 @@ Un classement affiche les **10 meilleurs scores**.
 │   ├── 📁 src
 │   │   ├── 📁 Router
 │   │   │   ├── 📄 Route.ts
+│   │   │   ├── 📄 Router.test.ts
 │   │   │   └── 📄 Router.ts
 │   │   ├── 📁 backgroundCanva
 │   │   │   ├── 📄 Astre.ts
@@ -187,6 +194,7 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   ├── 📄 EnnemiType.ts
 │   │   ├── 📄 Entite.ts
 │   │   ├── 📄 Impact.ts
+│   │   ├── 📄 Joueur.test.ts
 │   │   └── 📄 Joueur.ts
 │   ├── 📄 GameState.ts
 │   └── 📄 Lobby.ts
@@ -198,12 +206,12 @@ Un classement affiche les **10 meilleurs scores**.
 │   ├── 📄 LobbyManager.ts
 │   └── 📄 serveur.ts
 ├── ⚙️ .env-example
-├── ⚙️ .env
 ├── ⚙️ .gitignore
 ├── ⚙️ .prettierrc
 ├── 📝 README.md
 ├── ⚙️ package-lock.json
 ├── ⚙️ package.json
+├── 📄 temporaire-brouillon.txt
 └── ⚙️ tsconfig.json
 ```
 ---
@@ -259,14 +267,9 @@ Calcul du score :
 Le jeu utilise **Socket.io** pour synchroniser les joueurs en temps
 réel.
 
-Flux simplifié :
+Diagrame de séquance des webSocket : 
 
-    Client → Server : connexion joueur
-    Server → Clients : liste des joueurs
-    Client → Server : déplacement
-    Server → Clients : mise à jour position
-    Client → Server : tir
-    Server → Clients : apparition projectile
+![Diagramme de séquence](/docs/readme/asset/diagramSequence.svg)
 
 ---
 
@@ -284,7 +287,21 @@ Malgré ces obstacles, ces difficultés nous ont énormément appris sur le dév
 
 ---
 
+# Améliorations apportées
+
+**Mode Histoire**
+Nous avons implémenté un *Mode Histoire solo* composé de *4 missions*.
+Ce mode permet aux joueurs de découvrir le jeu à travers une progression narrative structurée. Chaque mission propose :
+
+- Des objectifs spécifiques
+- Une difficulté progressive
+
+---
+
 # Améliorations possibles
+
+- **Transitions cinématographiques :** Rendre les passages entre les missions du mode Histoire beaucoup plus fluides et immersives, avec un style "film" (effets de caméra, fondu enchaîné, etc.).
+- **Boss en multijoueur :** Intégrer des combats de boss épiques dans le mode multijoueur, pour apporter plus de challenge et de coopération entre les joueurs.
 
 ---
 
