@@ -94,6 +94,7 @@ export default class BossManager {
 
 	private tirerVersJoueurs(joueurs: Map<string, Joueur>) {
 		if (!this.boss) return;
+		if (this.boss.vie <= 0) return;
 
 		joueurs.forEach(joueur => {
 			if (joueur.vie <= 0) return;
