@@ -1,6 +1,9 @@
 import type { Socket } from 'socket.io-client';
 import { BonusImageMap } from '../../../../common/entite/BonusType';
-import { ENNEMI_CONFIGS, EnnemiImageMap} from '../../../../common/entite/EnnemiType';
+import {
+	ENNEMI_CONFIGS,
+	EnnemiImageMap,
+} from '../../../../common/entite/EnnemiType';
 import { imgExploTab } from '../../../constant';
 import Partie from '../../Partie';
 import View from '../View';
@@ -13,6 +16,8 @@ import type Impact from '../../../../common/entite/Impact';
 import Router from '../../Router/Router';
 import Earth from '../../backgroundCanva/earth/Earth';
 import type Ennemi from '../../../../common/entite/Ennemi';
+import type { Space } from '../../backgroundCanva/space/Space';
+import Iworld from '../../backgroundCanva/InsectWorld/Iworld';
 
 export default class MissionView extends View {
 	mission: Partie;
@@ -24,6 +29,7 @@ export default class MissionView extends View {
 	touches: Record<string, boolean> = {};
 	idMission: number = 1;
 	bgCanva: HTMLCanvasElement;
+	private space: Space;
 
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
 	private bonusImages: Map<string, HTMLImageElement> = new Map();
@@ -33,7 +39,8 @@ export default class MissionView extends View {
 	constructor(
 		element: HTMLElement,
 		socket: Socket,
-		bgcanva: HTMLCanvasElement
+		bgcanva: HTMLCanvasElement,
+		space: Space
 	) {
 		super(element);
 		this.socket = socket;
@@ -45,6 +52,7 @@ export default class MissionView extends View {
 		this.canvas.width = window.innerWidth;
 		this.canvas.height = window.innerHeight;
 		this.bgCanva = bgcanva;
+		this.space = space;
 
 		//Précharger bonus
 		for (const [type, path] of Object.entries(BonusImageMap)) {
@@ -110,6 +118,7 @@ export default class MissionView extends View {
 				);
 
 				this.mission.stop();
+				this.space.resume();
 				Router.navigate('/rejouer');
 			}
 		);
@@ -133,19 +142,20 @@ export default class MissionView extends View {
 
 		type receivedId = {
 			id: number;
-		}
+		};
 		this.socket.on('numberMissiongive', (received: receivedId) => {
 			this.idMission = received.id;
-			console.log(received.id + 'ca c le chiffre' );
 			this.setBgCanva();
 		});
-		
 	}
 
 	setBgCanva() {
 		if (this.idMission === 1) {
-			console.log('c bon');
+			this.space.stop();
 			new Earth(this.bgCanva);
+		} else if (this.idMission === 3 || this.idMission === 4) {
+			this.space.stop();
+			new Iworld(this.bgCanva);
 		}
 	}
 
@@ -208,8 +218,8 @@ export default class MissionView extends View {
 		this.ctx.drawImage(img, x, y, 70, 70);
 	}
 
-	dessinerBoss(boss: Ennemi ) {
-		const img = new Image()
+	dessinerBoss(boss: Ennemi) {
+		const img = new Image();
 		img.src = ENNEMI_CONFIGS[boss.type].image_path;
 		this.ctx.drawImage(img, boss.pos_x, boss.pos_y, 600, 600);
 	}

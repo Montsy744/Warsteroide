@@ -53,10 +53,21 @@ const Astres = [
 ];
 
 const bgEarth = [
-	"/assets/bg/histoire/montagne.png",
-	"/assets/bg/histoire/Forest_Layer1.png",
-	"/assets/bg/histoire/Forest_Layer2.png",
-	"/assets/bg/histoire/Forest_Layer3.png"
-]
+	'/assets/bg/histoire/montagne.png',
+	'/assets/bg/histoire/Forest_Layer1.png',
+	'/assets/bg/histoire/Forest_Layer2.png',
+	'/assets/bg/histoire/Forest_Layer3.png',
+];
 
-export { imgExploTab, missionInfo, Astres, bgEarth };
+const bgIWorld = [
+	'/assets/bg/histoire/spr_flameville_layer00_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer01_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer02_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer03_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer04_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer05_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer06_vec.png',
+	'/assets/bg/histoire/spr_flameville_layer07_vec.png',
+];
+
+export { imgExploTab, missionInfo, Astres, bgEarth, bgIWorld };

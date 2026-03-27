@@ -45,7 +45,8 @@ const defileMission4 = new DefileView(document.querySelector('#mission4')!);
 const missionGame = new MissionView(
 	document.querySelector('#vueJeuHistoire')!,
 	socket,
-	canvas
+	canvas,
+	space
 );
 const choixMission = new ChoixMission(
 	document.querySelector('#choixMission')!,

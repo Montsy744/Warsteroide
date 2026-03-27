@@ -5,7 +5,7 @@ export default class Earth {
 	ctx: CanvasRenderingContext2D;
 	canvasResizeObserver: ResizeObserver;
 	bgImages: string[] = bgEarth;
-	images: Array<HTMLImageElement> = [];
+	images: Map<string, HTMLImageElement> = new Map();
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas;
@@ -17,7 +17,11 @@ export default class Earth {
 		this.canvasResizeObserver = new ResizeObserver(() => this.resampleCanvas());
 		this.canvasResizeObserver.observe(this.canvas);
 
-		this.preloadImages();
+		this.init();
+	}
+
+	async init() {
+		await this.preloadImages(); // attend la fin du chargement
 		this.dessineEarth();
 	}
 
@@ -29,25 +33,40 @@ export default class Earth {
 		//code pour resize les élément a resize
 	}
 
-	preloadImages() {
-		for (const path of this.bgImages) {
-			const img = new Image();
-			img.src = path;
-			this.images.push(img);
-		}
+	async preloadImages() {
+		const promises = this.bgImages.map(path => {
+			return new Promise<void>(resolve => {
+				const img = new Image();
+				img.onload = () => resolve();
+				img.src = path;
+				this.images.set(path, img);
+			});
+		});
+		await Promise.all(promises);
 	}
 
 	dessineEarth() {
-        console.log("jsp je test ca commence a me gave")
+		console.log('jsp je test ca commence a me gave');
 		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-		const img = this.images.find(
-			img => img.src.includes('http://localhost:8000/assets/bg/histoire/montagne.png')
-		);
+		const imgMontagne = this.images.get('/assets/bg/histoire/montagne.png');
+		const imgArbre = this.images.get('/assets/bg/histoire/Forest_Layer1.png');
 
-		if (img) {
-			this.ctx.drawImage(img, 0, 0, this.canvas.width, this.canvas.height);
+		if (imgMontagne) {
+			this.ctx.drawImage(
+				imgMontagne,
+				0,
+				0,
+				this.canvas.width,
+				this.canvas.height
+			);
 		} else {
-            console.log('pas trouvé')
-        }
+			console.log('pas trouvé');
+		}
+
+		if (imgArbre) {
+			this.ctx.drawImage(imgArbre, 0, 0, this.canvas.width, this.canvas.height);
+		} else {
+			console.log('pas trouvé');
+		}
 	}
 }
