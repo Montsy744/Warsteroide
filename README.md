@@ -288,6 +288,9 @@ Malgré ces obstacles, ces difficultés nous ont énormément appris sur le dév
 
 # Améliorations possibles
 
+- **Transitions cinématographiques :** Rendre les passages entre les missions du mode Histoire beaucoup plus fluides et immersives, avec un style "film" (effets de caméra, fondu enchaîné, etc.).
+- **Boss en multijoueur :** Intégrer des combats de boss épiques dans le mode multijoueur, pour apporter plus de challenge et de coopération entre les joueurs.
+
 ---
 
 ## Équipe
