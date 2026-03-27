@@ -17,6 +17,7 @@ import Router from '../../Router/Router';
 import Earth from '../../backgroundCanva/earth/Earth';
 import type Ennemi from '../../../../common/entite/Ennemi';
 import type { Space } from '../../backgroundCanva/space/Space';
+import Iworld from '../../backgroundCanva/InsectWorld/Iworld';
 
 export default class MissionView extends View {
 	mission: Partie;
@@ -152,6 +153,9 @@ export default class MissionView extends View {
 		if (this.idMission === 1) {
 			this.space.stop();
 			new Earth(this.bgCanva);
+		} else if (this.idMission === 3 || this.idMission === 4) {
+			this.space.stop();
+			new Iworld(this.bgCanva);
 		}
 	}
 

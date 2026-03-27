@@ -42,14 +42,14 @@ export default class Earth {
 				this.images.set(path, img);
 			});
 		});
-		await Promise.all(promises); 
+		await Promise.all(promises);
 	}
 
 	dessineEarth() {
 		console.log('jsp je test ca commence a me gave');
 		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 		const imgMontagne = this.images.get('/assets/bg/histoire/montagne.png');
-		const imgArbre = this.images.get("/assets/bg/histoire/Forest_Layer1.png");
+		const imgArbre = this.images.get('/assets/bg/histoire/Forest_Layer1.png');
 
 		if (imgMontagne) {
 			this.ctx.drawImage(
@@ -63,14 +63,8 @@ export default class Earth {
 			console.log('pas trouvé');
 		}
 
-		if(imgArbre) {
-			this.ctx.drawImage(
-				imgArbre,
-				0,
-				0,
-				this.canvas.width,
-				this.canvas.height
-			);
+		if (imgArbre) {
+			this.ctx.drawImage(imgArbre, 0, 0, this.canvas.width, this.canvas.height);
 		} else {
 			console.log('pas trouvé');
 		}
