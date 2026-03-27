@@ -274,6 +274,7 @@ export default class PartieServeur {
 			ennemisApresHit = result.ennemis;
 			tirsApresHit = result.tirs;
 			impacts = result.impact;
+			this.boss = result.boss;
 		} else {
 			const result = GestionnaireCollisions.toucheEnnemi(
 				this.tirs,
@@ -345,7 +346,7 @@ export default class PartieServeur {
 			})),
 			tirs: this.tirs,
 			impact: this.impacts,
-			boss: null,
+			boss: this.boss,
 			bossTirs: [],
 		};
 

@@ -97,7 +97,7 @@ export default class Partie {
 
 				//dessiner le boss
 				const boss = this.gameState.boss;
-				if (boss) {
+				if (boss && boss.vie<0) {
 					this.view.dessinerBoss(boss);
 				}
 

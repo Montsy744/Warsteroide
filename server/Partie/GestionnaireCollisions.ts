@@ -49,11 +49,11 @@ export default class GestionnaireCollisions {
 		if (boss) {
 			const bossLocal = boss;
 
-			console.log('Boss pos:', bossLocal.pos_x, bossLocal.pos_y);
-			console.log(
-				'Tirs actifs:',
-				tirsRestants.map(t => `(${t.pos_x}, ${t.pos_y})`)
-			);
+			console.log('Boss pos:', bossLocal.pos_x, bossLocal.pos_y + ' vie boss:', boss.vie);
+			// console.log(
+			// 	'Tirs actifs:',
+			// 	tirsRestants.map(t => `(${t.pos_x}, ${t.pos_y})`)
+			// );
 
 			const tirIndex = tirsRestants.findIndex(
 				tir =>
@@ -62,7 +62,7 @@ export default class GestionnaireCollisions {
 					tir.pos_y < bossLocal.pos_y + 600 && // tir n'est pas en dessous du boss
 					tir.pos_y + 10 > bossLocal.pos_y // tir n'est pas au dessus du boss
 			);
-
+			console.log();
 			if (tirIndex !== -1) {
 				boss.addVie(-1);
 				const tir = tirsRestants[tirIndex];
