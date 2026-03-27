@@ -130,6 +130,11 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   │   ├── 🖼️ spr_star_green.png
 │   │   │   │   ├── 🖼️ spr_star_red.png
 │   │   │   │   └── 🖼️ spr_star_red2.png
+│   │   │   ├── 📁 logo
+│   │   │   │   ├── 🖼️ mission1.png
+│   │   │   │   ├── 🖼️ mission2.png
+│   │   │   │   ├── 🖼️ mission3.png
+│   │   │   │   └── 🖼️ mission4.png
 │   │   │   ├── 🖼️ 1-removebg-preview.png
 │   │   │   ├── 🖼️ 2-removebg-preview.png
 │   │   │   ├── 🖼️ 3-removebg-preview.png
@@ -140,12 +145,12 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   ├── 🖼️ go-removebg-preview.png
 │   │   │   ├── 🖼️ heart.png
 │   │   │   ├── 🖼️ heartVide.png
-│   │   │   ├── 🖼️ logoJeuxAvecFond.png
 │   │   │   ├── 🖼️ logoJeuxSansFond.png
 │   │   │   ├── 🖼️ perso1.png
 │   │   │   ├── 🖼️ perso2.png
 │   │   │   ├── 🖼️ perso3.png
-│   │   │   └── 🖼️ perso4.png
+│   │   │   ├── 🖼️ perso4.png
+│   │   │   └── 🖼️ perso5.png
 │   │   ├── 📁 css
 │   │   │   ├── 🎨 Accueil.css
 │   │   │   ├── 🎨 ChoixJeu.css
@@ -161,6 +166,7 @@ Un classement affiche les **10 meilleurs scores**.
 │   ├── 📁 src
 │   │   ├── 📁 Router
 │   │   │   ├── 📄 Route.ts
+│   │   │   ├── 📄 Router.test.ts
 │   │   │   └── 📄 Router.ts
 │   │   ├── 📁 backgroundCanva
 │   │   │   ├── 📄 Astre.ts
@@ -187,6 +193,7 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   ├── 📄 EnnemiType.ts
 │   │   ├── 📄 Entite.ts
 │   │   ├── 📄 Impact.ts
+│   │   ├── 📄 Joueur.test.ts
 │   │   └── 📄 Joueur.ts
 │   ├── 📄 GameState.ts
 │   └── 📄 Lobby.ts
@@ -198,12 +205,12 @@ Un classement affiche les **10 meilleurs scores**.
 │   ├── 📄 LobbyManager.ts
 │   └── 📄 serveur.ts
 ├── ⚙️ .env-example
-├── ⚙️ .env
 ├── ⚙️ .gitignore
 ├── ⚙️ .prettierrc
 ├── 📝 README.md
 ├── ⚙️ package-lock.json
 ├── ⚙️ package.json
+├── 📄 temporaire-brouillon.txt
 └── ⚙️ tsconfig.json
 ```
 ---
