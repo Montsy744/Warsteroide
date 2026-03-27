@@ -154,11 +154,11 @@
 }
 
 #mission3Btn {
-    background: url();
+    background: url('/assets/mission/mission3.png');
     background-size: cover;
 }
 
 #mission4Btn{
-    background: url();
+    background: url('/assets/mission/mission4.png');
     background-size: cover;
 }
