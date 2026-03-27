@@ -268,7 +268,7 @@ réel.
 
 Diagrame de séquance des webSocket : 
 
-[](./public/readme/asset/diagramSequence.svg)
+![Diagramme de séquence](/docs/readme/asset/diagramSequence.svg)
 
 ---
 
