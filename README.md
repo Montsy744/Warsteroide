@@ -25,6 +25,7 @@ d'arcade rétro.
 -   [Gameplay](#gameplay)
 -   [Diagrammes client / serveur](#communication-client--serveur)
 -   [Difficultés rencontrées](#difficultés-rencontrées)
+-   [Améliorations apportées](#améliorations-apportées)
 -   [Améliorations possibles](#améliorations-possibles)
 -   [Équipe](#équipe)
 
@@ -283,6 +284,17 @@ Le développement de **Warsteroïds** a présenté plusieurs défis techniques e
    Le canvas n'était pas responsive au départ: sur petit écran, le jeu devenait injouable (éléments trop petits ou hors champ).
 
 Malgré ces obstacles, ces difficultés nous ont énormément appris sur le développement temps réel et l'importance d'une architecture client-serveur solide dès le début.
+
+---
+
+# Améliorations apportées
+
+**Mode Histoire**
+Nous avons implémenté un *Mode Histoire solo* composé de *4 missions*.
+Ce mode permet aux joueurs de découvrir le jeu à travers une progression narrative structurée. Chaque mission propose :
+
+- Des objectifs spécifiques
+- Une difficulté progressive
 
 ---
 
