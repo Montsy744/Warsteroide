@@ -12,6 +12,7 @@ export class Space {
 	astres: Array<Astre> = [];
 	MAX_OTHER_ASTRE = 5;
 	IMG_OTHER_ASTRE = Astres;
+	private active: boolean = true;
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas;
@@ -105,6 +106,9 @@ export class Space {
 	}
 
 	animateSpace = () => {
+
+		if (!this.active) return;
+
 		this.ctx.fillStyle = 'black';
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -178,4 +182,15 @@ export class Space {
 		this.respawnStars();
 		this.resizeAstres();
 	}
+
+	stop() {
+        this.active = false;
+    }
+
+    resume() {
+        if (!this.active) {
+            this.active = true;
+            this.animateSpace();
+        }
+    }
 }
