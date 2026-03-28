@@ -44,12 +44,15 @@ export default class GestionnaireCollisions {
 			return true;
 		});
 
-		
-
 		if (boss) {
 			const bossLocal = boss;
 
-			console.log('Boss pos:', bossLocal.pos_x, bossLocal.pos_y + ' vie boss:', boss.vie);
+			console.log(
+				'Boss pos:',
+				bossLocal.pos_x,
+				bossLocal.pos_y + ' vie boss:',
+				boss.vie
+			);
 			// console.log(
 			// 	'Tirs actifs:',
 			// 	tirsRestants.map(t => `(${t.pos_x}, ${t.pos_y})`)
@@ -105,11 +108,16 @@ export default class GestionnaireCollisions {
 				}
 				return true;
 			});
-			if (boss) {
-				const collision = joueur.pos_x + JOUEUR_SIZE / 2 > boss.pos_x;
+			// Collision avec le boss
+			if (boss && boss.vie > 0) {
+				const BOSS_SIZE = 600;
+				const collision =
+					joueur.pos_x - JOUEUR_SIZE / 2 < boss.pos_x + BOSS_SIZE &&
+					joueur.pos_x + JOUEUR_SIZE / 2 > boss.pos_x &&
+					joueur.pos_y - JOUEUR_SIZE / 2 < boss.pos_y + BOSS_SIZE &&
+					joueur.pos_y + JOUEUR_SIZE / 2 > boss.pos_y;
 				if (collision) {
 					joueur.addVie(-1);
-					return false;
 				}
 			}
 		});

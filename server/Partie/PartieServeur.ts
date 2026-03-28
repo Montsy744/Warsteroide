@@ -296,7 +296,8 @@ export default class PartieServeur {
 		const { joueurs: joueursMisAJour, ennemis: ennemisApresContact } =
 			GestionnaireCollisions.toucheJoueur(
 				this.joueurs,
-				this.spawnManager.getEnnemis()
+				this.spawnManager.getEnnemis(),
+				this.boss
 			);
 		// Enregistrer le tick de mort pour les joueurs qui viennent de mourir
 		joueursMisAJour.forEach((joueur, socketId) => {
