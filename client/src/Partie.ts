@@ -14,9 +14,7 @@ export default class Partie {
 
 	applyState(state: GameState) {
 		this.gameState = state;
-		this.gameState.players.length > 0
-			? console.log(this.gameState.players[0].nom)
-			: console.log('Aucun joueur');
+		// this.gameState.players.length > 0 ? console.log(this.gameState.players[0].nom) : console.log('Aucun joueur');
 	}
 
 	resetState() {

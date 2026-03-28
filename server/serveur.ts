@@ -56,6 +56,7 @@ io.on('connection', socket => {
 			joueur.score = 0;
 			joueur.ennemisTues = 0;
 			joueur.tempsSurvecu = 0;
+			joueur.nbTir = 1;
 		} else {
 			console.log(`--- Erreur appel clearLocalStats (pas de joueur) ---`);
 		}
@@ -203,6 +204,10 @@ const getBestJoueur = () => {
 	return [...joueurs].sort((a, b) => b.score - a.score).slice(0, 10);
 };
 
-httpServer.listen(PORT, () => {
-	console.log(`Serveur démarré sur http://localhost:${PORT}/`);
+// httpServer.listen(PORT, () => {
+// 	console.log(`Serveur démarré sur http://localhost:${PORT}/`);
+// });
+
+httpServer.listen(parseInt(PORT), '0.0.0.0', () => {
+    console.log(`Serveur démarré sur http://0.0.0.0:${PORT}/`);
 });

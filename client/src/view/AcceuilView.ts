@@ -38,7 +38,7 @@ export default class AccueilView extends View {
 		];
 
 		clesASupprimer.forEach(cle => localStorage.removeItem(cle));
-		console.log('Données de la partie précédente nettoyées.');
+		// console.log('Données de la partie précédente nettoyées.');
 	}
 
 	handleSubmit(e: Event, socket: Socket) {

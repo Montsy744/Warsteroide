@@ -82,7 +82,7 @@ export default class LobbyView extends View {
 	}
 
 	handleFormSubmit(e: Event) {
-		console.log("on click !!")
+		// console.log("on click !!")
 		e.preventDefault();
 		
 		const nom = (this.formCreatGame.querySelector('#nom') as HTMLInputElement)?.value.trim();
@@ -102,7 +102,7 @@ export default class LobbyView extends View {
 	}
 
 	verifAllChamp(nom:string | undefined, nbJoueur: string | undefined, diff: string | null): boolean {
-		console.log("on veriff !!")
+		// console.log("on veriff !!")
 		if(!nom || !nbJoueur || !diff) {
 			alert('Veuillez remplir tous les champs et séléctionez votre difficulté');
 			return false;

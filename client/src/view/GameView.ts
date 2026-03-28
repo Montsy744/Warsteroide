@@ -96,7 +96,7 @@ export default class GameView extends View {
 				tempsTotal: number;
 				ennemisTuesTotal: number;
 			}) => {
-				console.log('Reçu GameOver du serveur', data);
+				// console.log('Reçu GameOver du serveur', data);
 
 				// On stocke les stats globales envoyées par le serveur
 				localStorage.setItem('scoreTotal', data.scoreTotal.toString());
@@ -227,7 +227,7 @@ export default class GameView extends View {
 		this.space.setSpeed(4);
 		this.socket.emit('resetGame', { roomId: this.currentRoomId });
 		setTimeout(() => {
-			console.log('Lancement effectif de la boucle...');
+			// console.log('Lancement effectif de la boucle...');
 			this.partie.play();
 		}, 50);
 

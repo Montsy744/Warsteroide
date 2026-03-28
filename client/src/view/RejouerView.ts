@@ -32,6 +32,7 @@ export default class RejouerView extends View {
     }
 
     private clearLocalStats() {
+        console.log("Nettoyage des stats du joueur");
         const stats = [
             'scoreTotal', 
             'tempsTotal'
