@@ -76,21 +76,21 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 		score_on_kill: 200,
 		poids: 2,
 	},
-    [EnnemiType.SPIDER]: {
+	[EnnemiType.SPIDER]: {
 		image_path: '/assets/Ennemi/histoire/spr_spider_purple.png',
 		vie_max: 2,
 		vitesse: 4,
 		score_on_kill: 100,
 		poids: 2,
 	},
-    [EnnemiType.SPRFLY1]: {
+	[EnnemiType.SPRFLY1]: {
 		image_path: '/assets/Ennemi/histoire/spr_fly_01_pink.png',
 		vie_max: 2,
 		vitesse: 2,
 		score_on_kill: 200,
 		poids: 2,
 	},
-    [EnnemiType.SPRFLY2]: {
+	[EnnemiType.SPRFLY2]: {
 		image_path: '/assets/Ennemi/histoire/spr_fly_02_blue.png',
 		vie_max: 1,
 		vitesse: 5,
@@ -100,7 +100,7 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 	// --- Boss ---
 	[EnnemiType.Sebastion]: {
 		image_path: '/assets/Ennemi/histoire/spr_butterfly_purple.png',
-		vie_max: 10,
+		vie_max: 100,
 		vitesse: 1,
 		score_on_kill: 2000,
 		poids: 0,
@@ -125,5 +125,5 @@ export const ENNEMI_CONFIGS: Record<EnnemiType, EnnemiConfig> = {
 };
 
 export const EnnemiImageMap: Record<EnnemiType, string> = Object.fromEntries(
-    Object.entries(ENNEMI_CONFIGS).map(([type, cfg]) => [type, cfg.image_path])
+	Object.entries(ENNEMI_CONFIGS).map(([type, cfg]) => [type, cfg.image_path])
 ) as Record<EnnemiType, string>;
