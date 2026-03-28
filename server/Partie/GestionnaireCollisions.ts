@@ -47,16 +47,8 @@ export default class GestionnaireCollisions {
 		if (boss) {
 			const bossLocal = boss;
 
-			console.log(
-				'Boss pos:',
-				bossLocal.pos_x,
-				bossLocal.pos_y + ' vie boss:',
-				boss.vie
-			);
-			// console.log(
-			// 	'Tirs actifs:',
-			// 	tirsRestants.map(t => `(${t.pos_x}, ${t.pos_y})`)
-			// );
+			// console.log('Boss pos:', bossLocal.pos_x, bossLocal.pos_y + ' vie boss:', boss.vie);
+			// console.log('Tirs actifs:',	tirsRestants.map(t => `(${t.pos_x}, ${t.pos_y})`));
 
 			const tirIndex = tirsRestants.findIndex(
 				tir =>
