@@ -1,7 +1,7 @@
 import test, { beforeEach, describe } from 'node:test';
 import assert from 'node:assert';
-import MissionServeur, { MissionPhase } from './MissionServer';
-import { MISSIONS } from '../../common/histoire/MissionConfig';
+import MissionServeur, { MissionPhase } from './MissionServer.ts';
+import { MISSIONS } from '../../common/histoire/MissionConfig.ts';
 import { Server as IOServer } from 'socket.io';
 
 describe('MissionServeur — initialisation', () => {
