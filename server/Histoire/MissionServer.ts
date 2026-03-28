@@ -6,7 +6,6 @@ import BossManager from './BossManager.ts';
 import type Ennemi from '../../common/entite/Ennemi.ts';
 import Router from '../../client/src/Router/Router.ts';
 
-
 export const MissionPhase = {
 	WAVE: 'WAVE',
 	BOSS: 'BOSS',
@@ -31,7 +30,16 @@ export default class MissionServeur extends PartieServeur {
 		canvas_height: number,
 		boss?: Ennemi
 	) {
-		super(io, roomId, config.nom, 1, 'Histoire', canvas_width, canvas_height, boss);
+		super(
+			io,
+			roomId,
+			config.nom,
+			1,
+			'Histoire',
+			canvas_width,
+			canvas_height,
+			boss
+		);
 		this.config = config;
 		this.bossManager = new BossManager(canvas_width, canvas_height);
 	}
@@ -58,6 +66,7 @@ export default class MissionServeur extends PartieServeur {
 	}
 
 	private updateWave(now: number) {
+		this.boss = undefined;
 		const elapsed = now - this.phaseStartTime;
 
 		for (const ec of this.config.ennemisVague) {
@@ -84,6 +93,7 @@ export default class MissionServeur extends PartieServeur {
 
 	private updateBoss(now: number) {
 		this.bossManager.tick(now, this.joueurs);
+		this.boss = this.bossManager.getBoss()!;
 		// Synchroniser les tirs boss dans le gameState via GestionnaireCollisions
 		const { joueurs: joueursMisAJour, bossTirsRestants } =
 			this.appliquerCollisionsBossTirs();
@@ -98,6 +108,8 @@ export default class MissionServeur extends PartieServeur {
 				this.bossManager.isEntreeTerminee() ||
 				this.phaseStartTime < now - 500
 			) {
+				this.bossManager.reset();
+				this.boss = undefined;
 				this.remporterVictoire();
 			}
 		}
@@ -149,6 +161,7 @@ export default class MissionServeur extends PartieServeur {
 					this.spawnManager.getEnnemis().filter(e => e !== bossEnnemi)
 				);
 				this.bossManager.setBoss(bossEnnemi);
+				this.boss = bossEnnemi;
 			}
 		}
 	}
@@ -184,6 +197,9 @@ export default class MissionServeur extends PartieServeur {
 	}
 
 	public override getBossState() {
-		return { boss: this.bossManager.getBoss(), bossTirs: this.bossManager.getBossTirs()}
+		return {
+			boss: this.bossManager.getBoss(),
+			bossTirs: this.bossManager.getBossTirs(),
+		};
 	}
 }
