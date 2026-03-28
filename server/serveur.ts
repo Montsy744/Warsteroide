@@ -4,6 +4,11 @@ import dotenv from 'dotenv';
 import { Server as IOServer } from 'socket.io';
 import LobbyManager from './LobbyManager.ts';
 import Joueur from '../common/entite/Joueur.ts';
+import {
+	MISSIONS,
+	type MissionConfig,
+} from '../common/histoire/MissionConfig.ts';
+import Ennemi from '../common/entite/Ennemi.ts';
 /*import type { Lobby } from '../common/Lobby.ts';*/
 
 dotenv.config();
@@ -15,6 +20,7 @@ const joueurs: Joueur[] = [];
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
+	res.end();
 });
 
 const io = new IOServer(httpServer, { cors: { origin: true } });
@@ -46,7 +52,7 @@ io.on('connection', socket => {
 		console.log(`--- Appel clearLocalStats ---`);
 		const joueur = joueurs.find(j => j.id === socket.id);
 
-		if(joueur) {
+		if (joueur) {
 			joueur.score = 0;
 			joueur.ennemisTues = 0;
 			joueur.tempsSurvecu = 0;
@@ -95,15 +101,46 @@ io.on('connection', socket => {
 		}
 	});
 
+	// --- Logique des missions ---
+
+	interface MissionCreat {
+		number: number;
+		canvas_width: number;
+		canvas_height: number;
+	}
+
+	socket.on('creatMission', (data: MissionCreat) => {
+		const mission: MissionConfig = MISSIONS[data.number - 1];
+		let boss: Ennemi | undefined;
+		if (mission.bossType) {
+			boss = new Ennemi(mission.bossType, data.canvas_width * 2/3, data.canvas_height * 0.08);
+		}
+
+		const roomId = lobbyManager.créerMission(
+			mission,
+			data.canvas_width,
+			data.canvas_height,
+			boss
+		);
+
+		socket.emit('missionCreate', roomId);
+	});
+
+	socket.on('getNumberMission', (id: number) => {
+		console.log('recevied message');
+		console.log('id : ' + id);
+		socket.emit('numberMissiongive', { id });
+	});
+
 	// // --- LOGIQUE EN JEU ---
-	socket.on('newPlayer', ( {nom, img, vie, vitesse, roomId}) => {
+	socket.on('newPlayer', ({ nom, img, vie, vitesse, roomId }) => {
 		console.log(`--- Appel newPlayer ---`);
 
 		const partie = lobbyManager.getPartie(roomId);
-        if (partie) {
-            const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
-            partie.addJoueur(socket.id, joueur);
-        }
+		if (partie) {
+			const joueur = new Joueur(socket.id, nom, img, vie, vitesse);
+			partie.addJoueur(socket.id, joueur);
+		}
 	});
 
 	socket.on(
@@ -148,7 +185,7 @@ io.on('connection', socket => {
 	socket.on('leaveGame', ({ roomId }) => {
 		console.log(`--- Appel leaveGame ---`);
 
-		const partie = lobbyManager.getPartie(roomId); 
+		const partie = lobbyManager.getPartie(roomId);
 		if (partie) {
 			partie.removeJoueur(socket.id);
 		}

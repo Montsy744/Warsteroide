@@ -3,7 +3,7 @@
 	src: url('./../font/Roboto_Condensed-Bold.ttf');
 }
 
-#creditContent {
+.contentWrapper {
 	overflow: hidden;
 	background: transparent;
 	font-family: 'StarWars';
@@ -15,8 +15,6 @@
         black 25%
     );
 }
-
-
 
 .wrapper {
 	display: flex;
@@ -33,7 +31,7 @@
 	font-weight: bold;
 	text-align: justify;
 	position: relative;
-	animation: scroll 60s linear forwards;
+	animation: scroll 1s linear forwards;
 }
 
 .scroll-text p {

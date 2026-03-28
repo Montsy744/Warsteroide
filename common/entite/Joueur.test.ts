@@ -10,7 +10,7 @@ describe('Tests de la classe Joueur - Cas Hugo', () => {
     });
 
     test('doit créer Hugo avec 5 PV et 0.5 de vitesse', () => {
-        const id = "Huguette_La_Chevre";
+        const id = "Huguette_La_Chevre"; 
         const nom = "Hugo";
         const vieMax = 5;
         const vitesse = 0.5;

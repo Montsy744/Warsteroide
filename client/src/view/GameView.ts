@@ -1,13 +1,18 @@
-import { EnnemiImageMap } from '../../../common/entite/EnnemiType';
+import { ENNEMI_CONFIGS, EnnemiImageMap } from '../../../common/entite/EnnemiType';
 import { BonusImageMap } from '../../../common/entite/BonusType.ts';
-import type { BonusState, GameState, PlayerState } from '../../../common/GameState';
-import type { Space } from '../backgroundCanva/Space';
+import type {
+	BonusState,
+	GameState,
+	PlayerState,
+} from '../../../common/GameState';
+import type { Space } from '../backgroundCanva/space/Space';
 import Partie from '../Partie';
 import View from './View';
 import { Socket } from 'socket.io-client';
 import type Impact from '../../../common/entite/Impact.ts';
-import { imgExploTab } from '../../constant/index.ts'
+import { imgExploTab } from '../../constant/index.ts';
 import Router from '../Router/Router.ts';
+import type Ennemi from '../../../common/entite/Ennemi.ts';
 
 export default class GameView extends View {
 	partie: Partie;
@@ -24,8 +29,8 @@ export default class GameView extends View {
 	// Cache des images ennemis & joueurs
 	private ennemiImages: Map<string, HTMLImageElement> = new Map();
 	private bonusImages: Map<string, HTMLImageElement> = new Map();
-  private ExplosionImg: Map<number, HTMLImageElement> = new Map();
-  private joueurImages: Map<string, HTMLImageElement> = new Map();
+	private ExplosionImg: Map<number, HTMLImageElement> = new Map();
+	private joueurImages: Map<string, HTMLImageElement> = new Map();
 
 	constructor(element: HTMLElement, space: Space, socket: Socket) {
 		super(element);
@@ -55,18 +60,18 @@ export default class GameView extends View {
 		// precharger les images d'explosion
 		let i = 0;
 		for (const path of imgExploTab) {
-		i ++;
-		const img = new Image();
-				img.src = path;
-		this.ExplosionImg.set(i,img);
+			i++;
+			const img = new Image();
+			img.src = path;
+			this.ExplosionImg.set(i, img);
 		}
 
 		//Précharger les images des joueurs
 		for (let i = 1; i <= 5; i++) {
-		const img = new Image();
-		const imgPath = `/assets/perso${i}.png`;
-		img.src = imgPath;
-		this.joueurImages.set(`perso${i}`, img);
+			const img = new Image();
+			const imgPath = `/assets/perso${i}.png`;
+			img.src = imgPath;
+			this.joueurImages.set(`perso${i}`, img);
 		}
 
 		// Écoute du gameState serveur
@@ -84,16 +89,27 @@ export default class GameView extends View {
 			this.mySocketId = this.socket.id || '';
 		});
 
-		this.socket.on('gameOver', (data: { scoreTotal: number, tempsTotal: number, ennemisTuesTotal: number }) => {
-			console.log("Reçu GameOver du serveur", data);
+		this.socket.on(
+			'gameOver',
+			(data: {
+				scoreTotal: number;
+				tempsTotal: number;
+				ennemisTuesTotal: number;
+			}) => {
+				console.log('Reçu GameOver du serveur', data);
 
-			localStorage.setItem('scoreTotal', data.scoreTotal.toString());
-			localStorage.setItem('tempsTotal', data.tempsTotal.toString());
-			localStorage.setItem('ennemisTuesTotal', data.ennemisTuesTotal.toString());
+				// On stocke les stats globales envoyées par le serveur
+				localStorage.setItem('scoreTotal', data.scoreTotal.toString());
+				localStorage.setItem('tempsTotal', data.tempsTotal.toString());
+				localStorage.setItem(
+					'ennemisTuesTotal',
+					data.ennemisTuesTotal.toString()
+				);
 
-			this.partie.stop();
-			Router.navigate('/rejouer');
-		});
+				this.partie.stop();
+				Router.navigate('/rejouer');
+			}
+		);
 
 		window.addEventListener('keydown', e => {
 			this.touches[e.key.toLowerCase()] = true;
@@ -182,11 +198,15 @@ export default class GameView extends View {
 	dessinerJoueur(player: PlayerState) {
 		const img = this.joueurImages.get(player.image_path);
 		if (img?.complete) {
-			this.ctx.drawImage(img,player.pos_x - 64,player.pos_y - 64,128,128);
+			this.ctx.drawImage(img, player.pos_x - 64, player.pos_y - 64, 128, 128);
 		}
 		this.ctx.fillStyle = 'white';
 		this.ctx.textAlign = 'center';
 		this.ctx.fillText(player.nom, player.pos_x, player.pos_y - 70);
+	}
+
+	dessinerEnnemi(img: HTMLImageElement, x: number, y: number) {
+		this.ctx.drawImage(img, x, y, 50, 50);
 	}
 
 	updateUI(player: PlayerState) {
@@ -205,7 +225,7 @@ export default class GameView extends View {
 
 	lancerJeu() {
 		this.space.setSpeed(4);
-    	this.socket.emit('resetGame', { roomId: this.currentRoomId });
+		this.socket.emit('resetGame', { roomId: this.currentRoomId });
 		setTimeout(() => {
 			console.log('Lancement effectif de la boucle...');
 			this.partie.play();
@@ -221,42 +241,55 @@ export default class GameView extends View {
 
 	dessinerExplosion(impact: Impact) {
 		const img = this.ExplosionImg.get(impact.step);
-		if(img?.complete) {
+		if (img?.complete) {
 			const scaleX = img.width * 0.3;
 			const scaleY = img.height * 0.3;
-			this.ctx.drawImage(img, impact.x - scaleX/2, impact.y - scaleY/2, scaleX, scaleY);
+			this.ctx.drawImage(
+				img,
+				impact.x - scaleX / 2,
+				impact.y - scaleY / 2,
+				scaleX,
+				scaleY
+			);
 		}
 	}
-  
-  dessinerBonus(bonus: BonusState) {
-    const img = this.bonusImages.get(bonus.type);
-    if (img?.complete) {
-        this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
-    }
-  }
 
-  reset() {
-    this.partie.stop(); 
-	this.partie.resetState();
-    this.space.setSpeed(0);
+	dessinerBonus(bonus: BonusState) {
+		const img = this.bonusImages.get(bonus.type);
+		if (img?.complete) {
+			this.ctx.drawImage(img, bonus.pos_x - 32, bonus.pos_y - 32, 64, 64);
+		}
+	}
 
-    if (this.mySocketId && this.currentRoomId) {
-        this.socket.emit('leaveGame', { 
-            roomId: this.currentRoomId
-        });
-    }
-    this.currentRoomId = '';
-    this.touches = {};
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.element.querySelector('.life')!.innerHTML = '';
-    this.element.querySelector('.score')!.innerHTML = '<h1 class="futur">0</h1>';
-    
-    const btn = this.element.querySelector('.lanceGame') as HTMLElement;
-    if (btn) btn.style.display = 'block';
-  }
+	dessinerBoss(boss: Ennemi) {
+		const img = new Image();
+		img.src = ENNEMI_CONFIGS[boss.type].image_path;
+		this.ctx.drawImage(img, boss.pos_x, boss.pos_y, 150, 150);
+	}
 
-  resampleCanvas() {
-		if(this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) return;
+	reset() {
+		this.partie.stop();
+		this.partie.resetState();
+		this.space.setSpeed(0);
+
+		if (this.mySocketId && this.currentRoomId) {
+			this.socket.emit('leaveGame', {
+				roomId: this.currentRoomId,
+			});
+		}
+		this.currentRoomId = '';
+		this.touches = {};
+		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+		this.element.querySelector('.life')!.innerHTML = '';
+		this.element.querySelector('.score')!.innerHTML =
+			'<h1 class="futur">0</h1>';
+
+		const btn = this.element.querySelector('.lanceGame') as HTMLElement;
+		if (btn) btn.style.display = 'block';
+	}
+
+	resampleCanvas() {
+		if (this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) return;
 		this.canvas.width = this.canvas.clientWidth;
 		this.canvas.height = this.canvas.clientHeight;
 	}
@@ -270,7 +303,7 @@ export default class GameView extends View {
 
 	hide() {
 		super.hide();
-    	this.partie.stop();
+		this.partie.stop();
 	}
 }
 

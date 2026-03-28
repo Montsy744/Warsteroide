@@ -1,3 +1,4 @@
+import { Astres } from '../../../constant';
 import type Astre from './Astre';
 import type Star from './Stars';
 
@@ -10,19 +11,8 @@ export class Space {
 	STAR_COUNT = 300;
 	astres: Array<Astre> = [];
 	MAX_OTHER_ASTRE = 5;
-	IMG_OTHER_ASTRE = [
-		'/assets/bg/spr_cluster1.png',
-		'/assets/bg/spr_cluster2.png',
-		'/assets/bg/spr_overlay_sky_starsblue.png',
-		'/assets/bg/spr_overlay_sky_starspurple.png',
-		'/assets/bg/spr_overlay_sky_starsred.png',
-		'/assets/bg/spr_planet_black.png',
-		'/assets/bg/spr_planet_blue.png',
-		'/assets/bg/spr_planet_pink.png',
-		'/assets/bg/spr_star_green.png',
-		'/assets/bg/spr_star_red.png',
-		'/assets/bg/spr_star_red2.png',
-	];
+	IMG_OTHER_ASTRE = Astres;
+	private active: boolean = true;
 
 	constructor(canvas: HTMLCanvasElement) {
 		this.canvas = canvas;
@@ -116,6 +106,9 @@ export class Space {
 	}
 
 	animateSpace = () => {
+
+		if (!this.active) return;
+
 		this.ctx.fillStyle = 'black';
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -138,7 +131,7 @@ export class Space {
 			astre.x -= astre.speed;
 			const img = this.astreImages.get(astre.img);
 			if (img?.complete) {
-			this.ctx.drawImage(img, astre.x, astre.y);
+				this.ctx.drawImage(img, astre.x, astre.y);
 			}
 		});
 
@@ -162,7 +155,7 @@ export class Space {
 		});
 	}
 
-	respawnStars(){
+	respawnStars() {
 		this.stars = [];
 		for (let i = 0; i < this.STAR_COUNT; i++) {
 			this.stars.push({
@@ -174,20 +167,30 @@ export class Space {
 		}
 	}
 
-	resizeAstres(){
+	resizeAstres() {
 		this.astres.forEach(astre => {
 			astre.x = astre.randx * this.canvas.width;
 			astre.y = astre.randy * this.canvas.height;
-		})
+		});
 	}
 
 	resampleCanvas() {
-		if(this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) return;
+		if (this.canvas.clientWidth === 0 || this.canvas.clientHeight === 0) return;
 		this.canvas.width = this.canvas.clientWidth;
 		this.canvas.height = this.canvas.clientHeight;
 
 		this.respawnStars();
 		this.resizeAstres();
-
 	}
+
+	stop() {
+        this.active = false;
+    }
+
+    resume() {
+        if (!this.active) {
+            this.active = true;
+            this.animateSpace();
+        }
+    }
 }

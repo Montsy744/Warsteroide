@@ -18,14 +18,21 @@ export default class SpawnManager {
 	private canvasHeight: number;
 	private bonus: Bonus[] = [];
 	private last_bonus_spawn: number = 0;
-	private bonus_spawn_interval: number = 10000;
+	private bonus_spawn_interval: number = 30000;
+	autoRespawn: boolean = true;
 
 	constructor(canvasWidth: number, canvasHeight: number) {
 		this.canvasWidth = canvasWidth;
 		this.canvasHeight = canvasHeight;
-		this.ennemis_possible = Object.values(EnnemiType).map(
-			type => new Ennemi(type, 0, 0)
-		);
+		this.ennemis_possible = [
+			new Ennemi(EnnemiType.METEOR, 0, 0),
+			new Ennemi(EnnemiType.COMETE, 0, 0),
+			new Ennemi(EnnemiType.ALIEN, 0, 0),
+		];
+	}
+
+	public setAutoRespawn(value: boolean) {
+		this.autoRespawn = value;
 	}
 
 	private getRandomEnnemi(): Ennemi {
@@ -49,6 +56,18 @@ export default class SpawnManager {
 			Math.random() * this.canvasHeight
 		);
 		this.ennemis.push(nouvel);
+	}
+
+
+	public spawnEnnemi(
+		type: EnnemiType
+	) {
+		const ennemi = new Ennemi(
+			type,
+			this.canvasWidth + 32, // spawn hors écran à droite
+			Math.random() * (this.canvasHeight - 64) + 32,
+		);
+		this.ennemis.push(ennemi);
 	}
 
 	private spawnBonus() {
@@ -82,17 +101,19 @@ export default class SpawnManager {
 
 	tick(timestamp: number) {
 		// Spawn
-		if (this.ennemis_spawned < this.ENNEMI_COUNT) {
-			if (timestamp - this.last_spawn_time >= this.spawn_interval) {
-				this.respawn();
-				this.ennemis_spawned = this.ennemis.length;
-				this.last_spawn_time = timestamp;
+		if (this.autoRespawn) {
+			if (this.ennemis_spawned < this.ENNEMI_COUNT) {
+				if (timestamp - this.last_spawn_time >= this.spawn_interval) {
+					this.respawn();
+					this.ennemis_spawned = this.ennemis.length;
+					this.last_spawn_time = timestamp;
+				}
 			}
-		}
-		if (this.ENNEMI_COUNT < 30) {
-			if (timestamp - this.last_new_spawn >= this.new_spawn_interval) {
-				this.ENNEMI_COUNT += 1;
-				this.last_new_spawn = timestamp;
+			if (this.ENNEMI_COUNT < 30) {
+				if (timestamp - this.last_new_spawn >= this.new_spawn_interval) {
+					this.ENNEMI_COUNT += 1;
+					this.last_new_spawn = timestamp;
+				}
 			}
 		}
 
@@ -106,8 +127,10 @@ export default class SpawnManager {
 			}
 			return true;
 		});
-		for (let i = 0; i < nbDetruit; i++) this.respawn();
-		this.ennemis_spawned = this.ennemis.length;
+		if (this.autoRespawn) {
+			for (let i = 0; i < nbDetruit; i++) this.respawn();
+			this.ennemis_spawned = this.ennemis.length;
+		}
 
 		// Spawn bonus
 		if (timestamp - this.last_bonus_spawn >= this.bonus_spawn_interval) {

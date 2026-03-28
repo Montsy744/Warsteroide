@@ -2,11 +2,12 @@ import type { Socket } from "socket.io-client";
 import View from "./View";
 import Router from "../Router/Router";
 import GameView from "./GameView";
+import type MissionView from "./histoire/MissionView";
 
 export default class RejouerView extends View {
     socket: Socket;
-    gameView: GameView;
-    constructor(element: HTMLElement, socket: Socket, gameView: GameView) {
+    gameView: GameView | MissionView;
+    constructor(element: HTMLElement, socket: Socket, gameView: GameView | MissionView) {
         super(element);
         this.socket = socket;
         this.gameView = gameView;
@@ -83,7 +84,7 @@ export default class RejouerView extends View {
         });
 
         this.socket.emit('getScoreLocal');
-    }
+    } 
     hide(){
         super.hide();
         this.socket.off('scoreLocal');
