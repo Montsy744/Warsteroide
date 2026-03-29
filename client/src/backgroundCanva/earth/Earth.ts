@@ -46,7 +46,6 @@ export default class Earth {
 	}
 
 	dessineEarth() {
-		console.log('jsp je test ca commence a me gave');
 		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 		const imgMontagne = this.images.get('/assets/bg/histoire/montagne.png');
 		const imgArbre = this.images.get('/assets/bg/histoire/Forest_Layer1.png');

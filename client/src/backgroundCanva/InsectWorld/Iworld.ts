@@ -44,7 +44,6 @@ export default class Iworld {
 	}
 
 	dessineWorld() {
-		console.log('jsp je test ca commence a me gave');
 		this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 		this.images.forEach((img, path) => {
 			if (img.complete) {
