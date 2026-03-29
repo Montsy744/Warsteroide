@@ -9,11 +9,7 @@
 	font-family: 'StarWars';
 	position: relative;
 
-	mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        black 25%
-    );
+	mask-image: linear-gradient(to bottom, transparent 0%, black 25%);
 }
 
 .wrapper {
@@ -31,21 +27,20 @@
 	font-weight: bold;
 	text-align: justify;
 	position: relative;
-	animation: scroll 1s linear forwards;
+	animation: scroll 60s linear forwards;
 }
 
 .scroll-text p {
-    margin: 10% 0px;
+	margin: 10% 0px;
 }
 
 .scroll-text img {
-    width: 100%;
+	width: 100%;
 }
 
 .scroll-text .presentation {
-    text-align: center;
+	text-align: center;
 }
-
 
 @keyframes scroll {
 	from {
