@@ -30,7 +30,7 @@ export default class Earth {
 		this.canvas.width = this.canvas.clientWidth;
 		this.canvas.height = this.canvas.clientHeight;
 
-		//code pour resize les élément a resize
+		this.dessineEarth();
 	}
 
 	async preloadImages() {
@@ -38,6 +38,7 @@ export default class Earth {
 			return new Promise<void>(resolve => {
 				const img = new Image();
 				img.onload = () => resolve();
+				img.onerror = () => resolve();
 				img.src = path;
 				this.images.set(path, img);
 			});
