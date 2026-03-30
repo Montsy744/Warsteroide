@@ -116,10 +116,31 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   │       ├── 🖼️ Explosion_Two8.png
 │   │   │   │       └── 🖼️ Explosion_Two9.png
 │   │   │   ├── 📁 Ennemi
+│   │   │   │   ├── 📁 histoire
+│   │   │   │   │   ├── 🖼️ spr_butterfly_purple.png
+│   │   │   │   │   ├── 🖼️ spr_caterpilar_01_green.png
+│   │   │   │   │   ├── 🖼️ spr_caterpillar_02_green.png
+│   │   │   │   │   ├── 🖼️ spr_centipede_red.png
+│   │   │   │   │   ├── 🖼️ spr_fly_01_pink.png
+│   │   │   │   │   ├── 🖼️ spr_fly_02_blue.png
+│   │   │   │   │   ├── 🖼️ spr_mantis_yellow.png
+│   │   │   │   │   ├── 🖼️ spr_snail_yellow.png
+│   │   │   │   │   └── 🖼️ spr_spider_purple.png
 │   │   │   │   ├── 🖼️ comete.png
 │   │   │   │   ├── 🖼️ meteor.png
 │   │   │   │   └── 🖼️ vaisseauAlien.png
 │   │   │   ├── 📁 bg
+│   │   │   │   ├── 📁 histoire
+│   │   │   │   │   ├── 🖼️ Forest_Layer1.png
+│   │   │   │   │   ├── 🖼️ montagne.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer00_vec.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer01_vec.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer02_vec.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer03_vec.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer04_vec.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer05_vec.png
+│   │   │   │   │   ├── 🖼️ spr_flameville_layer06_vec.png
+│   │   │   │   │   └── 🖼️ spr_flameville_layer07_vec.png
 │   │   │   │   ├── 🖼️ spr_cluster1.png
 │   │   │   │   ├── 🖼️ spr_cluster2.png
 │   │   │   │   ├── 🖼️ spr_overlay_sky_starsblue.png
@@ -136,6 +157,12 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   │   ├── 🖼️ mission2.png
 │   │   │   │   ├── 🖼️ mission3.png
 │   │   │   │   └── 🖼️ mission4.png
+│   │   │   ├── 📁 mission
+│   │   │   │   ├── 🖼️ mission1.png
+│   │   │   │   ├── 🖼️ mission2.png
+│   │   │   │   ├── 🖼️ mission3.png
+│   │   │   │   └── 🖼️ mission4.png
+│   │   │   ├── 📁 tir
 │   │   │   ├── 🖼️ 1-removebg-preview.png
 │   │   │   ├── 🖼️ 2-removebg-preview.png
 │   │   │   ├── 🖼️ 3-removebg-preview.png
@@ -155,6 +182,7 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   ├── 📁 css
 │   │   │   ├── 🎨 Accueil.css
 │   │   │   ├── 🎨 ChoixJeu.css
+│   │   │   ├── 🎨 ChoixMission.css
 │   │   │   ├── 🎨 Classement.css
 │   │   │   ├── 🎨 Credits.css
 │   │   │   ├── 🎨 Game.css
@@ -170,11 +198,20 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   │   ├── 📄 Router.test.ts
 │   │   │   └── 📄 Router.ts
 │   │   ├── 📁 backgroundCanva
-│   │   │   ├── 📄 Astre.ts
-│   │   │   ├── 📄 Space.ts
-│   │   │   ├── 📄 SpaceElement.ts
-│   │   │   └── 📄 Stars.ts
+│   │   │   ├── 📁 InsectWorld
+│   │   │   │   └── 📄 Iworld.ts
+│   │   │   ├── 📁 earth
+│   │   │   │   └── 📄 Earth.ts
+│   │   │   └── 📁 space
+│   │   │       ├── 📄 Astre.ts
+│   │   │       ├── 📄 Space.ts
+│   │   │       ├── 📄 SpaceElement.ts
+│   │   │       └── 📄 Stars.ts
 │   │   ├── 📁 view
+│   │   │   ├── 📁 histoire
+│   │   │   │   ├── 📄 ChoixMission.ts
+│   │   │   │   ├── 📄 DefileView.ts
+│   │   │   │   └── 📄 MissionView.ts
 │   │   │   ├── 📄 AcceuilView.ts
 │   │   │   ├── 📄 ChoixJeuView.ts
 │   │   │   ├── 📄 ClassementView.ts
@@ -196,9 +233,19 @@ Un classement affiche les **10 meilleurs scores**.
 │   │   ├── 📄 Impact.ts
 │   │   ├── 📄 Joueur.test.ts
 │   │   └── 📄 Joueur.ts
+│   ├── 📁 histoire
+│   │   └── 📄 MissionConfig.ts
 │   ├── 📄 GameState.ts
 │   └── 📄 Lobby.ts
+├── 📁 docs
+│   └── 📁 readme
+│       └── 📁 asset
+│           └── 🖼️ diagramSequence.svg
 ├── 📁 server
+│   ├── 📁 Histoire
+│   │   ├── 📄 BossManager.ts
+│   │   ├── 📄 MissionServer.test.ts
+│   │   └── 📄 MissionServer.ts
 │   ├── 📁 Partie
 │   │   ├── 📄 GestionnaireCollisions.ts
 │   │   ├── 📄 PartieServeur.ts
@@ -211,9 +258,9 @@ Un classement affiche les **10 meilleurs scores**.
 ├── 📝 README.md
 ├── ⚙️ package-lock.json
 ├── ⚙️ package.json
-├── 📄 temporaire-brouillon.txt
 └── ⚙️ tsconfig.json
 ```
+
 ---
 # Stack technique
 
